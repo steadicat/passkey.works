@@ -62,12 +62,13 @@
     },
     "mobile-web": {
       "value": "yes",
-      "evidence": "inferred",
-      "note": "Docs say hardware-key passkeys attach over USB, NFC or Bluetooth and that passkeys work in the browser; no mobile browser is excluded. Not confirmed on a phone.",
+      "evidence": "tested",
+      "detail": "NFC",
+      "note": "In a mobile browser, a physical security key worked over NFC both to set up a GitHub passkey and to sign in.",
       "sources": [
         "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "labels-sign-in-vs-2fa": {
       "value": "yes",
