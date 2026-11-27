@@ -5,7 +5,7 @@
       <stop offset="1" stop-color="#322b55"/>
     </linearGradient>
   </defs>
-  <path d="M10 0h20c9.1 0 10 .9 10 10v20c0 9.1-.9 10-10 10H10C.9 40 0 39.1 0 30V10C0 .9 .9 0 10 0Z" fill="url(#tile)"/>
+  <path d="M20 0C35.1 0 40 4.9 40 20S35.1 40 20 40 0 35.1 0 20 4.9 0 20 0Z" fill="url(#tile)"/>
   <g transform="rotate(36 20 20)">
     <rect x="15.5" y="25" width="9" height="9" rx="2.7" fill="#d7ceed"/>
     <path d="M18 31h4" stroke="#51456c" stroke-width="1.8" stroke-linecap="round"/>

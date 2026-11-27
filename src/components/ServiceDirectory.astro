@@ -86,7 +86,6 @@ const columns = groups.flatMap((group) => group.columns);
 <style>
   .directory {
     --grid: #d6dbe4;
-    --row-highlight: #edf3fc;
     --text: #182235;
     --secondary: #505c70;
     --unknown: #536177;
@@ -168,7 +167,7 @@ const columns = groups.flatMap((group) => group.columns);
   tbody .identity { background: var(--surface); }
   tbody tr { cursor: pointer; }
   tbody tr:hover > *, tbody tr:has(:focus-visible) > * {
-    background-color: var(--row-highlight);
+    background-color: var(--hover-surface);
   }
   tbody tr:last-child > * { border-bottom: 0; }
   .score-cell { text-align: right; }
@@ -212,7 +211,9 @@ const columns = groups.flatMap((group) => group.columns);
     text-decoration: none;
     border-radius: 0.5rem;
   }
-  .result:hover { outline: 1px solid var(--secondary); }
+  .result:hover :global(.sym) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent);
+  }
   td :global(.sym) {
     display: grid;
     margin-inline: auto;
@@ -227,7 +228,6 @@ const columns = groups.flatMap((group) => group.columns);
   @media (prefers-color-scheme: dark) {
     .directory {
       --grid: #394350;
-      --row-highlight: #283342;
       --text: var(--ink);
       --secondary: #b4c0cf;
       --unknown: #bcc7d5;

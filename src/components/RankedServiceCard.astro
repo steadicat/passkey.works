@@ -55,12 +55,16 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
     color: #b5c1d6;
   }
   .card:not(.detail) { height: 100%; }
-  .card:not(.detail):hover { border-color: #758bad; }
+  .card:not(.detail):hover {
+    background: var(--hover-surface);
+    border-color: var(--hover-border);
+  }
   .detail { padding: clamp(1rem, 3vw, 1.65rem); }
   .detail h1 { font-size: clamp(1.5rem, 4vw, 2rem); overflow-wrap: anywhere; }
   .detail .identity { margin-bottom: 0; }
   .detail dl { margin-top: 1rem; }
-  .card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .card:has(a:focus-visible) { outline: var(--focus-ring); }
+  a:focus-visible { outline: none; }
   a { color: inherit; text-decoration: none; }
   a::after { content: ''; position: absolute; inset: 0; border-radius: 0.85rem; }
   .award {
@@ -91,6 +95,10 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
   .setup, dt { color: #a1abc0; font-size: 0.875rem; }
   .setup { margin-top: 0.2rem; line-height: 1.3; }
   .ring {
+    --ring-yes: #00a85a;
+    --ring-partial: #ffb500;
+    --ring-no: #f33552;
+    --ring-unknown: #a1adbc;
     position: relative;
     display: grid;
     place-items: center;
@@ -105,15 +113,20 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
     border-radius: 50%;
     corner-shape: round;
     background: conic-gradient(
-      var(--yes) 0 var(--earned-end),
-      var(--partial) var(--earned-end) var(--partial-end),
-      var(--no) var(--partial-end) var(--known-end),
-      var(--ring-unknown, #8993a3) var(--known-end) 100%
+      var(--ring-yes) 0 var(--earned-end),
+      var(--ring-partial) var(--earned-end) var(--partial-end),
+      var(--ring-no) var(--partial-end) var(--known-end),
+      var(--ring-unknown) var(--known-end) 100%
     );
     mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
   }
   @media (prefers-color-scheme: dark) {
-    .ring { --ring-unknown: #30343c; }
+    .ring {
+      --ring-yes: #28d981;
+      --ring-partial: #ffcb38;
+      --ring-no: #ff5c79;
+      --ring-unknown: #566274;
+    }
   }
   dl {
     display: grid;
@@ -132,7 +145,6 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
       border-color: var(--line);
 
       &:not(.detail) { box-shadow: var(--shadow); }
-      &:not(.detail):hover { border-color: var(--ink-3); }
       .award { color: #805910; }
       .setup, dt { color: var(--ink-2); }
       .icon { background: var(--surface); border-color: var(--line); }

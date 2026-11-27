@@ -8,7 +8,7 @@ Name the service, account setup, and criterion. Describe what happened, when you
 
 ## Updating a scorecard
 
-Each service has a record in `data/services/`. Use the criterion definitions on [How we score](https://passkey-works.pages.dev/criteria) and select the evidence that supports your change.
+Each service has a record in `data/services/`. Use the criterion definitions on [How we score](https://passkey.works/criteria) and select the evidence that supports your change.
 
 - **Tested** records a firsthand observation. Describe the setup and outcome in the note.
 - **Documented** cites the provider’s instructions for that behavior.

@@ -26,6 +26,10 @@
   --line-2: #c7cdd7;
   --accent: #2346d8;
   --accent-ink: #ffffff;
+  --focus-color: #aecdf0;
+  --focus-ring: 4px solid var(--focus-color);
+  --hover-surface: color-mix(in srgb, var(--surface) 96%, var(--ink));
+  --hover-border: color-mix(in srgb, var(--line-2) 90%, var(--ink));
 
   --yes: #1d7a46;
   --yes-bg: #e3f3e8;
@@ -45,6 +49,8 @@
   --nav-clearance: calc(max(0.75rem, env(safe-area-inset-top)) + 3.25rem);
   --radius: 10px;
   --radius-sm: 6px;
+  --control-radius: 0.875rem;
+  --control-height: 2.25rem;
   --font: 'Geomanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
   --shadow: 0 1px 0 rgb(0 0 0 / 0.03), 0 1px 3px rgb(0 0 0 / 0.04);
@@ -63,6 +69,7 @@
     --line-2: #424855;
     --accent: #8ea4ff;
     --accent-ink: var(--bg);
+    --focus-color: #b3d2ee;
 
     --yes: #5fd08e;
     --yes-bg: #173324;
@@ -79,7 +86,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  corner-shape: superellipse(2);
+  corner-shape: superellipse(1.5);
 }
 
 html {
@@ -270,9 +277,11 @@ code,
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-block-size: var(--control-height);
   gap: 6px;
   padding: 6px 12px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--control-radius);
   border: 1px solid var(--line-2);
   background: var(--surface);
   color: var(--ink);
@@ -281,9 +290,15 @@ code,
   text-decoration: none;
   cursor: pointer;
 }
-.btn:hover {
-  border-color: var(--ink-3);
+.btn:where(:hover:not(:disabled)) {
+  background: var(--hover-surface);
+  border-color: var(--hover-border);
   text-decoration: none;
+}
+.btn[aria-expanded='true'], .btn:active:not(:disabled) {
+  border-color: var(--ink-2);
+  background: var(--surface-2);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
 }
 
 select,
@@ -293,9 +308,9 @@ input[type='search'] {
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line-2);
-  border-radius: var(--radius-sm);
+  border-radius: var(--control-radius);
   padding: 6px 10px;
-  block-size: 2.5em;
+  block-size: var(--control-height);
   max-width: 100%;
 }
 input[type='search'] {
@@ -306,8 +321,8 @@ input[type='checkbox'] {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: 0;
 }
 
 /* ── Tables ───────────────────────────────────────────── */
