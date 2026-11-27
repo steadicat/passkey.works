@@ -10,10 +10,10 @@
     "developer"
   ],
   "regions": [],
-  "summary": "Passkeys, including on security keys, sign in without password or 2FA; a TOTP app or SMS must stay set up, so password plus code remains a way in.",
+  "summary": "A physical passkey signs in to GitHub without a password or a separate code. GitHub accepts multiple named keys. Accounts with two-factor authentication must keep an authenticator app or SMS configured.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-27",
   "docs": {
     "passkeys": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
     "recovery": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/recovering-your-account-if-you-lose-your-2fa-credentials"
@@ -52,13 +52,13 @@
     },
     "web": {
       "value": "yes",
-      "evidence": "documented",
-      "note": "Passkeys, including those on FIDO2 hardware keys, sign in to GitHub in the browser.",
+      "evidence": "tested",
+      "note": "Each of the enrolled physical keys could sign in to GitHub on the web.",
       "sources": [
         "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
         "https://docs.github.com/en/authentication/authenticating-with-a-passkey/signing-in-with-a-passkey"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "mobile-web": {
       "value": "yes",
@@ -71,83 +71,90 @@
     },
     "labels-sign-in-vs-2fa": {
       "value": "yes",
-      "evidence": "documented",
-      "note": "Settings list Passkeys (\"Configure passwordless authentication\") apart from Security keys, which docs say only count as a second factor after the password.",
+      "evidence": "tested",
+      "note": "GitHub lists passkeys for passwordless sign-in separately from security keys used as a second factor after a password.",
       "sources": [
         "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication",
         "https://docs.github.com/en/authentication/authenticating-with-a-passkey/managing-your-passkeys"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "three-plus-keys": {
       "value": "yes",
-      "evidence": "inferred",
-      "detail": "No limit documented",
-      "note": "Docs describe registering passkeys on several devices and deleting each one separately; no cap is stated anywhere.",
-      "sources": [
-        "https://docs.github.com/en/authentication/authenticating-with-a-passkey/managing-your-passkeys",
-        "https://github.blog/news-insights/product-news/introducing-passwordless-authentication-on-github-com/"
-      ],
-      "checked": "2026-11"
-    },
-    "remove-one-key": {
-      "value": "yes",
-      "evidence": "documented",
-      "note": "Each passkey has its own delete icon under Password and authentication > Passkeys.",
+      "evidence": "tested",
+      "detail": "At least three physical keys",
+      "note": "Three or more physical keys were enrolled as passkeys at the same time. Each could sign in.",
       "sources": [
         "https://docs.github.com/en/authentication/authenticating-with-a-passkey/managing-your-passkeys"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "Each passkey can have a custom name. Upgrading an eligible 2FA security key to a passkey preserves the name already assigned to it.",
+      "sources": [
+        "https://docs.github.com/en/authentication/authenticating-with-a-passkey/managing-your-passkeys"
+      ],
+      "checked": "2026-11-27"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "Each passkey can be removed individually while the other keys stay enrolled.",
+      "sources": [
+        "https://docs.github.com/en/authentication/authenticating-with-a-passkey/managing-your-passkeys"
+      ],
+      "checked": "2026-11-27"
     },
     "key-option-easy": {
       "value": "yes",
-      "evidence": "documented",
-      "note": "The login page has a \"Sign in with a passkey\" button that goes to the browser's passkey prompt.",
+      "evidence": "tested",
+      "note": "The GitHub login screen offers a “Sign in with a passkey” link alongside the password form.",
       "sources": [
         "https://docs.github.com/en/authentication/authenticating-with-a-passkey/signing-in-with-a-passkey"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "require-physical-key": {
       "value": "no",
       "evidence": "inferred",
-      "note": "2FA must be set up with a TOTP app or SMS before passkeys or security keys are added, so password plus code stays a way in; no setting requires a key.",
+      "note": "GitHub requires an authenticator app or SMS to stay configured when 2FA is on. A password and that code can still sign in without the physical key.",
       "sources": [
         "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication",
-        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+        "https://github.com/orgs/community/discussions/54699#discussioncomment-12156050"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "totp-never-required": {
       "value": "yes",
       "evidence": "documented",
-      "note": "A passkey satisfies both password and 2FA, so no authenticator code is asked for.",
+      "note": "Signing in with a passkey completes both factors. The preferred 2FA setting applies when GitHub asks for a separate second factor.",
       "sources": [
-        "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
-        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication"
+        "https://docs.github.com/en/authentication/authenticating-with-a-passkey/signing-in-with-a-passkey",
+        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/changing-your-two-factor-authentication-method#setting-a-preferred-two-factor-authentication-method"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "totp-no-fallback": {
       "value": "no",
       "evidence": "documented",
-      "note": "Keys can only be added after 2FA is set up with a TOTP app (recommended) or SMS; after the password, that code remains an accepted second factor.",
+      "note": "With an authenticator app configured, a password and an app code can still sign in. Choosing a preferred second factor changes which prompt appears first.",
       "sources": [
-        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication",
-        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication"
+        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/accessing-github-using-two-factor-authentication",
+        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/changing-your-two-factor-authentication-method#setting-a-preferred-two-factor-authentication-method"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "totp-can-turn-off": {
       "value": "partial",
-      "evidence": "inferred",
-      "note": "2FA needs a TOTP app or SMS as its base. TOTP goes away only by relying on SMS instead or by disabling 2FA, which required contributors cannot do.",
+      "evidence": "documented",
+      "note": "With 2FA enabled, GitHub requires an authenticator app or SMS. Removing the app requires SMS as the other primary method. Adding passkeys or choosing a preferred key leaves that requirement in place.",
       "sources": [
-        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication",
-        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/changing-your-two-factor-authentication-method",
-        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/disabling-two-factor-authentication-for-your-personal-account"
+        "https://github.com/orgs/community/discussions/54699#discussioncomment-12156050",
+        "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/changing-your-two-factor-authentication-method#setting-a-preferred-two-factor-authentication-method"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "sms-never-required": {
       "value": "yes",
@@ -218,13 +225,13 @@
     },
     "offline-recovery-codes": {
       "value": "yes",
-      "evidence": "documented",
+      "evidence": "tested",
       "detail": "16 single-use codes",
-      "note": "Recovery codes are downloaded at 2FA setup and can be downloaded, printed or copied later.",
+      "note": "Recovery codes are available in account settings. GitHub documents 16 single-use codes that can be downloaded or printed for offline storage.",
       "sources": [
         "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "no-security-questions": {
       "value": "yes",
@@ -314,7 +321,7 @@
     }
   },
   "signIn": {},
-  "migration": "- Turn on 2FA with a TOTP app rather than SMS, and save the 16 recovery codes offline before anything else.\n- Under Password and authentication > Passkeys, add a passkey on each security key. Hardware-key passkeys can't be recovered, so register at least two.\n- Existing 2FA security keys can be upgraded to passkeys; if the upgrade fails, remove and re-register the key.\n- If SMS 2FA is set up, add TOTP first, then disable SMS. TOTP or SMS has to stay as the base 2FA method.\n- Docs warn that Support can't restore a 2FA account once every credential and recovery method is lost.",
+  "migration": "- Turn on 2FA with a TOTP app rather than SMS, and save the 16 recovery codes offline before anything else.\n- Under Password and authentication > Passkeys, add a passkey on each security key. Hardware-key passkeys can't be recovered, so register at least two.\n- Eligible 2FA security keys can be upgraded to passkeys in place. The upgrade keeps each key’s existing name.\n- If SMS 2FA is set up, add TOTP first, then disable SMS. TOTP or SMS has to stay as the base 2FA method.\n- Docs warn that Support can't restore a 2FA account once every credential and recovery method is lost.",
   "imported": [
     {
       "from": "2fa-directory",
