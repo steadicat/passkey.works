@@ -81,6 +81,7 @@
   --ink-3: #636b79;
   --line: #dce0e7;
   --line-2: #c7cdd7;
+  --inset-rule: color-mix(in srgb, var(--line) 55%, var(--surface));
   --accent: #2346d8;
   --brand-violet: #64539b;
   --link-color: var(--brand-violet);
@@ -473,7 +474,7 @@ th {
 }
 .table-card :is(th, td) {
   padding-block: var(--inset);
-  border-bottom-color: color-mix(in srgb, var(--line) 55%, var(--surface));
+  border-bottom-color: var(--inset-rule);
 }
 .table-card th { padding-inline-start: 0; }
 .table-card td { padding-inline-end: 0; }

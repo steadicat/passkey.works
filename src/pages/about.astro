@@ -91,7 +91,7 @@ const vulnerabilities = [
               <p>{key.description}</p>
               <div class="key-links">
                 {key.specs && <a class="standalone-link" href={key.specs.url}>{key.specs.label}</a>}
-                <a class="standalone-link buy-link" href={key.shop.url}><span class="cap-centered">{key.shop.label}</span></a>
+                <a class="btn buy-link" href={key.shop.url}><span class="cap-centered">{key.shop.label}</span></a>
               </div>
             </div>
           </li>
@@ -117,22 +117,22 @@ const vulnerabilities = [
       <h2 id="help">Help more sites get it right</h2>
       <ul class="help-cards" role="list">
         <li>
-          <MeteorIcon name="key" class="help-icon" size={24} />
+          <MeteorIcon name="key" class="help-icon" size={36} />
           <h3>Enroll your keys</h3>
           <p>Add a passkey on a physical security key wherever a site allows it. Every key you enroll shows the site there’s demand.</p>
         </li>
         <li>
-          <MeteorIcon name="comment-dots" class="help-icon" size={24} />
+          <MeteorIcon name="comment-dots" class="help-icon" size={36} />
           <h3>Ask for what’s missing</h3>
           <p>Use the site’s feedback form or support chat to request improvements.</p>
         </li>
         <li>
-          <MeteorIcon name="code" class="help-icon" size={24} />
+          <MeteorIcon name="code" class="help-icon" size={36} />
           <h3>Fix it from the inside</h3>
           <p>If you work at one of these companies, use our <a href="/criteria">criteria</a> and push for better support.</p>
         </li>
         <li>
-          <MeteorIcon name="pencil" class="help-icon" size={24} />
+          <MeteorIcon name="pencil" class="help-icon" size={36} />
           <h3>Keep us accurate</h3>
           <p>If a rating is wrong or out of date, <a href="#contribute">tell us or fix it</a>.</p>
         </li>
@@ -189,7 +189,7 @@ const vulnerabilities = [
     display: grid;
     gap: 8px;
   }
-  .source, .key-links a {
+  .source, .key-links .standalone-link {
     display: block;
     width: fit-content;
   }
@@ -214,14 +214,15 @@ const vulnerabilities = [
     display: block;
     width: 100%;
     height: auto;
-    border-bottom: 1px solid var(--line);
   }
   .key-copy {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 8px;
-    padding: 16px;
+    margin-inline: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--inset-rule);
   }
   .key-format {
     color: var(--ink-2);
@@ -242,7 +243,7 @@ const vulnerabilities = [
     border-radius: var(--radius);
     background: var(--surface);
   }
-  .help-icon { display: block; color: var(--accent); }
+  .help-icon { display: block; margin-inline: auto; color: var(--link-color); }
   .help-cards h3 { margin: 0.8rem 0 0.45rem; font-size: 1.05rem; }
   @media (max-width: 840px) {
     .help-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -268,13 +269,13 @@ const vulnerabilities = [
     margin-top: auto;
     padding-top: 8px;
   }
-  .key-links .buy-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-inline-start: 0;
-    padding: 0.5rem 1rem;
+  .buy-link {
+    justify-self: end;
+    font-weight: 700;
+    color: var(--link-color);
+    border-color: transparent;
   }
+  .buy-link:not(:hover, :active) { background: transparent; }
   @media (max-width: 700px) {
     .key-tiles { grid-template-columns: minmax(0, 1fr); }
   }
