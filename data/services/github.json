@@ -98,6 +98,13 @@
       ],
       "checked": "2026-11-27"
     },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "GitHub does not automatically name a newly added passkey after the physical key that holds it. You can enter a name yourself.",
+      "sources": [],
+      "checked": "2026-11-27"
+    },
     "remove-one-key": {
       "value": "yes",
       "evidence": "tested",
