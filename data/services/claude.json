@@ -1,0 +1,181 @@
+{
+  "$schema": "../schema.json",
+  "name": "Claude",
+  "slug": "claude",
+  "url": "https://claude.ai",
+  "domains": [
+    "claude.ai"
+  ],
+  "categories": [
+    "task"
+  ],
+  "regions": [],
+  "summary": "Personal Claude accounts sign in with email or Google. A single enrolled passkey can confirm sensitive actions after sign-in.",
+  "passkeyMode": "step-up",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://platform.claude.com/docs/en/api/http/compliance/activities/list",
+    "recovery": "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "After signing out of Claude.ai, signing back in still required email or Google. The enrolled physical key could not start a session.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The key could not complete sign-in. Claude still required email or Google.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Claude.ai offered email and Google at sign-in after the physical key was enrolled.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Claude lists email and Google as the sign-in options for its mobile apps. Its passkey is for confirming sensitive actions.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account",
+        "https://platform.claude.com/docs/en/api/http/compliance/activities/list"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Claude documents the same email and Google sign-in options on Android as on the web. It describes passkey verification separately.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account",
+        "https://platform.claude.com/docs/en/api/http/compliance/activities/list"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The settings screen showed “Passkey enrolled” without explaining when Claude would ask for the key.",
+      "sources": [
+        "https://platform.claude.com/docs/en/api/http/compliance/activities/list"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "With one physical key enrolled, Claude offered no option to add a second key alongside it.",
+      "sources": [
+        "https://github.com/anthropics/claude-code/issues/82095"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Claude showed the enrollment status and offered no field for a custom key name.",
+      "sources": [
+        "https://github.com/anthropics/claude-code/issues/82095"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The only label was “Passkey enrolled.” It did not identify the key.",
+      "sources": [
+        "https://github.com/anthropics/claude-code/issues/82095"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The settings screen offered no way to select and remove an individual key.",
+      "sources": [
+        "https://github.com/anthropics/claude-code/issues/82095"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The sign-in screen offered email or Google after enrollment. Neither option started a physical-key prompt for Claude.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "After sign-out, the enrolled physical key was absent from the sign-in choices.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The email sign-in link opens a session without presenting the enrolled key.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Personal Claude accounts use an emailed link or Google sign-in. Claude has no separate account password.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Opening the sign-in link on the device that requested it signs you straight into Claude.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "If you lose the physical key and still have access to your email, a sign-in link restores access to Claude.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    },
+    "federated-can-disconnect": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can unlink your Google account and continue to sign in by email.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "notes": "This review covers personal Claude.ai accounts. The enrolled key confirms sensitive actions after sign-in. Settings showed only “Passkey enrolled,” with no controls for adding a spare, naming a key, or removing one individually.",
+  "imported": []
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Best Buy [US]",
+  "slug": "best-buy-us",
+  "url": "https://bestbuy.com",
+  "domains": [
+    "bestbuy.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bestbuy.com.json",
+        "name": "Best Buy [US]",
+        "passwordless": "allowed",
+        "categories": "retail",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

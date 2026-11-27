@@ -1,0 +1,230 @@
+{
+  "$schema": "../schema.json",
+  "name": "Dropbox",
+  "slug": "dropbox",
+  "url": "https://dropbox.com",
+  "domains": [
+    "dropbox.com",
+    "getdropbox.com"
+  ],
+  "categories": [
+    "backup"
+  ],
+  "regions": [],
+  "summary": "Passkeys, including PIN-protected physical keys, sign in without the password and skip 2FA. The password stays on, and a security key as a second step needs text or app codes set up first.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://help.dropbox.com/account-access/passkey-log-in",
+    "recovery": "https://help.dropbox.com/account-access/issues-two-step-verification"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkeys log you in without the password. The guide names a physical key that requires a PIN as one way to use a passkey.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkey login bypasses any 2FA steps. A physical key with a PIN counts as the second factor.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security keys work on dropbox.com in Chrome or Firefox. The passkey guide also covers physical keys on the web.",
+      "sources": [
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication",
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "No limit stated",
+      "note": "The guide says you choose one when several passkeys are on the account. No maximum is given for passkeys or security keys.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can enter or edit a nickname for each passkey.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkeys are deleted one at a time under Security > Passkeys, and each security key has its own delete button.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After you enter your email, the sign-in screen offers Use your passkey.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "A security key needs text or app 2FA set up first, and those codes still work with the password. The password can't be turned off.",
+      "sources": [
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication",
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The guide warns that without 2FA an attacker could still log in with only your password, even if you have a passkey.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passkey login bypasses 2FA. Where text codes are offered, 2FA can use them instead of an authenticator app.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "A security key requires text or app codes as well. App codes stay as a fallback unless you chose text codes, which some countries no longer offer.",
+      "sources": [
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication",
+        "https://help.dropbox.com/account-access/sms-discontinuation-two-factor-authentication-faqs"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passkey login bypasses 2FA, and 2FA can use an authenticator app instead of text messages.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "Text codes stay as a fallback if you chose them for 2FA or added a backup phone. With app codes and no backup phone they aren't offered.",
+      "sources": [
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication",
+        "https://help.dropbox.com/account-access/issues-two-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The troubleshooting page says a recovery email can receive security codes when you lose your phone, so password plus an emailed code gets past 2FA.",
+      "sources": [
+        "https://help.dropbox.com/account-access/issues-two-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding a passkey, removing a security key, and adding, changing or removing the recovery email all ask for the account password.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication",
+        "https://help.dropbox.com/security/add-recovery-email"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Backup codes, a recovery email, a backup phone or a signed-in Dropbox app can supply the 2FA code. Support is the last resort.",
+      "sources": [
+        "https://help.dropbox.com/account-access/issues-two-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "10 single-use codes",
+      "note": "Turning on 2FA issues 10 eight-digit backup codes. Turning 2FA off or on resets them.",
+      "sources": [
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The password stays usable, passkeys and keys are removed one at a time, and no waiting period is described. Toggling 2FA resets backup codes.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "If a passkey is available on your device, you don't need to enter an email address.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Turn on 2FA with text or app codes and save the 10 backup codes. Turning 2FA off or on resets them.\n- Add and verify a recovery email before you need it. An unverified one can't be used later.\n- Add a passkey on each physical key under Security > Passkeys. The password is required.\n- Password sign-in can't be turned off. Passkey login skips 2FA.\n- When retiring a key, delete it in Dropbox and in the device's credential manager.",
+  "notes": "The 2FA guide says security keys can't be used in the Dropbox desktop or mobile apps, while the passkey guide covers passkeys in the mobile app. It is unclear whether a physical-key passkey works there.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/dropbox.com.json",
+        "name": "Dropbox",
+        "additional-domains": [
+          "getdropbox.com"
+        ],
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "documentation": "https://help.dropbox.com/account-access/enable-2-factor-authentication",
+        "recovery": "https://help.dropbox.com/account-access/issues-2-factor-authentication",
+        "notes": "Software or SMS 2FA must be enabled for passkeys to be registered.",
+        "categories": "backup"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Qantas",
+  "slug": "qantas",
+  "url": "https://qantas.com",
+  "domains": [
+    "qantas.com"
+  ],
+  "categories": [
+    "travel"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.qantas.com/au/en/frequent-flyer/member-account-security.html#passkeys-frequently-asked-questions"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/q/qantas.com.json",
+        "name": "Qantas",
+        "passwordless": "allowed",
+        "documentation": "https://www.qantas.com/au/en/frequent-flyer/member-account-security.html#passkeys-frequently-asked-questions",
+        "categories": "travel"
+      }
+    }
+  ]
+}

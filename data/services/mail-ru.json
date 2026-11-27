@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Mail.Ru",
+  "slug": "mail-ru",
+  "url": "https://mail.ru",
+  "domains": [
+    "mail.ru"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [
+    "ru"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.mail.ru/mail/settings/2fa"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/mail.ru.json",
+        "name": "Mail.Ru",
+        "mfa": "allowed",
+        "documentation": "https://help.mail.ru/mail/settings/2fa",
+        "regions": [
+          "ru"
+        ],
+        "categories": "email"
+      }
+    }
+  ]
+}

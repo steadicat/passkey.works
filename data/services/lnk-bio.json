@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Lnk.Bio",
+  "slug": "lnk-bio",
+  "url": "https://lnk.bio",
+  "domains": [
+    "lnk.bio"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://lnk.bio/linkin/log-in-with-passkeys-to-lnkbio"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/l/lnk.bio.json",
+        "name": "Lnk.Bio",
+        "passwordless": "allowed",
+        "documentation": "https://lnk.bio/linkin/log-in-with-passkeys-to-lnkbio",
+        "categories": "social"
+      }
+    }
+  ]
+}

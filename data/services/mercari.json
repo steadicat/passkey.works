@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Mercari",
+  "slug": "mercari",
+  "url": "https://mercari.com",
+  "domains": [
+    "mercari.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://engineering.mercari.com/en/blog/entry/20230810-mercaris-passkey-adoption/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Mercari",
+        "site_url": "https://engineering.mercari.com/en/blog/entry/20230810-mercaris-passkey-adoption/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

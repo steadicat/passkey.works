@@ -1,0 +1,107 @@
+{
+  "$schema": "../schema.json",
+  "name": "KAYAK",
+  "slug": "kayak",
+  "url": "https://kayak.com",
+  "domains": [
+    "kayak.com",
+    "kayak.co.in",
+    "kayak.co.jp",
+    "kayak.co.uk",
+    "kayak.com.au",
+    "kayak.com.mx",
+    "kayak.de",
+    "kayak.es",
+    "kayak.fr",
+    "kayak.ie",
+    "kayak.it",
+    "kayak.nl",
+    "kayak.no",
+    "kayak.ru",
+    "kayak.se",
+    "kayak.sg"
+  ],
+  "categories": [
+    "hotels",
+    "transport"
+  ],
+  "regions": [
+    "au",
+    "ca",
+    "cn",
+    "de",
+    "es",
+    "fi",
+    "fr",
+    "gb",
+    "ie",
+    "in",
+    "it",
+    "jp",
+    "kr",
+    "mx",
+    "nl",
+    "no",
+    "ru",
+    "sg",
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/k/kayak.com.json",
+        "name": "KAYAK",
+        "additional-domains": [
+          "kayak.co.in",
+          "kayak.co.jp",
+          "kayak.co.uk",
+          "kayak.com.au",
+          "kayak.com.mx",
+          "kayak.de",
+          "kayak.es",
+          "kayak.fr",
+          "kayak.ie",
+          "kayak.it",
+          "kayak.nl",
+          "kayak.no",
+          "kayak.ru",
+          "kayak.se",
+          "kayak.sg"
+        ],
+        "passwordless": "allowed",
+        "categories": [
+          "hotels",
+          "transport"
+        ],
+        "regions": [
+          "au",
+          "ca",
+          "cn",
+          "de",
+          "es",
+          "fi",
+          "fr",
+          "gb",
+          "ie",
+          "in",
+          "it",
+          "jp",
+          "kr",
+          "mx",
+          "nl",
+          "no",
+          "ru",
+          "sg",
+          "us"
+        ]
+      }
+    }
+  ]
+}

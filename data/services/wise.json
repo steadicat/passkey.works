@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Wise",
+  "slug": "wise",
+  "url": "https://wise.com",
+  "domains": [
+    "wise.com",
+    "transferwise.com"
+  ],
+  "categories": [
+    "finance"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://wise.com/help/articles/4OTG2Z93XXyaurUviZRg5O/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wise.com.json",
+        "name": "Wise",
+        "additional-domains": [
+          "transferwise.com"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://wise.com/help/articles/4OTG2Z93XXyaurUviZRg5O/",
+        "categories": "finance"
+      }
+    }
+  ]
+}

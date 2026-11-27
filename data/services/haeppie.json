@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "haeppie",
+  "slug": "haeppie",
+  "url": "https://haeppie.com",
+  "domains": [
+    "haeppie.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://be.haeppie.com/auth"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "haeppie",
+        "site_url": "https://be.haeppie.com/auth",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

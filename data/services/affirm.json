@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Affirm",
+  "slug": "affirm",
+  "url": "https://affirm.com",
+  "domains": [
+    "affirm.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://helpcenter.affirm.com/s/article/Set-up-a-Passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Affirm",
+        "site_url": "https://helpcenter.affirm.com/s/article/Set-up-a-Passkey",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

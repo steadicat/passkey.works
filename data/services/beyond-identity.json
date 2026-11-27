@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Beyond Identity",
+  "slug": "beyond-identity",
+  "url": "https://beyondidentity.com",
+  "domains": [
+    "beyondidentity.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://console-us.beyondidentity.com/signup"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Beyond Identity",
+        "site_url": "https://console-us.beyondidentity.com/signup",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

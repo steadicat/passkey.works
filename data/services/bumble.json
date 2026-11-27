@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bumble",
+  "slug": "bumble",
+  "url": "https://bumble.com",
+  "domains": [
+    "bumble.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bumble.com.json",
+        "name": "Bumble",
+        "categories": "social",
+        "passwordless": "allowed"
+      }
+    }
+  ]
+}

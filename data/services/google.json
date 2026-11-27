@@ -1,0 +1,409 @@
+{
+  "$schema": "../schema.json",
+  "name": "Google",
+  "slug": "google",
+  "url": "https://accounts.google.com",
+  "domains": [
+    "google.com",
+    "accounts.google.com",
+    "fi.google.com",
+    "fit.google.com",
+    "pay.google.com",
+    "chat.google.com",
+    "mail.google.com",
+    "meet.google.com",
+    "play.google.com",
+    "cloud.google.com",
+    "drive.google.com",
+    "fiber.google.com"
+  ],
+  "categories": [
+    "utilities",
+    "health",
+    "payments",
+    "communication",
+    "email",
+    "entertainment",
+    "cloud",
+    "backup"
+  ],
+  "regions": [],
+  "summary": "A FIDO2 passkey signs in on a new computer. Advanced Protection can require a key, while standard two-step verification allows backup codes.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://support.google.com/accounts/answer/13548313?hl=en",
+    "recovery": "https://support.google.com/accounts/answer/185834?hl=en"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A personal account can use a registered FIDO2 key as its primary sign-in method.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "On another computer, choose Use your passkey and select the hardware key. A trusted passkey satisfies both sign-in steps.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en",
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A passkey created on a security key satisfies two-step verification.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The browser sign-in flow offers an external FIDO2 key.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Google lists Chrome on Android with NFC or USB and documents supported iPhone connections.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en",
+        "https://support.google.com/accounts/answer/6103523?hl=en&co=GENIE.Platform%3DiOS"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Google’s iPhone instructions start in a Google app and accept a registered security key.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en&co=GENIE.Platform%3DiOS"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Google’s Android instructions allow starting in a Google app and tapping an NFC key.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Google recommends at least one spare and says to add replacements before deleting a lost key. This implies that three can coexist.",
+      "sources": [
+        "https://support.google.com/accounts/answer/7539956?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The security key list offers a rename action for individual hardware keys.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Google documents a generic default name for a registered security key.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Choose the passkey to remove in the account’s sign-in settings.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Use your passkey opens the system prompt, which offers the external key.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The external-key flow on another computer may start under Try another way.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Enroll in Advanced Protection with only physical keys to require one for a new-device sign-in.",
+      "sources": [
+        "https://support.google.com/accounts/answer/7519408?hl=en",
+        "https://support.google.com/accounts/answer/185834?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Even Advanced Protection accepts the account password together with a security key.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en",
+        "https://support.google.com/accounts/answer/7539956?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A hardware passkey completes the second step without an authenticator code.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A hardware passkey satisfies two-step verification without an SMS code.",
+      "sources": [
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Standard accounts can use backup codes. Advanced Protection offers a separate identity review if all keys are lost.",
+      "sources": [
+        "https://support.google.com/accounts/answer/185834?hl=en",
+        "https://support.google.com/accounts/answer/7539956?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Standard two-step verification allows printable backup codes. Enabling Advanced Protection removes backup-code sign-in. Keep a spare key or use account recovery.",
+      "sources": [
+        "https://support.google.com/accounts/answer/1187538?hl=en",
+        "https://support.google.com/accounts/answer/185834?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Device settings list signed-in sessions and allow them to be signed out.",
+      "sources": [
+        "https://support.google.com/accounts/answer/13548313?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Recovery settings let you delete the recovery phone. Google can temporarily offer the previous number after a change.",
+      "sources": [
+        "https://support.google.com/accounts/answer/183723?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Eligible standard personal accounts can add recovery contacts. Accounts enrolled in Advanced Protection cannot.",
+      "sources": [
+        "https://support.google.com/accounts/answer/16590793?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The personal account recovery flow offered no way to reach a person who could restore access. Google directs sign-in requests to online recovery.",
+      "sources": [
+        "https://support.google.com/accounts/answer/7682439?hl=en"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Google disabled the account and ended every session after the sign-in credentials, recovery email, and password changed and Advanced Protection was enabled. Recovery rejected the request without a chance to present a valid credential.",
+      "sources": [
+        "https://support.google.com/accounts/answer/7684753?hl=en"
+      ],
+      "checked": "2026-11",
+      "detail": "Up to 7 days"
+    }
+  },
+  "signIn": {
+    "desktop-fresh": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "documented",
+        "note": "A previously registered hardware passkey can be selected on another computer and satisfies both factors.",
+        "sources": [
+          "https://support.google.com/accounts/answer/13548313?hl=en",
+          "https://support.google.com/accounts/answer/6103523?hl=en"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "migration": "Enrollment gave no clear warning about the wait for new methods. Previously trusted sessions were signed out after the changes. The specific trigger for the lockout is unknown.\n\nGoogle says new sign-in and recovery methods can take up to seven days to become trusted. Keep an existing trusted key available while confirming its replacement. [Google’s guidance on new recovery and sign-in methods](https://support.google.com/accounts/answer/7684753?hl=en).",
+  "notes": "Personal Google accounts. Findings identify features that require Advanced Protection and recovery methods that are available only with standard two-step verification.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/fi.google.com.json",
+        "name": "Google Fi",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "regions": [
+          "us"
+        ],
+        "categories": "utilities"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/fit.google.com.json",
+        "name": "Google Fit",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "health"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/pay.google.com.json",
+        "name": "Google Pay",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "payments"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/chat.google.com.json",
+        "name": "Google Chat",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "communication"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/mail.google.com.json",
+        "name": "Gmail",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "email"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/meet.google.com.json",
+        "name": "Google Meet",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "communication"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/play.google.com.json",
+        "name": "Google Play",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "entertainment"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/cloud.google.com.json",
+        "name": "Google Cloud Platform",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "cloud"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/drive.google.com.json",
+        "name": "Google Drive",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "recovery": "https://support.google.com/accounts/answer/185834",
+        "categories": "backup"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/fiber.google.com.json",
+        "name": "Google Fiber",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "regions": [
+          "us"
+        ],
+        "categories": "utilities"
+      }
+    }
+  ]
+}

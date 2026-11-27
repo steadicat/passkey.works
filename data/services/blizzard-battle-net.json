@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Blizzard/Battle.net",
+  "slug": "blizzard-battle-net",
+  "url": "https://blizzard.com",
+  "domains": [
+    "blizzard.com",
+    "battle.net"
+  ],
+  "categories": [
+    "gaming"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.blizzard.com/help/article/380922"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/blizzard.com.json",
+        "name": "Blizzard/Battle.net",
+        "additional-domains": [
+          "battle.net"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://support.blizzard.com/help/article/380922",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

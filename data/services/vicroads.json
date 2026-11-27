@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema.json",
+  "name": "VicRoads",
+  "slug": "vicroads",
+  "url": "https://vicroads.vic.gov.au",
+  "domains": [
+    "vicroads.vic.gov.au"
+  ],
+  "categories": [
+    "government",
+    "transport"
+  ],
+  "regions": [
+    "au"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.vicroads.vic.gov.au/online-services/help-centre/personal-help-centre/passkeys"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Passkeys are not available on myVicRoads business accounts.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/vicroads.vic.gov.au.json",
+        "name": "VicRoads",
+        "passwordless": "allowed",
+        "documentation": "https://www.vicroads.vic.gov.au/online-services/help-centre/personal-help-centre/passkeys",
+        "notes": "Passkeys are not available on myVicRoads business accounts.",
+        "categories": [
+          "government",
+          "transport"
+        ],
+        "regions": [
+          "au"
+        ]
+      }
+    }
+  ]
+}

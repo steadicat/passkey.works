@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Costco",
+  "slug": "costco",
+  "url": "https://www.costco.com",
+  "domains": [
+    "costco.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Costco",
+        "site_url": "https://www.costco.com/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

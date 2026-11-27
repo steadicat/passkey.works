@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Microsoft Teams",
+  "slug": "microsoft-teams",
+  "url": "https://teams.live.com",
+  "domains": [
+    "teams.live.com",
+    "skype.com"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-passwordless"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/teams.live.com.json",
+        "name": "Microsoft Teams",
+        "additional-domains": [
+          "skype.com"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://learn.microsoft.com/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "communication"
+      }
+    }
+  ]
+}

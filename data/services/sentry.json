@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Sentry",
+  "slug": "sentry",
+  "url": "https://sentry.io",
+  "domains": [
+    "sentry.io"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://blog.sentry.io/2016/06/22/introducing-2fa"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/sentry.io.json",
+        "name": "Sentry",
+        "mfa": "allowed",
+        "documentation": "https://blog.sentry.io/2016/06/22/introducing-2fa",
+        "categories": "developer"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema.json",
+  "name": "ING Bank Slaski [PL]",
+  "slug": "ing-bank-slaski-pl",
+  "url": "https://ing.pl",
+  "domains": [
+    "ing.pl"
+  ],
+  "categories": [
+    "banking"
+  ],
+  "regions": [
+    "pl"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.ing.pl/indywidualni/bankowosc-internetowa/bezpieczenstwo/klucze-zabezpieczen-u2f"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "The first security key requires confirmation at a bank branch.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/i/ing.pl.json",
+        "name": "ING Bank Slaski [PL]",
+        "mfa": "allowed",
+        "documentation": "https://www.ing.pl/indywidualni/bankowosc-internetowa/bezpieczenstwo/klucze-zabezpieczen-u2f",
+        "notes": "The first security key requires confirmation at a bank branch.",
+        "img": "ing.svg",
+        "regions": [
+          "pl"
+        ],
+        "categories": "banking"
+      }
+    }
+  ]
+}

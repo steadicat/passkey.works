@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of Michigan",
+  "slug": "university-of-michigan",
+  "url": "https://umich.edu",
+  "domains": [
+    "umich.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.safecomputing.umich.edu/two-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/umich.edu.json",
+        "name": "University of Michigan",
+        "mfa": "allowed",
+        "documentation": "https://www.safecomputing.umich.edu/two-factor-authentication",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

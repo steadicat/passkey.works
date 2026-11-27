@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Dynadot",
+  "slug": "dynadot",
+  "url": "https://dynadot.com",
+  "domains": [
+    "dynadot.com"
+  ],
+  "categories": [
+    "domains"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.dynadot.com/community/help/question/2-step-verification"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/dynadot.com.json",
+        "name": "Dynadot",
+        "mfa": "allowed",
+        "documentation": "https://www.dynadot.com/community/help/question/2-step-verification",
+        "categories": "domains"
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "$schema": "../schema.json",
+  "name": "Adobe",
+  "slug": "adobe",
+  "url": "https://adobe.com",
+  "domains": [
+    "adobe.com"
+  ],
+  "categories": [
+    "creativity"
+  ],
+  "regions": [],
+  "summary": "Passkeys, including FIDO2 USB security keys, sign in without the password. Password sign-in stays available, and emailed or texted codes reset the password.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html",
+    "recovery": "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-to-adobe-account.html"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkeys sign you in without a password, and setup offers a USB security key under Use another device.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "account.adobe.com accepts passkeys saved on a USB security key that supports FIDO2.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/passkeys-overview.html"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "No limit stated",
+      "note": "Adobe says you can create multiple passkeys and use any of them to sign in. No maximum is given.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Select Remove next to the passkey you want to remove in the Passkeys section.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/remove-saved-passkey.html"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After you enter your email, the sign-in screen offers Sign in with passkey.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Two-step options are the Account Access app, email and SMS. Security keys can't be a second step, and the password stays.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/set-up-two-step-verification.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The passkey guide says to sign in with email and password if a passkey fails. No page describes turning the password off.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/sign-in-to-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The listed two-step methods are the Account Access app, email and SMS. Authenticator-app codes aren't offered.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/set-up-two-step-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The listed two-step methods are the Account Access app, email and SMS. Authenticator-app codes aren't offered.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/set-up-two-step-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The listed two-step methods are the Account Access app, email and SMS. Authenticator-app codes aren't offered.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/set-up-two-step-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "SMS is one optional two-step method next to email and the Account Access app. The passkey flow doesn't mention a text code.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/set-up-two-step-verification.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each two-step method has its own toggle on the Sign-in and security page. Organization policies can block this.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/deactivate-two-step-verification.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-with-two-step-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A phone number can reset the password without email. Adobe says only org-managed accounts can't remove the phone, implying personal accounts can.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password-using-phone-verification.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-with-two-step-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can reset the password with a code sent to your email or phone, then sign in with the password.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password-using-phone-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Recovery pages list only email, phone and the Account Access app. Without two of them Adobe recommends creating a new account.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-to-adobe-account.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-with-two-step-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Sign-in and recovery pages use email, phone and the Account Access app. None mentions security questions.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-to-adobe-account.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password.html"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "A code sent to your email or phone resets the password right away, plus a phone code if two-step is on. No waiting period is described.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password-using-phone-verification.html"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The password stays usable while you add or remove passkeys one at a time. No waiting period is described.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/remove-saved-passkey.html"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Account Access app signs you in with a tap. You can turn it off from the Two-step verification section.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/set-up-passwordless-sign-in-with-adobe-account-access-app.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/deactivate-adobe-account-access-app.html"
+      ],
+      "checked": "2026-11"
+    },
+    "federated-can-disconnect": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Social accounts can be disconnected under Social sign-in. You may be asked to create a password first.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/manage-your-account/disconnect-social-account-from-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Without two of email, phone and the Account Access app, Adobe recommends a new account. Support only cancels old subscriptions.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-to-adobe-account.html"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Add a passkey on each security key: Sign-in and security > Passkeys > Add > Use another device > A USB security key.\n- Password sign-in can't be turned off and stays the fallback if a passkey fails.\n- Keep your email and phone current. With two-step on, losing two of email, phone and the Account Access app loses the account.\n- Removing a passkey from Adobe doesn't delete it from the key or device.",
+  "notes": "The docs don't say whether two-step verification or Adobe's unusual sign-in email codes still apply after a passkey sign-in. The two-step page mentions emailed codes for unusual sign-ins even with two-step off.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/adobe.com.json",
+        "name": "Adobe",
+        "passwordless": "allowed",
+        "documentation": "https://helpx.adobe.com/manage-account/using/secure-sign-in-with-passkey.html",
+        "categories": "creativity"
+      }
+    }
+  ]
+}

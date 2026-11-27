@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "dmarcian",
+  "slug": "dmarcian",
+  "url": "https://dmarcian.com",
+  "domains": [
+    "dmarcian.com"
+  ],
+  "categories": [
+    "security"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://dmarcian.com/secure-dmarcian-2fa/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/dmarcian.com.json",
+        "name": "dmarcian",
+        "mfa": "allowed",
+        "documentation": "https://dmarcian.com/secure-dmarcian-2fa/",
+        "categories": "security"
+      }
+    }
+  ]
+}

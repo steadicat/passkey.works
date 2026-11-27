@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema.json",
+  "name": "European Commission",
+  "slug": "european-commission",
+  "url": "https://webgate.ec.europa.eu",
+  "domains": [
+    "webgate.ec.europa.eu"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "at",
+    "be",
+    "bg",
+    "hr",
+    "cy",
+    "cz",
+    "dk",
+    "ee",
+    "fi",
+    "fr",
+    "de",
+    "gr",
+    "hu",
+    "ie",
+    "it",
+    "lv",
+    "lt",
+    "lu",
+    "mt",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "si",
+    "es",
+    "se"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://webgate.ec.europa.eu/cas/manuals/EU_Login_Tutorial.pdf"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/webgate.ec.europa.eu.json",
+        "name": "European Commission",
+        "mfa": "allowed",
+        "documentation": "https://webgate.ec.europa.eu/cas/manuals/EU_Login_Tutorial.pdf",
+        "regions": [
+          "at",
+          "be",
+          "bg",
+          "hr",
+          "cy",
+          "cz",
+          "dk",
+          "ee",
+          "fi",
+          "fr",
+          "de",
+          "gr",
+          "hu",
+          "ie",
+          "it",
+          "lv",
+          "lt",
+          "lu",
+          "mt",
+          "nl",
+          "pl",
+          "pt",
+          "ro",
+          "sk",
+          "si",
+          "es",
+          "se"
+        ],
+        "categories": "government"
+      }
+    }
+  ]
+}

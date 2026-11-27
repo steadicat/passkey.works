@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Tailscale",
+  "slug": "tailscale",
+  "url": "https://tailscale.com",
+  "domains": [
+    "tailscale.com"
+  ],
+  "categories": [
+    "remote"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://tailscale.com/kb/1269"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/tailscale.com.json",
+        "name": "Tailscale",
+        "passwordless": "allowed",
+        "documentation": "https://tailscale.com/kb/1269",
+        "categories": "remote"
+      }
+    }
+  ]
+}

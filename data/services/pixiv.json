@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Pixiv",
+  "slug": "pixiv",
+  "url": "https://pixiv.net",
+  "domains": [
+    "pixiv.net"
+  ],
+  "categories": [
+    "social",
+    "creativity"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.pixiv.help/hc/articles/32291223415449"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/pixiv.net.json",
+        "name": "Pixiv",
+        "passwordless": "allowed",
+        "documentation": "https://www.pixiv.help/hc/articles/32291223415449",
+        "categories": [
+          "social",
+          "creativity"
+        ]
+      }
+    }
+  ]
+}

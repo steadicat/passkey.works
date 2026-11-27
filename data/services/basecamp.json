@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Basecamp",
+  "slug": "basecamp",
+  "url": "https://basecamp.com",
+  "domains": [
+    "basecamp.com"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://3.basecamp-help.com/article/443--"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/basecamp.com.json",
+        "name": "Basecamp",
+        "mfa": "allowed",
+        "documentation": "https://3.basecamp-help.com/article/443--",
+        "categories": "communication"
+      }
+    }
+  ]
+}

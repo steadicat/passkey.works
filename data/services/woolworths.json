@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Woolworths",
+  "slug": "woolworths",
+  "url": "https://woolworths.com.au",
+  "domains": [
+    "woolworths.com.au"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "au"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/woolworths.com.au.json",
+        "name": "Woolworths",
+        "passwordless": "allowed",
+        "categories": "retail",
+        "regions": [
+          "au"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "MyFRITZ!Net",
+  "slug": "myfritz-net",
+  "url": "https://myfritz.net",
+  "domains": [
+    "myfritz.net"
+  ],
+  "categories": [
+    "remote"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://en.avm.de/myfritz/faqs/security-tips-for-using-myfritz/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/myfritz.net.json",
+        "name": "MyFRITZ!Net",
+        "mfa": "allowed",
+        "documentation": "https://en.avm.de/myfritz/faqs/security-tips-for-using-myfritz/",
+        "categories": "remote"
+      }
+    }
+  ]
+}

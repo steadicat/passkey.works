@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of British Columbia",
+  "slug": "university-of-british-columbia",
+  "url": "https://ubc.ca",
+  "domains": [
+    "ubc.ca"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "ca"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://privacymatters.ubc.ca/test-faqs"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/ubc.ca.json",
+        "name": "University of British Columbia",
+        "mfa": "allowed",
+        "documentation": "https://privacymatters.ubc.ca/test-faqs",
+        "regions": [
+          "ca"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

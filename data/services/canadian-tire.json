@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema.json",
+  "name": "Canadian Tire",
+  "slug": "canadian-tire",
+  "url": "https://canadiantire.ca",
+  "domains": [
+    "canadiantire.ca",
+    "triangle.com",
+    "sportchek.ca",
+    "marks.com",
+    "partycity.ca"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "ca"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://triangle.canadiantire.ca/en/my-account/account-settings/passkey.html"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/canadiantire.ca.json",
+        "name": "Canadian Tire",
+        "additional-domains": [
+          "triangle.com",
+          "sportchek.ca",
+          "marks.com",
+          "partycity.ca"
+        ],
+        "passwordless": "allowed",
+        "categories": "retail",
+        "documentation": "https://triangle.canadiantire.ca/en/my-account/account-settings/passkey.html",
+        "regions": [
+          "ca"
+        ]
+      }
+    }
+  ]
+}

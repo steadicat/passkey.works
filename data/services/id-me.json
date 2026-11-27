@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "ID.me",
+  "slug": "id-me",
+  "url": "https://id.me",
+  "domains": [
+    "id.me"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.id.me/hc/en-us/articles/360018113053"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/i/id.me.json",
+        "name": "ID.me",
+        "mfa": "allowed",
+        "documentation": "https://help.id.me/hc/en-us/articles/360018113053",
+        "regions": [
+          "us"
+        ],
+        "categories": "identity"
+      }
+    }
+  ]
+}

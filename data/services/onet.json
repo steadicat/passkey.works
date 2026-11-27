@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Onet",
+  "slug": "onet",
+  "url": "https://onet.pl",
+  "domains": [
+    "onet.pl"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [
+    "pl"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://pomoc.poczta.onet.pl/baza-wiedzy/czym-jest-weryfikacja-dwuetapowa/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/onet.pl.json",
+        "name": "Onet",
+        "mfa": "allowed",
+        "documentation": "https://pomoc.poczta.onet.pl/baza-wiedzy/czym-jest-weryfikacja-dwuetapowa/",
+        "regions": [
+          "pl"
+        ],
+        "categories": "email"
+      }
+    }
+  ]
+}

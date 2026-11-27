@@ -1,0 +1,356 @@
+{
+  "$schema": "../schema.json",
+  "name": "Shopify",
+  "slug": "shopify",
+  "url": "https://shopify.com",
+  "domains": [
+    "shopify.com"
+  ],
+  "categories": [
+    "other"
+  ],
+  "regions": [],
+  "summary": "Passkeys replace the password and security keys work as two-step after it, with 10 recovery codes; password and email-code logins stay available alongside passkeys.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+    "recovery": "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Shopify says a passkey replaces the password; its docs describe only device passkeys, but Corbado's 2023 test saw the browser offer a security key when creating one.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "https://www.corbado.com/blog/shopify-passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Docs say a passkey isn't a two-step method and protects the logins that use it, implying no two-step prompt after it. Inactive accounts may get an emailed code.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security keys work as two-step after the password in Chrome, Firefox, Edge, Opera and Safari Technology Preview on desktop.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The security-key browser list includes Chrome and Firefox for Android and Brave for iOS (two-step after the password).",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Shopify app login steps list “Security key” as a two-step method after the password; the page doesn't say how the key connects.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-login",
+        "https://help.shopify.com/en/manual/your-account/logging-in/log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Shopify app login steps list “Security key” as a two-step method after the password; the page doesn't say how the key connects.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-login",
+        "https://help.shopify.com/en/manual/your-account/logging-in/log-in"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkeys are listed as a sign-in method that replaces the password; security keys are enrolled separately as two-step methods.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "Multiple; no limit stated",
+      "note": "Docs say you can enroll multiple security keys and create more than one passkey; no maximum is stated, so three is assumed but not confirmed.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key",
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "You name each security key enrolled for two-step; passkeys are listed by creation date and where saved, with no naming step described.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key",
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each passkey and each two-step method has its own remove control in account settings.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "If security keys are your only two-step methods and you remove synced passkeys, password and email-code logins still end at the key (or a recovery code).",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate",
+        "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Docs list password, email code and third-party login as other ways to log in alongside a passkey; no setting to remove the password is described.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Authenticator apps are one optional two-step method; a security key or passkey can be used instead.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key",
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Authenticator codes are offered only if you set up an authenticator app as a two-step method.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/authenticator-app",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-login"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Any two-step method, including an authenticator app, can be removed from account settings.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "SMS can't be set up as a new two-step method.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/sms"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "New accounts can't add SMS; accounts that already use it keep it until they remove it.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/sms"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The SMS method can be removed, and once removed it can't be added back.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/sms"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Password reset and account recovery use email codes and Stripe ID checks; no text-message recovery is described.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login",
+        "https://help.shopify.com/en/manual/your-account/logging-in/reset-password"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "An email code is a login method. With two-step on, it's followed by the two-step prompt; with only a passkey (and secure sign-in not required) it can log you in.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login",
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Verification prompts accept a passkey or two-step method, but the older Security page asks for the password to turn on two-step.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Recovery codes, other methods, or account recovery with an emailed code and possible Stripe ID check; Shopify Support for the rest.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/recovery-codes",
+        "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "10 single-use codes",
+      "note": "Two-step setup issues 10 single-use recovery codes you can download or print and regenerate. An account with only passkeys has none.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/recovery-codes",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Login and recovery docs use passwords, email codes, recovery codes and ID verification; no security questions are mentioned.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login",
+        "https://help.shopify.com/en/manual/your-account/logging-in/identity-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Password reset doesn't remove passkeys or two-step. Account recovery is reviewed, possibly with an ID check, before access is restored, with a confirmation email.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/recovery-codes",
+        "https://help.shopify.com/en/manual/your-account/logging-in/reset-password"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Docs say to set up the replacement before removing a method, block removing your only required method, and describe no waiting period.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/sms",
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "“Sign in with passkey” logs in without typing the email first (device passkeys).",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "username-first": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Security keys are used for two-step after the email and password, so Shopify already knows which credentials to ask for.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/security-key",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-login"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Shopify mobile prompts are a backup two-step method and can be removed like any other method.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "federated-can-disconnect": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Resetting the password removes third-party logins such as Sign in with Google or Apple.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/reset-password"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "When every method and the recovery codes are lost, an identity-verification request is reviewed before access is restored.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/sms",
+        "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/recovery-codes"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Devices section lists recent logins and lets you log out one device or all.",
+      "sources": [
+        "https://help.shopify.com/en/manual/your-account/logging-in/log-in"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Enroll two or more security keys as two-step methods and save the 10 recovery codes offline before removing anything.\n- If SMS is a method, set up the replacement first, then remove SMS; it can't be added back.\n- Remove authenticator-app and Shopify mobile-prompt methods once the keys work.\n- A passkey login skips two-step, so remove synced passkeys if every login should need the key.\n- Account recovery removes every passkey and two-step method, and it's reviewed before access returns; keep recovery codes safe.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/shopify.com.json",
+        "name": "Shopify",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
+        "categories": "other"
+      }
+    }
+  ]
+}

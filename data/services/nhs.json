@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "NHS",
+  "slug": "nhs",
+  "url": "https://nhs.uk",
+  "domains": [
+    "nhs.uk"
+  ],
+  "categories": [
+    "health"
+  ],
+  "regions": [
+    "gb"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.login.nhs.uk/manage/passkeys/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/nhs.uk.json",
+        "name": "NHS",
+        "passwordless": "allowed",
+        "documentation": "https://help.login.nhs.uk/manage/passkeys/",
+        "categories": "health",
+        "regions": [
+          "gb"
+        ]
+      }
+    }
+  ]
+}

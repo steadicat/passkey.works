@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "MongoDB",
+  "slug": "mongodb",
+  "url": "https://mongodb.com",
+  "domains": [
+    "mongodb.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.atlas.mongodb.com/security-multi-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/mongodb.com.json",
+        "name": "MongoDB",
+        "mfa": "allowed",
+        "documentation": "https://docs.atlas.mongodb.com/security-multi-factor-authentication/",
+        "categories": "developer"
+      }
+    }
+  ]
+}

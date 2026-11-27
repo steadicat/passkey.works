@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "name": "Chase",
+  "slug": "chase",
+  "url": "https://chase.com",
+  "domains": [
+    "chase.com"
+  ],
+  "categories": [
+    "banking"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Passkeys only work on the web.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/chase.com.json",
+        "name": "Chase",
+        "passwordless": "allowed",
+        "documentation": "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+        "notes": "Passkeys only work on the web.",
+        "regions": [
+          "us"
+        ],
+        "categories": "banking"
+      }
+    }
+  ]
+}

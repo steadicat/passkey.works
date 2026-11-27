@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Cal Poly Pomona",
+  "slug": "cal-poly-pomona",
+  "url": "https://cpp.edu",
+  "domains": [
+    "cpp.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://cpp.service-now.com/ehelp?id=kb_article&sys_id=ed4dcbc3dbeb1f449bba68461b96198e"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/cpp.edu.json",
+        "name": "Cal Poly Pomona",
+        "mfa": "allowed",
+        "documentation": "https://cpp.service-now.com/ehelp?id=kb_article&sys_id=ed4dcbc3dbeb1f449bba68461b96198e",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

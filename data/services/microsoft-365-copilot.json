@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema.json",
+  "name": "Microsoft 365 Copilot",
+  "slug": "microsoft-365-copilot",
+  "url": "https://m365.cloud.microsoft",
+  "domains": [
+    "m365.cloud.microsoft",
+    "login.microsoftonline.com",
+    "office.microsoft.com",
+    "microsoft365.com",
+    "office365.com",
+    "office.com",
+    "yammer.com"
+  ],
+  "categories": [
+    "other"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/m365.cloud.microsoft.json",
+        "name": "Microsoft 365 Copilot",
+        "additional-domains": [
+          "login.microsoftonline.com",
+          "office.microsoft.com",
+          "microsoft365.com",
+          "office365.com",
+          "office.com",
+          "yammer.com"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4",
+        "categories": "other"
+      }
+    }
+  ]
+}

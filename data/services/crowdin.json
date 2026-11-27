@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema.json",
+  "name": "Crowdin",
+  "slug": "crowdin",
+  "url": "https://crowdin.com",
+  "domains": [
+    "crowdin.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/crowdin.com.json",
+        "name": "Crowdin",
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "categories": "developer"
+      }
+    }
+  ]
+}

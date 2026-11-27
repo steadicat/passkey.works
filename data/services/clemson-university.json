@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Clemson University",
+  "slug": "clemson-university",
+  "url": "https://clemson.edu",
+  "domains": [
+    "clemson.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://2fa.app.clemson.edu/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/clemson.edu.json",
+        "name": "Clemson University",
+        "mfa": "allowed",
+        "documentation": "https://2fa.app.clemson.edu/",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

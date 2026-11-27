@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Open Collective",
+  "slug": "open-collective",
+  "url": "https://opencollective.com",
+  "domains": [
+    "opencollective.com"
+  ],
+  "categories": [
+    "crowdfunding"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.opencollective.com/help/product/two-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/opencollective.com.json",
+        "name": "Open Collective",
+        "mfa": "allowed",
+        "documentation": "https://docs.opencollective.com/help/product/two-factor-authentication",
+        "categories": "crowdfunding"
+      }
+    }
+  ]
+}

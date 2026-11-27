@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Dell",
+  "slug": "dell",
+  "url": "https://dell.com",
+  "domains": [
+    "dell.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.dell.com/en-uk/lp/protect-your-account-faq"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/dell.com.json",
+        "name": "Dell",
+        "passwordless": "allowed",
+        "documentation": "https://www.dell.com/en-uk/lp/protect-your-account-faq",
+        "categories": "retail"
+      }
+    }
+  ]
+}

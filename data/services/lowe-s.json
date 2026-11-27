@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Lowe's",
+  "slug": "lowe-s",
+  "url": "https://lowes.com",
+  "domains": [
+    "lowes.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/l/lowes.com.json",
+        "name": "Lowe's",
+        "passwordless": "allowed",
+        "categories": "retail",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

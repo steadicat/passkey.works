@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeOverview from '../../components/HomeOverview.astro';
+import MeteorIcon from '../../components/MeteorIcon.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import ServiceDialog from '../../components/ServiceDialog.astro';
+import { getEntries, MODE_LABEL, type Entry } from '../../lib/data.ts';
+
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const description = entry.summary ??
+  `${entry.name}: ${MODE_LABEL[entry.passkeyMode].toLowerCase()}. ${entry.score.percent !== null ? `${entry.score.percent}% key score.` : 'Not reviewed yet.'}`;
+---
+
+<Base title={entry.name} description={description}>
+  <div data-service-page>
+    <a class="back small" href="/#sites"><MeteorIcon name="arrow-left" /> All sites</a>
+    <ServiceDetail entry={entry} />
+  </div>
+  <template id="directory-overview"><HomeOverview /></template>
+  <ServiceDialog />
+</Base>
+
+<style>
+  .back { display: inline-flex; align-items: center; gap: 0.35em; margin-bottom: 1rem; text-decoration: none; }
+</style>

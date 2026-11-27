@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema.json",
+  "name": "Nord Account",
+  "slug": "nord-account",
+  "url": "https://nordvpn.com",
+  "domains": [
+    "nordvpn.com",
+    "nordaccount.com",
+    "nordpass.com",
+    "nordlocker.com"
+  ],
+  "categories": [
+    "vpn",
+    "identity",
+    "backup"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.nordvpn.com/hc/articles/19442299167889"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/nordvpn.com.json",
+        "name": "NordVPN",
+        "additional-domains": [
+          "nordaccount.com"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://support.nordvpn.com/hc/articles/19442299167889",
+        "categories": "vpn"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/nordpass.com.json",
+        "name": "NordPass",
+        "additional-domains": [
+          "nordaccount.com"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://support.nordpass.com/hc/en-us/articles/360002770497",
+        "categories": "identity"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/nordlocker.com.json",
+        "name": "NordLocker",
+        "additional-domains": [
+          "nordaccount.com"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://support.nordpass.com/hc/en-us/articles/360002770497",
+        "categories": "backup"
+      }
+    }
+  ]
+}

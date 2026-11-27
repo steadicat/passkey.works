@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Delinea",
+  "slug": "delinea",
+  "url": "https://delinea.com",
+  "domains": [
+    "delinea.com"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.delinea.com/ss/10.8.0/authentication/two-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/delinea.com.json",
+        "name": "Delinea",
+        "mfa": "allowed",
+        "documentation": "https://docs.delinea.com/ss/10.8.0/authentication/two-factor-authentication",
+        "categories": "identity"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Virginia Commonwealth University",
+  "slug": "virginia-commonwealth-university",
+  "url": "https://vcu.edu",
+  "domains": [
+    "vcu.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://ts.vcu.edu/askit/essential-computing/information-security/2factor/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/vcu.edu.json",
+        "name": "Virginia Commonwealth University",
+        "mfa": "allowed",
+        "documentation": "https://ts.vcu.edu/askit/essential-computing/information-security/2factor/",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

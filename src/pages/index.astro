@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeOverview from '../components/HomeOverview.astro';
+import DirectoryColumns from '../components/DirectoryColumns.astro';
+import ServiceDirectory from '../components/ServiceDirectory.astro';
+import ServiceDialog from '../components/ServiceDialog.astro';
+import { DIRECTORY_GROUPS } from '../lib/directory.ts';
+import { getEntries } from '../lib/data.ts';
+import { SCENARIOS } from '../lib/scenarios.ts';
+
+const entries = (await getEntries()).filter((entry) => entry.score.percent !== null);
+
+---
+
+<Base>
+  <HomeOverview />
+
+  <section id="sites" aria-labelledby="directory-heading">
+    <div class="section-head">
+      <h2 id="directory-heading">Directory</h2>
+    </div>
+    <form class="filters" id="filters" role="search" onsubmit="return false">
+      <div class="toolbar">
+        <label>
+          <span class="sr-only">Search sites</span>
+          <input type="search" name="q" placeholder={`Search ${entries.length} sites`} autocomplete="off" />
+        </label>
+        <button type="button" id="choose-filters" class="btn" aria-controls="filter-options" aria-expanded="false" hidden>
+          Choose filters
+        </button>
+        <button type="button" id="choose-columns" class="btn" aria-controls="column-options" aria-expanded="false" hidden>
+          Choose columns
+        </button>
+      </div>
+      <div class="panel filter-options" id="filter-options" hidden>
+        <div class="filter-groups">
+          <fieldset>
+            <legend>Must pass</legend>
+            <div class="must-groups">
+              {DIRECTORY_GROUPS.map((group) => (
+                <fieldset>
+                  <legend>{group.label}</legend>
+                  {group.columns.map(({ id, label }) => (
+                    <label><input type="checkbox" name="must" value={id} /> {label}</label>
+                  ))}
+                </fieldset>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Survives</legend>
+            {SCENARIOS.map((scenario) => (
+              <label><input type="checkbox" name="scenario" value={scenario.id} /> {scenario.title}</label>
+            ))}
+          </fieldset>
+        </div>
+        <button type="reset" class="btn">Clear</button>
+      </div>
+    </form>
+    <DirectoryColumns />
+    <ServiceDirectory entries={entries} />
+    <p class="empty muted" role="status" data-empty hidden>No sites match these filters.</p>
+  </section>
+  {entries[0] && <ServiceDialog entry={entries[0]} />}
+</Base>
+
+<script>
+  import { initFilters } from '../scripts/filter.ts';
+  initFilters();
+</script>
+
+<style>
+  #sites {
+    scroll-margin-top: 4rem;
+  }
+  .filters {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .toolbar { display: flex; gap: 0.5rem; }
+  .toolbar label { display: flex; flex: 1; min-width: 0; }
+  .toolbar input { min-width: 0; height: auto; min-height: 2.5em; }
+  .toolbar .btn { justify-content: center; border-radius: 0.875rem; }
+  .toolbar .btn[aria-expanded='true'], .toolbar .btn:active {
+    border-color: var(--ink-2);
+    background: var(--surface-2);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+  .toolbar .btn[hidden] { display: none; }
+  @media (scripting: enabled) {
+    .toolbar .btn[hidden] { display: inline-flex; visibility: hidden; }
+  }
+  .filter-options { padding: 1rem; }
+  .filter-groups {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .must-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+  }
+  .must-groups legend { color: var(--ink-2); font-size: 0.8125rem; }
+  @media (max-width: 45rem) {
+    .filter-groups { grid-template-columns: minmax(0, 1fr); }
+  }
+  fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+  legend { padding: 0; margin-bottom: 0.4rem; font-weight: 650; }
+  fieldset label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding-block: 0.15rem;
+    font-size: 0.875rem;
+  }
+  fieldset input { flex: none; margin: 0; }
+  @media (max-width: 32rem) {
+    .toolbar { gap: 0.375rem; }
+    .toolbar .btn { max-width: 30%; padding-inline: 0.5rem; line-height: 1.2; }
+  }
+  .empty {
+    padding: 20px 0;
+  }
+</style>

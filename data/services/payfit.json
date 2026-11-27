@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema.json",
+  "name": "PayFit",
+  "slug": "payfit",
+  "url": "https://payfit.com",
+  "domains": [
+    "payfit.com"
+  ],
+  "categories": [
+    "finance"
+  ],
+  "regions": [
+    "de",
+    "es",
+    "fr",
+    "gb"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.payfit.com/en/articles/73141#h_ac4cfb3047"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "TOTP or SMS must be used to set up passkeys.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/payfit.com.json",
+        "name": "PayFit",
+        "passwordless": "allowed",
+        "documentation": "https://support.payfit.com/en/articles/73141#h_ac4cfb3047",
+        "notes": "TOTP or SMS must be used to set up passkeys.",
+        "categories": "finance",
+        "regions": [
+          "de",
+          "es",
+          "fr",
+          "gb"
+        ]
+      }
+    }
+  ]
+}

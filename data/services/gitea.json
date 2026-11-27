@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Gitea",
+  "slug": "gitea",
+  "url": "https://gitea.com",
+  "domains": [
+    "gitea.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.gitea.com/usage/multi-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Gitea",
+        "site_url": "https://docs.gitea.com/usage/multi-factor-authentication",
+        "features": {
+          "login": true,
+          "mfa": true
+        }
+      }
+    }
+  ]
+}

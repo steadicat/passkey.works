@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "The University of Sydney",
+  "slug": "the-university-of-sydney",
+  "url": "https://sydney.edu.au",
+  "domains": [
+    "sydney.edu.au"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "au"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.sydney.edu.au/students/log-in-to-university-systems.html"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/sydney.edu.au.json",
+        "name": "The University of Sydney",
+        "mfa": "allowed",
+        "documentation": "https://www.sydney.edu.au/students/log-in-to-university-systems.html",
+        "regions": [
+          "au"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

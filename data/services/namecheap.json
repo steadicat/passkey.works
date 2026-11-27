@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Namecheap",
+  "slug": "namecheap",
+  "url": "https://namecheap.com",
+  "domains": [
+    "namecheap.com"
+  ],
+  "categories": [
+    "domains"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.namecheap.com/security/2fa-two-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/namecheap.com.json",
+        "name": "Namecheap",
+        "mfa": "allowed",
+        "documentation": "https://www.namecheap.com/security/2fa-two-factor-authentication/",
+        "categories": "domains"
+      }
+    }
+  ]
+}

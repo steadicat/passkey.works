@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Daylite",
+  "slug": "daylite",
+  "url": "https://www.marketcircle.com",
+  "domains": [
+    "marketcircle.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.marketcircle.com/account/login"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Daylite",
+        "site_url": "https://www.marketcircle.com/account/login",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

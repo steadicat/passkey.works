@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Corbado",
+  "slug": "corbado",
+  "url": "https://corbado.com",
+  "domains": [
+    "corbado.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://app.corbado.com/signin"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Corbado",
+        "site_url": "https://app.corbado.com/signin",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

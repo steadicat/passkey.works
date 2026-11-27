@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "imo",
+  "slug": "imo",
+  "url": "https://imo.im",
+  "domains": [
+    "imo.im"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "imo",
+        "site_url": "https://imo.im/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

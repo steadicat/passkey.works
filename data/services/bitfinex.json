@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bitfinex",
+  "slug": "bitfinex",
+  "url": "https://bitfinex.com",
+  "domains": [
+    "bitfinex.com"
+  ],
+  "categories": [
+    "cryptocurrencies"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.bitfinex.com/hc/en-us/sections/900000097443",
+    "recovery": "https://support.bitfinex.com/hc/en-us/articles/360021325054"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bitfinex.com.json",
+        "name": "Bitfinex",
+        "mfa": "allowed",
+        "documentation": "https://support.bitfinex.com/hc/en-us/sections/900000097443",
+        "recovery": "https://support.bitfinex.com/hc/en-us/articles/360021325054",
+        "categories": "cryptocurrencies"
+      }
+    }
+  ]
+}

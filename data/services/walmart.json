@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Walmart",
+  "slug": "walmart",
+  "url": "https://walmart.com",
+  "domains": [
+    "walmart.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.walmart.com/help/article/passkeys/79bc4a57374146c497ebe3bf8d4f9b10"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/walmart.com.json",
+        "name": "Walmart",
+        "passwordless": "allowed",
+        "documentation": "https://www.walmart.com/help/article/passkeys/79bc4a57374146c497ebe3bf8d4f9b10",
+        "regions": [
+          "us"
+        ],
+        "categories": "retail"
+      }
+    }
+  ]
+}

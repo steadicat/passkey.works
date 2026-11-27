@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema.json",
+  "name": "Connecticut DRS myconneCT",
+  "slug": "connecticut-drs-myconnect",
+  "url": "https://drs.ct.gov/eservices/",
+  "domains": [
+    "drs.ct.gov"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://portal.ct.gov/drs/myconnect/myconnect-2/faq"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/drs.ct.gov.json",
+        "name": "Connecticut DRS myconneCT",
+        "url": "https://drs.ct.gov/eservices/",
+        "img": "drs.ct.gov.png",
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "documentation": "https://portal.ct.gov/drs/myconnect/myconnect-2/faq",
+        "categories": "government",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

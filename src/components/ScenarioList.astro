@@ -1,0 +1,127 @@
+---
+import { VALUES } from '../lib/criteria.ts';
+import type { Entry } from '../lib/data.ts';
+import { SCENARIOS } from '../lib/scenarios.ts';
+import Symbol from './Symbol.astro';
+import MeteorIcon from './MeteorIcon.astro';
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const valueLabel = (v: string) => VALUES.find((x) => x.id === v)!.label;
+---
+
+<ul class="scenarios">
+  {
+    SCENARIOS.map((s) => {
+      const r = entry.scenarios[s.id];
+      return (
+        <li class={`o-${r.outcome}`}>
+          <details>
+            <summary>
+              <Symbol scenario={r.outcome} />
+              <span class="what">
+                <span class="title">{s.title}</span>
+                <span class="small muted">
+                  Desired: {s.desired}.{' '}
+                  {r.outcome === 'pass' ? 'It does.' : r.outcome === 'fail' ? 'It doesn’t.' : 'Not enough data yet.'}
+                </span>
+              </span>
+              <MeteorIcon name="chevron-down" class="disclosure" />
+            </summary>
+            <ul class="reasons small">
+              {r.reasons.map((x) => (
+                <li>
+                  <a href={`#c-${x.criterion}`}>
+                    <span class="reason-name">{x.label}</span>
+                    <span class="result"><Symbol scenario={x.outcome} />{valueLabel(x.value)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .scenarios {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .scenarios > li {
+    border-top: 1px solid var(--line);
+  }
+  .scenarios > li:first-child {
+    border-top: none;
+  }
+  summary {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .disclosure {
+    flex: none;
+    margin-top: 0.2rem;
+    margin-left: auto;
+    color: var(--ink-2);
+  }
+  details[open] .disclosure {
+    transform: rotate(180deg);
+  }
+  summary:focus-visible, .reasons a:focus-visible {
+    outline: none;
+  }
+  summary:focus-visible .title, .reasons a:focus-visible .reason-name {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+  .what {
+    display: grid;
+    gap: 2px;
+  }
+  .title {
+    font-weight: 600;
+  }
+  .reasons {
+    list-style: none;
+    margin: 0 1rem 1rem;
+    padding: 0;
+    background: color-mix(in srgb, var(--surface-2) 55%, var(--surface));
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .reasons li + li { border-top: 1px solid var(--line); }
+  .reasons a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .reasons a:hover, .reasons a:focus-visible { background: var(--surface-2); }
+  .reason-name {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-3);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  .result {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink-2);
+  }
+</style>

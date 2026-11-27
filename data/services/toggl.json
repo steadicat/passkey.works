@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Toggl",
+  "slug": "toggl",
+  "url": "https://toggl.com",
+  "domains": [
+    "toggl.com"
+  ],
+  "categories": [
+    "task"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.toggl.com/how-to-set-up-and-log-in-with-a-passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/toggl.com.json",
+        "name": "Toggl",
+        "passwordless": "allowed",
+        "documentation": "https://support.toggl.com/how-to-set-up-and-log-in-with-a-passkey",
+        "categories": "task"
+      }
+    }
+  ]
+}

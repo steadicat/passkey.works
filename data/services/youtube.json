@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema.json",
+  "name": "YouTube",
+  "slug": "youtube",
+  "url": "https://youtube.com",
+  "domains": [
+    "youtube.com"
+  ],
+  "categories": [
+    "entertainment"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://safety.google/authentication/passkey/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/y/youtube.com.json",
+        "name": "YouTube",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://safety.google/authentication/passkey/",
+        "categories": "entertainment"
+      }
+    }
+  ]
+}

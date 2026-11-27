@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Ticketmaster",
+  "slug": "ticketmaster",
+  "url": "https://ticketmaster.com",
+  "domains": [
+    "ticketmaster.com"
+  ],
+  "categories": [
+    "tickets"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.ticketmaster.com/hc/articles/37580664256145"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/ticketmaster.com.json",
+        "name": "Ticketmaster",
+        "passwordless": "allowed",
+        "documentation": "https://help.ticketmaster.com/hc/articles/37580664256145",
+        "categories": "tickets"
+      }
+    }
+  ]
+}

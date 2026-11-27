@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Gandi",
+  "slug": "gandi",
+  "url": "https://gandi.net",
+  "domains": [
+    "gandi.net"
+  ],
+  "categories": [
+    "domains"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.gandi.net/en/account_management/security/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/gandi.net.json",
+        "name": "Gandi",
+        "mfa": "allowed",
+        "documentation": "https://docs.gandi.net/en/account_management/security/",
+        "categories": "domains"
+      }
+    }
+  ]
+}

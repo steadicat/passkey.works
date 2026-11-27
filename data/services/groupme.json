@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "GroupMe",
+  "slug": "groupme",
+  "url": "https://groupme.com",
+  "domains": [
+    "groupme.com"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/groupme.com.json",
+        "name": "GroupMe",
+        "passwordless": "allowed",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "communication"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Wefunder",
+  "slug": "wefunder",
+  "url": "https://wefunder.com",
+  "domains": [
+    "wefunder.com"
+  ],
+  "categories": [
+    "crowdfunding"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.wefunder.com/en_US/multifactor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wefunder.com.json",
+        "name": "Wefunder",
+        "mfa": "allowed",
+        "documentation": "https://help.wefunder.com/en_US/multifactor-authentication",
+        "categories": "crowdfunding"
+      }
+    }
+  ]
+}

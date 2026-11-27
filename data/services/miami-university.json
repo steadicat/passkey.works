@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Miami University",
+  "slug": "miami-university",
+  "url": "https://miamioh.edu",
+  "domains": [
+    "miamioh.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.miamioh.edu/it-services/special-groups/info-security/duo/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/miamioh.edu.json",
+        "name": "Miami University",
+        "mfa": "allowed",
+        "documentation": "https://www.miamioh.edu/it-services/special-groups/info-security/duo/",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

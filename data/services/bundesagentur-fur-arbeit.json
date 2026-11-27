@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bundesagentur für Arbeit",
+  "slug": "bundesagentur-fur-arbeit",
+  "url": "https://arbeitsagentur.de",
+  "domains": [
+    "arbeitsagentur.de"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "de"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.arbeitsagentur.de/passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/arbeitsagentur.de.json",
+        "name": "Bundesagentur für Arbeit",
+        "passwordless": "allowed",
+        "documentation": "https://www.arbeitsagentur.de/passkey",
+        "regions": [
+          "de"
+        ],
+        "categories": "government"
+      }
+    }
+  ]
+}

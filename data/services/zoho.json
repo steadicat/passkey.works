@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "name": "Zoho",
+  "slug": "zoho",
+  "url": "https://zoho.com",
+  "domains": [
+    "zoho.com"
+  ],
+  "categories": [
+    "communication",
+    "email",
+    "marketing",
+    "remote"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.zoho.com/portal/en/kb/accounts/multi-factor-authentication/articles/mfa-security-key"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/z/zoho.com.json",
+        "name": "Zoho",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://help.zoho.com/portal/en/kb/accounts/multi-factor-authentication/articles/mfa-security-key",
+        "categories": [
+          "communication",
+          "email",
+          "marketing",
+          "remote"
+        ]
+      }
+    }
+  ]
+}

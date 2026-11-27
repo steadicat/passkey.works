@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "CVS",
+  "slug": "cvs",
+  "url": "https://cvs.com",
+  "domains": [
+    "cvs.com"
+  ],
+  "categories": [
+    "health"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/cvs.com.json",
+        "name": "CVS",
+        "passwordless": "allowed",
+        "categories": "health"
+      }
+    }
+  ]
+}

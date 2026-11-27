@@ -1,0 +1,299 @@
+{
+  "$schema": "../schema.json",
+  "name": "Cloudflare",
+  "slug": "cloudflare",
+  "url": "https://cloudflare.com",
+  "domains": [
+    "cloudflare.com"
+  ],
+  "categories": [
+    "security",
+    "developer",
+    "domains"
+  ],
+  "regions": [],
+  "summary": "Security keys work only as a second factor after the password; TOTP and email 2FA are optional and can be left off, with no SMS.",
+  "passkeyMode": "mfa",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+    "recovery": "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Security keys are a second factor after the Cloudflare password; the docs describe no passwordless key sign-in.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Security keys are a second factor after the Cloudflare password; the docs describe no passwordless key sign-in.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Security keys are a second factor after the Cloudflare password; the docs describe no passwordless key sign-in.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Hardware keys such as a YubiKey work as 2FA in browsers that support WebAuthn, over USB-A, USB-C, NFC or Bluetooth.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Docs list NFC keys and Android fingerprint as WebAuthn 2FA options, which implies mobile browsers are accepted. Not confirmed with a physical key on a phone.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Keys are enrolled under Two-Factor Authentication > Security Key Authentication, and sign-in uses them only as the second step.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "No limit documented",
+      "note": "Cloudflare recommends configuring multiple security keys; no cap is stated.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You enter a name for each security key or built-in authenticator when adding it.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each security key is edited and deleted from the Security Key Authentication card.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "With both keys and TOTP set up, sign-in prompts for the security key first.",
+      "sources": [
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/",
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "When a security key is enrolled, the 2FA step starts with the key prompt; TOTP is the opt-out.",
+      "sources": [
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "TOTP can be deleted on its own and email 2FA is opt-in, so security keys (plus backup codes) can be the only second factor.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A security key completes the 2FA step; TOTP is an optional separate method.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "TOTP is offered only if you add Mobile App Authentication.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Mobile App Authentication has a Delete method option.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Cloudflare's 2FA methods are security keys, TOTP apps and email; text messages are not offered.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Cloudflare's 2FA methods are security keys, TOTP apps and email; text messages are not offered.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Cloudflare's 2FA methods are security keys, TOTP apps and email; text messages are not offered.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "No SMS method exists; recovery uses backup codes or email plus a verified device.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Email codes are a 2FA method only if you enable Email Authentication; they never replace the password.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/changelog/post/2025-10-30-email-2FA/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding a 2FA method, generating backup codes and deleting a security key all ask for the Cloudflare password.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Backup codes, or email plus a previously used device with a 3-5 day wait, or manual verification.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Backup codes are shown at 2FA setup, can be downloaded, printed or copied, and can be regenerated.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "2FA and recovery docs mention passwords, keys, TOTP, email, backup codes and device checks; no security questions appear.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Without 2FA or backup codes, recovery needs an email code and a recognized device, then waits 3-5 days; it can't be expedited.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Security keys are a second factor after the Cloudflare password; the docs describe no passwordless key sign-in.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "If device verification fails, you can request manual verification.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Verify your email address first; docs warn that turning on 2FA without it can lock you out.\n- Add at least two security keys under My Profile > Authentication > Security Key Authentication (each asks for your password), and save the backup codes offline.\n- Delete Mobile App Authentication and leave Email Authentication off so keys are the only second factor.\n- The password stays: the docs describe keys only as a second factor.\n- If every key and code is lost, recovery needs a device you signed in from before and waits 3-5 days.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/cloudflare.com.json",
+        "name": "Cloudflare",
+        "mfa": "allowed",
+        "documentation": "https://support.cloudflare.com/hc/en-us/articles/200167906",
+        "categories": [
+          "security",
+          "developer",
+          "domains"
+        ]
+      }
+    }
+  ]
+}

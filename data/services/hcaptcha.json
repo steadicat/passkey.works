@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "hCaptcha",
+  "slug": "hcaptcha",
+  "url": "https://hcaptcha.com",
+  "domains": [
+    "hcaptcha.com"
+  ],
+  "categories": [
+    "security",
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/h/hcaptcha.com.json",
+        "name": "hCaptcha",
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "categories": [
+          "security",
+          "developer"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Santa Clara University",
+  "slug": "santa-clara-university",
+  "url": "https://scu.edu",
+  "domains": [
+    "scu.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://scu.edu/technology/get-connected/duo/learn-more-about-2fa/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/scu.edu.json",
+        "name": "Santa Clara University",
+        "mfa": "allowed",
+        "documentation": "https://scu.edu/technology/get-connected/duo/learn-more-about-2fa/",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

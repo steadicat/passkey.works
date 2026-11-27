@@ -1,0 +1,292 @@
+{
+  "$schema": "../schema.json",
+  "name": "Microsoft account",
+  "slug": "microsoft",
+  "url": "https://account.microsoft.com",
+  "domains": [
+    "account.microsoft.com",
+    "account.live.com",
+    "login.live.com",
+    "outlook.com",
+    "outlook.live.com",
+    "hotmail.com",
+    "onedrive.live.com",
+    "xbox.com"
+  ],
+  "categories": [
+    "identity",
+    "email",
+    "backup",
+    "gaming"
+  ],
+  "regions": [],
+  "summary": "Passkeys can be saved to a security key and the password can be removed, but email codes (and SMS, being phased out) stay as sign-in methods, and removing any method takes 30 days.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://support.microsoft.com/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d",
+    "recovery": "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A passkey can be saved to a physical security key and used to sign in to a personal account; the passwordless page lists physical security keys as a passwordless method.",
+      "sources": [
+        "https://support.microsoft.com/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d",
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The passkey lives on the security key, which docs list as a passwordless method; no device restriction is described. New-device behavior is not stated, so worth a test.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/security/create-save-passkey",
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Docs and blogs present the passkey as the whole sign-in (face, fingerprint or PIN) and describe no extra code; none says so outright for security keys.",
+      "sources": [
+        "https://support.microsoft.com/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d",
+        "https://www.microsoft.com/en-us/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins/"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "On the Advanced security options page, \"Face, Fingerprint, PIN, or Security Key\" offers a \"Security key\" save location for the passkey.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/security/create-save-passkey",
+        "https://support.microsoft.com/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "Up to 10 sign-in methods in total",
+      "note": "Security info allows up to 10 ways to verify sign-in, passkeys among them; no separate passkey cap is stated.",
+      "sources": [
+        "https://support.microsoft.com/en-us/help/12428",
+        "https://support.microsoft.com/en-us/accounts-billing/security/manage-your-saved-passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each passkey on the security dashboard has a Rename option.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/security/manage-your-saved-passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each passkey has its own Remove option; removal is scheduled 30 days out and the passkey can't sign in once scheduled.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/security/manage-your-saved-passkeys",
+        "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "\"Passwordless account\" on the Additional security options page removes the password; it needs Microsoft Authenticator or Outlook for Android first.",
+      "sources": [
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passkey sign-in is described without any code step; authenticator codes come up only in two-step verification after a password.",
+      "sources": [
+        "https://support.microsoft.com/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d",
+        "https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Going passwordless requires the Authenticator app first, and docs say any other added method still works if one is unavailable.",
+      "sources": [
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43",
+        "https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "An authenticator app can be removed like any method, after a 30-day schedule, but passwordless mode needs Microsoft Authenticator set up first.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method",
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passkey sign-in is described without a code; Microsoft is also phasing out SMS for personal accounts.",
+      "sources": [
+        "https://support.microsoft.com/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d",
+        "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-to-stop-sending-sms-codes-for-personal-accounts"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "SMS codes are listed as a passwordless sign-in method for accounts with a phone number. Microsoft says it is starting to phase SMS out, with no date.",
+      "sources": [
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43",
+        "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-to-stop-sending-sms-codes-for-personal-accounts"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A phone number can be removed from security info; the removal takes effect after 30 days.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Phone numbers can be removed from security info, and Microsoft says it is phasing out SMS for authentication and account recovery on personal accounts.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method",
+        "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-to-stop-sending-sms-codes-for-personal-accounts"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Email codes are listed as a passwordless sign-in method; no setting to disable them is described, and at least one method must stay on the account.",
+      "sources": [
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43",
+        "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Other security info (email, app, phone), a recovery code, or the recovery form if two-step verification is off. With 2SV on and every method lost, Microsoft can't help.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code",
+        "https://support.microsoft.com/help/17875"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "One 25-digit recovery code",
+      "note": "Generated on the security dashboard; docs say to print it and not keep it on a device used to sign in. A new code invalidates the old one.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Security info is email, authenticator app, passkey or phone; the recovery form asks about account history rather than stored secret answers.",
+      "sources": [
+        "https://support.microsoft.com/en-us/help/12428",
+        "https://support.microsoft.com/help/17875"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Codes sent to security-info email (or phone) are themselves sign-in and password-reset methods, with no waiting period described.",
+      "sources": [
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43",
+        "https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Removing a method is scheduled 30 days out and it keeps working until then; the last method can't be removed, and docs say to add new info before removing old.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method",
+        "https://support.microsoft.com/en-us/accounts-billing/security/manage-your-saved-passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "\"Sign out everywhere\" ends all sessions within 24 hours (not Xbox consoles); viewing or ending one session isn't described.",
+      "sources": [
+        "https://support.microsoft.com/help/58da4a74-a719-43a6-9dd0-74a7e613229f"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Generate the 25-digit recovery code and print it before changing anything.\n- Add a passkey on each security key: Advanced security options > Add a new way to sign in or verify > Face, Fingerprint, PIN, or Security Key > Security key. Up to 10 methods fit on the account.\n- Turning on Passwordless account requires Microsoft Authenticator (or Outlook for Android) first; the password can be added back later.\n- Removing a phone, email or app is scheduled 30 days out and keeps working until then; the last method can't be removed.\n- With two-step verification on, losing every method leaves no recovery: Microsoft says it can't help.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/onedrive.live.com.json",
+        "name": "OneDrive",
+        "passwordless": "allowed",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "backup"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/outlook.com.json",
+        "name": "Outlook.com",
+        "additional-domains": [
+          "outlook.live.com",
+          "hotmail.com"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "email"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/x/xbox.com.json",
+        "name": "Xbox Live",
+        "passwordless": "allowed",
+        "url": "https://www.xbox.com/live",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

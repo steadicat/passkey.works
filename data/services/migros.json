@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema.json",
+  "name": "Migros",
+  "slug": "migros",
+  "url": "https://migros.ch",
+  "domains": [
+    "migros.ch"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "at",
+    "ch",
+    "de",
+    "fr",
+    "it",
+    "li"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://account.migros.ch/help#faqPasskeyPrio",
+    "recovery": "https://account.migros.ch/help#faqPasskeyProblem"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/migros.ch.json",
+        "name": "Migros",
+        "passwordless": "allowed",
+        "categories": "retail",
+        "documentation": "https://account.migros.ch/help#faqPasskeyPrio",
+        "recovery": "https://account.migros.ch/help#faqPasskeyProblem",
+        "regions": [
+          "at",
+          "ch",
+          "de",
+          "fr",
+          "it",
+          "li"
+        ]
+      }
+    }
+  ]
+}

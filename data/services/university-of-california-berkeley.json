@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of California, Berkeley",
+  "slug": "university-of-california-berkeley",
+  "url": "https://berkeley.edu",
+  "domains": [
+    "berkeley.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://calnetweb.berkeley.edu/calnet-2-step"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/berkeley.edu.json",
+        "name": "University of California, Berkeley",
+        "mfa": "allowed",
+        "documentation": "https://calnetweb.berkeley.edu/calnet-2-step",
+        "img": "berkeley.edu.png",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

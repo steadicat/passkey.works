@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema.json",
+  "name": "MangaDex",
+  "slug": "mangadex",
+  "url": "https://mangadex.org",
+  "domains": [
+    "mangadex.org"
+  ],
+  "categories": [
+    "entertainment"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/mangadex.org.json",
+        "name": "MangaDex",
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "categories": "entertainment"
+      }
+    }
+  ]
+}

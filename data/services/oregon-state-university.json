@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Oregon State University",
+  "slug": "oregon-state-university",
+  "url": "https://oregonstate.edu",
+  "domains": [
+    "oregonstate.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://oregonstate.teamdynamix.com/TDClient/1935/Portal/KB/?CategoryID=8235"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/oregonstate.edu.json",
+        "name": "Oregon State University",
+        "mfa": "allowed",
+        "documentation": "https://oregonstate.teamdynamix.com/TDClient/1935/Portal/KB/?CategoryID=8235",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

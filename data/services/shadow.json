@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Shadow",
+  "slug": "shadow",
+  "url": "https://shadow.tech",
+  "domains": [
+    "shadow.tech"
+  ],
+  "categories": [
+    "gaming"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.shadow.tech/hc/en-us/articles/8741331563676"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/shadow.tech.json",
+        "name": "Shadow",
+        "mfa": "allowed",
+        "documentation": "https://support.shadow.tech/hc/en-us/articles/8741331563676",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

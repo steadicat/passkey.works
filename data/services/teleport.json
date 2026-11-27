@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Teleport",
+  "slug": "teleport",
+  "url": "https://goteleport.com",
+  "domains": [
+    "goteleport.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://goteleport.com/docs/access-controls/guides/webauthn/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/goteleport.com.json",
+        "name": "Teleport",
+        "mfa": "allowed",
+        "documentation": "https://goteleport.com/docs/access-controls/guides/webauthn/",
+        "categories": "developer"
+      }
+    }
+  ]
+}

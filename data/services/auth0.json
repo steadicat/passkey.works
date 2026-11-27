@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Auth0",
+  "slug": "auth0",
+  "url": "https://auth0.com",
+  "domains": [
+    "auth0.com"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://auth0.com/docs/secure/multi-factor-authentication/enable-mfa",
+    "recovery": "https://auth0.com/docs/secure/multi-factor-authentication/reset-user-mfa"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/auth0.com.json",
+        "name": "Auth0",
+        "mfa": "allowed",
+        "documentation": "https://auth0.com/docs/secure/multi-factor-authentication/enable-mfa",
+        "recovery": "https://auth0.com/docs/secure/multi-factor-authentication/reset-user-mfa",
+        "categories": "identity"
+      }
+    }
+  ]
+}

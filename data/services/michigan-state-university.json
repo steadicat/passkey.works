@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Michigan State University",
+  "slug": "michigan-state-university",
+  "url": "https://msu.edu",
+  "domains": [
+    "msu.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://secureit.msu.edu/multi-factor/index.html"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/msu.edu.json",
+        "name": "Michigan State University",
+        "mfa": "allowed",
+        "documentation": "https://secureit.msu.edu/multi-factor/index.html",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Toronto Metropolitan University",
+  "slug": "toronto-metropolitan-university",
+  "url": "https://torontomu.ca",
+  "domains": [
+    "torontomu.ca"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "ca"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.torontomu.ca/ccs/services/ITSecurity/protecting-your-identity/two-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/torontomu.ca.json",
+        "name": "Toronto Metropolitan University",
+        "mfa": "allowed",
+        "documentation": "https://www.torontomu.ca/ccs/services/ITSecurity/protecting-your-identity/two-factor-authentication/",
+        "regions": [
+          "ca"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

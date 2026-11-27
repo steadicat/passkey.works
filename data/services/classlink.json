@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "ClassLink",
+  "slug": "classlink",
+  "url": "https://classlink.com",
+  "domains": [
+    "classlink.com"
+  ],
+  "categories": [
+    "education"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.classlink.com/solutions/multi-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/classlink.com.json",
+        "name": "ClassLink",
+        "mfa": "allowed",
+        "documentation": "https://www.classlink.com/solutions/multi-factor-authentication",
+        "categories": "education"
+      }
+    }
+  ]
+}

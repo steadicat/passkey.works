@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "TikTok",
+  "slug": "tiktok",
+  "url": "https://tiktok.com",
+  "domains": [
+    "tiktok.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.tiktok.com/en/log-in-troubleshoot/log-in/log-in-with-a-passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/tiktok.com.json",
+        "name": "TikTok",
+        "passwordless": "allowed",
+        "documentation": "https://support.tiktok.com/en/log-in-troubleshoot/log-in/log-in-with-a-passkey",
+        "categories": "social"
+      }
+    }
+  ]
+}

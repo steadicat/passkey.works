@@ -1,0 +1,14 @@
+---
+import type { MeteorIconName } from '../pages/meteor-icons.svg.ts';
+
+interface Props {
+  name: MeteorIconName;
+  size?: string | number;
+  class?: string;
+}
+const { name, size = '1em', ...attributes } = Astro.props;
+---
+
+<svg {...attributes} width={size} height={size} aria-hidden="true" focusable="false">
+  <use href={`/meteor-icons.svg#${name}`} />
+</svg>

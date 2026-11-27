@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Reddit",
+  "slug": "reddit",
+  "url": "https://reddit.com",
+  "domains": [
+    "reddit.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.reddithelp.com/hc/articles/49063461551252"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/r/reddit.com.json",
+        "name": "Reddit",
+        "passwordless": "allowed",
+        "documentation": "https://support.reddithelp.com/hc/articles/49063461551252",
+        "categories": "social"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Tender",
+  "slug": "tender",
+  "url": "https://tender.run",
+  "domains": [
+    "tender.run"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Tender",
+        "site_url": "https://tender.run/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

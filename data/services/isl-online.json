@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "ISL Online",
+  "slug": "isl-online",
+  "url": "https://islonline.com",
+  "domains": [
+    "islonline.com"
+  ],
+  "categories": [
+    "remote"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.islonline.com/35746/286527"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/i/islonline.com.json",
+        "name": "ISL Online",
+        "mfa": "allowed",
+        "documentation": "https://help.islonline.com/35746/286527",
+        "categories": "remote"
+      }
+    }
+  ]
+}

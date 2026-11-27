@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema.json",
+  "name": "Yahoo",
+  "slug": "yahoo",
+  "url": "https://yahoo.com",
+  "domains": [
+    "yahoo.com"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [
+    "-jp"
+  ],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.yahoo.com/kb/SLN35635.html"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Linked phone number required for MFA.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/y/yahoo.com.json",
+        "name": "Yahoo",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://help.yahoo.com/kb/SLN35635.html",
+        "notes": "Linked phone number required for MFA.",
+        "categories": "email",
+        "regions": [
+          "-jp"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "BitGo",
+  "slug": "bitgo",
+  "url": "https://bitgo.com",
+  "domains": [
+    "bitgo.com"
+  ],
+  "categories": [
+    "cryptocurrencies"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bitgo.com.json",
+        "name": "BitGo",
+        "mfa": "allowed",
+        "categories": "cryptocurrencies"
+      }
+    }
+  ]
+}

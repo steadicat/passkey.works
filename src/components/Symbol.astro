@@ -1,0 +1,33 @@
+---
+import { VALUES, OUTCOMES } from '../lib/criteria.ts';
+import MeteorIcon from './MeteorIcon.astro';
+import type { MeteorIconName } from '../pages/meteor-icons.svg.ts';
+
+type Props =
+  | { value: (typeof VALUES)[number]['id']; outcome?: never; scenario?: never }
+  | { outcome: (typeof OUTCOMES)[number]['id']; value?: never; scenario?: never }
+  | { scenario: 'pass' | 'fail' | 'unknown'; value?: never; outcome?: never };
+
+const p = Astro.props;
+let cls: string;
+let icon: MeteorIconName;
+let label: string;
+if (p.value) {
+  const v = VALUES.find((x) => x.id === p.value)!;
+  cls = `v-${v.id}`;
+  icon = v.icon;
+  label = v.label;
+} else if (p.outcome) {
+  const o = OUTCOMES.find((x) => x.id === p.outcome)!;
+  cls = `m-${o.id}`;
+  icon = o.icon;
+  label = o.label;
+} else {
+  const s = p.scenario!;
+  cls = `o-${s}`;
+  icon = s === 'pass' ? 'check' : s === 'fail' ? 'xmark' : 'circle-question';
+  label = s === 'pass' ? 'Passes' : s === 'fail' ? 'Fails' : 'Unknown';
+}
+---
+
+<span class={`sym ${cls}`} role="img" aria-label={label}><MeteorIcon name={icon} size="1.15em" /></span>

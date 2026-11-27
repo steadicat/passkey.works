@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Cape Cod 5",
+  "slug": "cape-cod-5",
+  "url": "https://www.capecodfive.com",
+  "domains": [
+    "capecodfive.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Cape Cod 5",
+        "site_url": "https://www.capecodfive.com/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

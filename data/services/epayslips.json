@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Epayslips",
+  "slug": "epayslips",
+  "url": "https://epayslips.co.uk",
+  "domains": [
+    "epayslips.co.uk"
+  ],
+  "categories": [
+    "finance"
+  ],
+  "regions": [
+    "gb"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/e/epayslips.co.uk.json",
+        "name": "Epayslips",
+        "mfa": "allowed",
+        "regions": [
+          "gb"
+        ],
+        "categories": "finance"
+      }
+    }
+  ]
+}

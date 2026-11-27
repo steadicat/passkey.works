@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Hytale",
+  "slug": "hytale",
+  "url": "https://hytale.com",
+  "domains": [
+    "hytale.com",
+    "hytale.net"
+  ],
+  "categories": [
+    "gaming"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.hytale.com/hc/articles/44212029550491"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/h/hytale.com.json",
+        "name": "Hytale",
+        "additional-domains": [
+          "hytale.net"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://support.hytale.com/hc/articles/44212029550491",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Citrix",
+  "slug": "citrix",
+  "url": "https://citrix.com",
+  "domains": [
+    "citrix.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.citrix.com/en-us/citrix-workspace-app-for-linux/authentication.html"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Citrix",
+        "site_url": "https://docs.citrix.com/en-us/citrix-workspace-app-for-linux/authentication.html",
+        "features": {
+          "login": true,
+          "mfa": true
+        }
+      }
+    }
+  ]
+}

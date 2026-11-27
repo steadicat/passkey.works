@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema.json",
+  "name": "Shop",
+  "slug": "shop",
+  "url": "https://shop.app",
+  "domains": [
+    "shop.app"
+  ],
+  "categories": [
+    "payments"
+  ],
+  "regions": [
+    "at",
+    "au",
+    "be",
+    "ca",
+    "ch",
+    "cz",
+    "de",
+    "dk",
+    "es",
+    "fi",
+    "fr",
+    "gb",
+    "hk",
+    "ie",
+    "it",
+    "jp",
+    "nl",
+    "nz",
+    "pt",
+    "ro",
+    "se",
+    "sg",
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.shop.app/en/shop/shop-pay-settings/security/passkeys"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/shop.app.json",
+        "name": "Shop",
+        "passwordless": "allowed",
+        "documentation": "https://help.shop.app/en/shop/shop-pay-settings/security/passkeys",
+        "categories": "payments",
+        "regions": [
+          "at",
+          "au",
+          "be",
+          "ca",
+          "ch",
+          "cz",
+          "de",
+          "dk",
+          "es",
+          "fi",
+          "fr",
+          "gb",
+          "hk",
+          "ie",
+          "it",
+          "jp",
+          "nl",
+          "nz",
+          "pt",
+          "ro",
+          "se",
+          "sg",
+          "us"
+        ]
+      }
+    }
+  ]
+}

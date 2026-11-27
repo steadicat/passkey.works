@@ -1,0 +1,247 @@
+{
+  "$schema": "../schema.json",
+  "name": "OpenAI (ChatGPT)",
+  "slug": "openai-chatgpt",
+  "url": "https://openai.com",
+  "domains": [
+    "openai.com",
+    "chatgpt.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "summary": "Eligible personal ChatGPT accounts can sign in with a physical passkey. Advanced Account Security can require hardware keys and disable password, SMS and email sign-in.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
+    "recovery": "https://help.openai.com/en/articles/20001221-advanced-account-security"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "On eligible personal accounts the registered hardware passkey can sign in after the email address without the password.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "OpenAI explicitly accepts a portable hardware key as a cross-device method and requires a new sign-in after enrollment. Its passkey flow does not require the account password.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A primary passkey satisfies sign-in without an additional MFA code.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "OpenAI documents a web account flow for passkeys, including YubiKeys.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "A physical security key completes ChatGPT sign-in in a mobile browser.",
+      "sources": [],
+      "checked": "2026-11-26"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The ChatGPT iOS app opens the web sign-in flow. A physical security key completes sign-in and returns you to the app.",
+      "sources": [],
+      "checked": "2026-11-26"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The ChatGPT Android app opens the web sign-in flow. A physical security key completes sign-in and returns you to the app.",
+      "sources": [],
+      "checked": "2026-11-26"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "A personal ChatGPT account supports at least three physical security keys enrolled at the same time.",
+      "detail": "At least three",
+      "sources": [],
+      "checked": "2026-11-26"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Settings allow adding and removing individual passkeys from an account with multiple credentials.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After the account email is entered the passkey is offered as the default sign-in method.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Eligible users can enroll in Advanced Account Security with two physical keys as their only sign-in methods.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Advanced Account Security disables password sign-in. Standard accounts retain the password option.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "OpenAI describes the primary passkey as completing sign-in without an authenticator code.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passwordless sign-in with a registered key does not require an SMS MFA code.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Advanced Account Security disables SMS sign-in codes.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Advanced Account Security disables standard SMS account recovery.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Email sign-in codes are disabled when Advanced Account Security is enabled.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Standard MFA accounts can request verification by Support. With Advanced Account Security, use a previously saved recovery key.",
+      "sources": [
+        "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Advanced Account Security issues single-use recovery keys during enrollment.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Support can verify a standard account for one-time MFA recovery. It cannot override Advanced Account Security to restore routine access.",
+      "sources": [
+        "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Active sessions panel allows signing out individual sessions.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "tested",
+        "note": "The ChatGPT iOS app opens the web sign-in flow. A physical security key completes sign-in and returns you to the app.",
+        "sources": [],
+        "checked": "2026-11-26"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "tested",
+        "note": "The ChatGPT Android app opens the web sign-in flow. A physical security key completes sign-in and returns you to the app.",
+        "sources": [],
+        "checked": "2026-11-26"
+      }
+    }
+  },
+  "notes": "This review covers eligible personal ChatGPT accounts. Protections that require switching on Advanced Account Security are identified individually. Enterprise SSO uses different sign-in rules.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/openai.com.json",
+        "name": "OpenAI (ChatGPT)",
+        "additional-domains": [
+          "chatgpt.com"
+        ],
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "documentation": "https://help.openai.com/articles/20001039",
+        "categories": "developer"
+      }
+    }
+  ]
+}

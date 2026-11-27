@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Authgear",
+  "slug": "authgear",
+  "url": "https://authgearapps.com",
+  "domains": [
+    "authgearapps.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://accounts.portal.authgearapps.com/login"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Authgear",
+        "site_url": "https://accounts.portal.authgearapps.com/login",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

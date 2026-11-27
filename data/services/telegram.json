@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Telegram",
+  "slug": "telegram",
+  "url": "https://telegram.org",
+  "domains": [
+    "telegram.org"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://telegram.org/faq/#q-what-is-a-passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/telegram.org.json",
+        "name": "Telegram",
+        "passwordless": "allowed",
+        "documentation": "https://telegram.org/faq/#q-what-is-a-passkey",
+        "categories": "communication"
+      }
+    }
+  ]
+}

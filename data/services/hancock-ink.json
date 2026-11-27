@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Hancock.ink",
+  "slug": "hancock-ink",
+  "url": "https://hancock.ink",
+  "domains": [
+    "hancock.ink"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://idp.hancock.ink/v0"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Hancock.ink",
+        "site_url": "https://idp.hancock.ink/v0",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

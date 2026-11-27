@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema.json",
+  "name": "Carnival",
+  "slug": "carnival",
+  "url": "https://carnival.com",
+  "domains": [
+    "carnival.com"
+  ],
+  "categories": [
+    "transport"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/carnival.com.json",
+        "name": "Carnival",
+        "img": "carnival.com.png",
+        "passwordless": "allowed",
+        "categories": "transport"
+      }
+    }
+  ]
+}

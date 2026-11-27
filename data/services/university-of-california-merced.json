@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of California, Merced",
+  "slug": "university-of-california-merced",
+  "url": "https://ucmerced.edu",
+  "domains": [
+    "ucmerced.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://it.ucmerced.edu/2FA"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/ucmerced.edu.json",
+        "name": "University of California, Merced",
+        "mfa": "allowed",
+        "documentation": "https://it.ucmerced.edu/2FA",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

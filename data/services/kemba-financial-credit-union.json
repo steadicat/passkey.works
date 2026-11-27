@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "KEMBA Financial Credit Union",
+  "slug": "kemba-financial-credit-union",
+  "url": "https://kemba.org",
+  "domains": [
+    "kemba.org"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://my.kemba.org/settings/security"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "KEMBA Financial Credit Union",
+        "site_url": "https://my.kemba.org/settings/security",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

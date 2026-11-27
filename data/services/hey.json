@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "HEY",
+  "slug": "hey",
+  "url": "https://hey.com",
+  "domains": [
+    "hey.com"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://hey.com/security/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/h/hey.com.json",
+        "name": "HEY",
+        "mfa": "allowed",
+        "documentation": "https://hey.com/security/",
+        "categories": "email"
+      }
+    }
+  ]
+}

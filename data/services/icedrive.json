@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Icedrive",
+  "slug": "icedrive",
+  "url": "https://icedrive.net",
+  "domains": [
+    "icedrive.net"
+  ],
+  "categories": [
+    "backup"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://twitter.com/icedrivecloud/status/1412044506447364097"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/i/icedrive.net.json",
+        "name": "Icedrive",
+        "mfa": "allowed",
+        "documentation": "https://twitter.com/icedrivecloud/status/1412044506447364097",
+        "categories": "backup"
+      }
+    }
+  ]
+}

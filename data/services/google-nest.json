@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Google Nest",
+  "slug": "google-nest",
+  "url": "https://nest.com",
+  "domains": [
+    "nest.com",
+    "nest.google.com"
+  ],
+  "categories": [
+    "iot"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.google.com/googlenest/answer/9295081"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/nest.com.json",
+        "name": "Google Nest",
+        "additional-domains": [
+          "nest.google.com"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://support.google.com/googlenest/answer/9295081",
+        "categories": "iot"
+      }
+    }
+  ]
+}

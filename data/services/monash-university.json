@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema.json",
+  "name": "Monash University",
+  "slug": "monash-university",
+  "url": "https://monash.edu",
+  "domains": [
+    "monash.edu",
+    "monash.edu.my"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "au"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.monash.edu/esolutions/accounts-passwords/multi-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/monash.edu.json",
+        "name": "Monash University",
+        "additional-domains": [
+          "monash.edu.my"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://www.monash.edu/esolutions/accounts-passwords/multi-factor-authentication",
+        "img": "monash.edu.png",
+        "regions": [
+          "au"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

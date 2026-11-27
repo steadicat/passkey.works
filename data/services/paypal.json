@@ -1,0 +1,157 @@
+{
+  "$schema": "../schema.json",
+  "name": "PayPal",
+  "slug": "paypal",
+  "url": "https://paypal.com",
+  "domains": [
+    "paypal.com",
+    "paypal-search.com"
+  ],
+  "categories": [
+    "payments"
+  ],
+  "regions": [],
+  "summary": "PayPal supports software passkeys. Physical-key enrollment was unavailable on the tested account. Desktop hardware support has been documented in other setups.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997",
+    "recovery": "https://www.paypal.com/us/cshelp/article/i-forgot-my-password-how-do-i-reset-it-help143"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "The tested PayPal account offered only software passkeys at enrollment. Seedkeeper documents passwordless web sign-in with its physical key. Hardware enrollment therefore appears to depend on the setup.",
+      "sources": [
+        "https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997",
+        "https://docs.seedkeeper.io/docs/tutorials/financial/secure-paypal-with-a-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "Seedkeeper says PayPal can ask for a one-time code on an unrecognized device. Key-only sign-in on a fresh device remains unverified.",
+      "sources": [
+        "https://docs.seedkeeper.io/docs/tutorials/financial/secure-paypal-with-a-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Seedkeeper describes passwordless sign-in with its key and says PayPal can still ask for a one-time code on an unfamiliar device in Europe.",
+      "sources": [
+        "https://docs.seedkeeper.io/docs/tutorials/financial/secure-paypal-with-a-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "A YubiKey 5C completed desktop two-step verification after the password. Seedkeeper also documents registering a hardware passkey through PayPal’s web settings.",
+      "sources": [
+        "https://markuta.com/paypal-passkeys/",
+        "https://docs.seedkeeper.io/docs/tutorials/financial/secure-paypal-with-a-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Passkey enrollment on the tested account offered only software credentials, leaving no physical passkey to choose at sign-in.",
+      "sources": [
+        "https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "PayPal offers password and one-time-code sign-in if the device holding a passkey is lost. Its documented sign-in options leave a route around the physical key.",
+      "sources": [
+        "https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997",
+        "https://www.paypal.com/us/cshelp/article/what-is-multi-factor-authentication-and-a-remembered-device-help1156"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The account password remains a sign-in option after you set up a passkey.",
+      "sources": [
+        "https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "In a desktop sign-in test, an authenticator-app code was still available alongside the registered security key.",
+      "sources": [
+        "https://markuta.com/paypal-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can disable two-step verification in settings to remove the authenticator-app requirement. PayPal can still ask for other identity checks.",
+      "sources": [
+        "https://www.paypal.com/us/cshelp/article/what-is-multi-factor-authentication-and-a-remembered-device-help1156"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "PayPal offers a one-time passcode if the device with the passkey is lost. SMS is one of the ways it delivers sign-in codes.",
+      "sources": [
+        "https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997",
+        "https://www.paypal.com/us/cshelp/article/what-is-multi-factor-authentication-and-a-remembered-device-help1156"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "If the device holding your passkey is lost, you can still sign in with the account password or a one-time passcode.",
+      "sources": [
+        "https://www.paypal.com/us/cshelp/article/what-is-a-passkey-and-how-do-i-use-it-to-log-in-to-my-paypal-account-help997"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "reported",
+        "note": "A YubiKey 5C enrolled under two-step verification completed the second step after the account password on a Mac.",
+        "sources": [
+          "https://markuta.com/paypal-passkeys/"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "notes": "PayPal’s passkey enrollment offered only software passkeys on the tested account. A separate desktop test found that a YubiKey worked as a second factor. Seedkeeper documents another web setup where its physical key can replace the password. Support for external keys in the native PayPal apps remains unverified.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/paypal.com.json",
+        "name": "PayPal",
+        "additional-domains": [
+          "paypal-search.com"
+        ],
+        "passwordless": "allowed",
+        "notes": "Cannot register multiple passkeys. An eligible Apple or Android device is required to create a passkey.",
+        "documentation": "https://www.paypal.com/us/cshelp/article/help997",
+        "categories": "payments"
+      }
+    }
+  ]
+}

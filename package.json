@@ -1,0 +1,36 @@
+{
+  "name": "passkey.works",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "validate": "tsx scripts/validate.ts",
+    "schema": "tsx scripts/gen-json-schema.ts",
+    "import:2fa": "tsx scripts/import-2fa.ts",
+    "import:passkeyindex": "tsx scripts/import-passkeyindex.ts",
+    "check-links": "tsx scripts/check-links.ts",
+    "fetch-icons": "tsx scripts/fetch-icons.ts",
+    "format:data": "tsx scripts/format-data.ts"
+  },
+  "dependencies": {
+    "astro": "7.3.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@iconify-json/meteor-icons": "1.2.10",
+    "@types/node": "22.20.7",
+    "tldts": "7.6.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

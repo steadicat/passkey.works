@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Basic Attention Token",
+  "slug": "basic-attention-token",
+  "url": "https://publishers.basicattentiontoken.org",
+  "domains": [
+    "publishers.basicattentiontoken.org"
+  ],
+  "categories": [
+    "other"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.brave.com/hc/en-us/articles/360021649491"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/publishers.basicattentiontoken.org.json",
+        "name": "Basic Attention Token",
+        "mfa": "allowed",
+        "documentation": "https://support.brave.com/hc/en-us/articles/360021649491",
+        "categories": "other"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Embry-Riddle Aeronautical University",
+  "slug": "embry-riddle-aeronautical-university",
+  "url": "https://erau.edu",
+  "domains": [
+    "erau.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/e/erau.edu.json",
+        "name": "Embry-Riddle Aeronautical University",
+        "mfa": "allowed",
+        "categories": "universities"
+      }
+    }
+  ]
+}

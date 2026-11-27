@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "WordPress.com",
+  "slug": "wordpress-com",
+  "url": "https://wordpress.com",
+  "domains": [
+    "wordpress.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://en.support.wordpress.com/security/two-step-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wordpress.com.json",
+        "name": "WordPress.com",
+        "mfa": "allowed",
+        "documentation": "https://en.support.wordpress.com/security/two-step-authentication/",
+        "categories": "social"
+      }
+    }
+  ]
+}

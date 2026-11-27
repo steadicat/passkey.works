@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Citibank",
+  "slug": "citibank",
+  "url": "https://www.citi.com",
+  "domains": [
+    "citi.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Citibank",
+        "site_url": "https://www.citi.com/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

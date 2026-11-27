@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "LastPass",
+  "slug": "lastpass",
+  "url": "https://lastpass.com",
+  "domains": [
+    "lastpass.com"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.logmeininc.com/lastpass/help/enable-multifactor-authentication-lp010002",
+    "recovery": "https://support.logmeininc.com/lastpass/help/i-lost-my-phone-ndash-how-do-i-disable-multifactor-authentication-for-lastpass"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Security key MFA is available through Duo integration.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/l/lastpass.com.json",
+        "name": "LastPass",
+        "mfa": "allowed",
+        "documentation": "https://support.logmeininc.com/lastpass/help/enable-multifactor-authentication-lp010002",
+        "recovery": "https://support.logmeininc.com/lastpass/help/i-lost-my-phone-ndash-how-do-i-disable-multifactor-authentication-for-lastpass",
+        "notes": "Security key MFA is available through Duo integration.",
+        "categories": "identity"
+      }
+    }
+  ]
+}

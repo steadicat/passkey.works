@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema.json",
+  "name": "Gemini",
+  "slug": "gemini",
+  "url": "https://gemini.com",
+  "domains": [
+    "gemini.com"
+  ],
+  "categories": [
+    "cryptocurrencies"
+  ],
+  "regions": [
+    "us",
+    "ca",
+    "hk",
+    "sg",
+    "kr",
+    "gb",
+    "au"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.gemini.com/hc/en-us/articles/204732985"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/gemini.com.json",
+        "name": "Gemini",
+        "mfa": "allowed",
+        "documentation": "https://support.gemini.com/hc/en-us/articles/204732985",
+        "regions": [
+          "us",
+          "ca",
+          "hk",
+          "sg",
+          "kr",
+          "gb",
+          "au"
+        ],
+        "categories": "cryptocurrencies"
+      }
+    }
+  ]
+}

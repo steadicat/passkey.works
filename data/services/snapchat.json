@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Snapchat",
+  "slug": "snapchat",
+  "url": "https://snapchat.com",
+  "domains": [
+    "snapchat.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.snapchat.com/hc/articles/27317385968532"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/snapchat.com.json",
+        "name": "Snapchat",
+        "passwordless": "allowed",
+        "documentation": "https://help.snapchat.com/hc/articles/27317385968532",
+        "categories": "social"
+      }
+    }
+  ]
+}

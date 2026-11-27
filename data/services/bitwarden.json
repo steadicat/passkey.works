@@ -1,0 +1,388 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bitwarden",
+  "slug": "bitwarden",
+  "url": "https://bitwarden.com",
+  "domains": [
+    "bitwarden.com"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [],
+  "summary": "Passkey login (web app, Chromium extensions) skips 2FA, and a PRF-capable key also unlocks without the master password; the apps use keys as 2FA only.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://bitwarden.com/help/login-with-passkeys/",
+    "recovery": "https://bitwarden.com/help/lost-two-step-device/"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "A passkey on a PRF-capable key (e.g. YubiKey 5) in a Chromium browser logs in and unlocks without the master password; without PRF the master password is still needed.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Passkey logins skip two-step login and new-device email checks, but only the web app and Chromium extensions offer them, and only PRF keys skip the master password.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/new-device-verification/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Docs say passkeys bypass two-step login, and passkey logins are excluded from new-device email verification.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/new-device-verification/"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The web app accepts passkeys on security keys for login, and FIDO2 keys for two-step login.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/setup-two-step-login-fido/"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "FIDO2 2FA works in the web vault on any FIDO2-supported browser, and docs cover NFC YubiKeys on Android. Mobile browsers aren't named for passkey login.",
+      "sources": [
+        "https://bitwarden.com/help/setup-two-step-login-fido/"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "FIDO2 2FA works in the iOS app (iOS 13.3+) after the master password; passkey login is not offered in mobile apps.",
+      "sources": [
+        "https://bitwarden.com/help/setup-two-step-login-fido/",
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "FIDO2 2FA works in the Android app after the master password, including NFC keys; passkey login is not offered in mobile apps.",
+      "sources": [
+        "https://bitwarden.com/help/setup-two-step-login-fido/",
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Login passkeys are set up under Master password > Log in with passkey; 2FA keys under Two-step login. Docs explain that one replaces the login and the other follows it.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/setup-two-step-login-fido/",
+        "https://bitwarden.com/help/bitwarden-field-guide-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 5 login passkeys; 5 2FA keys (10 with Premium)",
+      "note": "Up to five login passkeys; up to five FIDO2 2FA keys, or ten with Premium.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/setup-two-step-login-fido/"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You enter a name for each login passkey and a friendly name for each 2FA key.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/setup-two-step-login-fido/"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each login passkey has its own Remove button.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The login screen has \"Log in with passkey\" where you'd enter your email, which goes to the browser's passkey prompt.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "\"Log in with passkey\" is on the web app and Chromium extension login screens only; mobile, desktop and other browser apps don't offer it.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Two-step login can use FIDO2 keys as its only method, and once any 2FA is on, the new-device email code no longer applies.",
+      "sources": [
+        "https://bitwarden.com/help/setup-two-step-login/",
+        "https://bitwarden.com/help/new-device-verification/"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The master password stays on the account; docs say it is required to unlock the vault if a passkey is lost.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkey login bypasses two-step login, and FIDO2 keys can be the only 2FA method.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/setup-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "An authenticator app is offered only if you enable it; sign-in falls back only to other methods you turned on.",
+      "sources": [
+        "https://bitwarden.com/help/setup-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Authenticator-app 2FA is a separate opt-in method that keys don't depend on; the docs don't describe turning it off once enabled.",
+      "sources": [
+        "https://bitwarden.com/help/setup-two-step-login/",
+        "https://bitwarden.com/help/setup-two-step-login-authenticator/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Bitwarden does not offer SMS 2FA; text codes exist only through Duo, an optional Premium method you set up yourself.",
+      "sources": [
+        "https://bitwarden.com/help/bitwarden-field-guide-two-step-login/",
+        "https://bitwarden.com/help/setup-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Bitwarden does not offer SMS 2FA; text codes exist only through Duo, an optional Premium method you set up yourself.",
+      "sources": [
+        "https://bitwarden.com/help/bitwarden-field-guide-two-step-login/",
+        "https://bitwarden.com/help/setup-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Bitwarden does not offer SMS 2FA; text codes exist only through Duo, an optional Premium method you set up yourself.",
+      "sources": [
+        "https://bitwarden.com/help/bitwarden-field-guide-two-step-login/",
+        "https://bitwarden.com/help/setup-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "No SMS method exists, and recovery uses the recovery code, other 2FA methods or emergency contacts.",
+      "sources": [
+        "https://bitwarden.com/help/bitwarden-field-guide-two-step-login/",
+        "https://bitwarden.com/help/lost-two-step-device/"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Email codes only follow the master password: opt-in email 2FA, or new-device checks that stop once any 2FA is on and skip passkey logins.",
+      "sources": [
+        "https://bitwarden.com/help/new-device-verification/",
+        "https://bitwarden.com/help/setup-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding a login passkey, managing FIDO2 2FA and viewing the recovery code all ask for the master password.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/",
+        "https://bitwarden.com/help/setup-two-step-login-fido/",
+        "https://bitwarden.com/help/two-step-recovery-code/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The recovery code plus master password turns off all 2FA; other 2FA methods, emergency contacts or org account recovery also work.",
+      "sources": [
+        "https://bitwarden.com/help/lost-two-step-device/",
+        "https://bitwarden.com/help/two-step-recovery-code/"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "One code, replaced after each use",
+      "note": "A recovery code is issued when any 2FA method is enabled; docs suggest keeping a printed copy.",
+      "sources": [
+        "https://bitwarden.com/help/two-step-recovery-code/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Recovery options listed are 2FA methods, the recovery code, emergency contacts and org account recovery; no security questions appear.",
+      "sources": [
+        "https://bitwarden.com/help/lost-two-step-device/",
+        "https://bitwarden.com/help/two-step-recovery-code/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Every path needs something set up in advance (recovery code, other 2FA, emergency contact with a wait time, org recovery). Bitwarden can't recover accounts.",
+      "sources": [
+        "https://bitwarden.com/help/lost-two-step-device/",
+        "https://bitwarden.com/help/two-step-recovery-code/",
+        "https://bitwarden.com/help/emergency-access/"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "\"Log in with passkey\" replaces entering your email address.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Required for login passkeys",
+      "note": "Passkeys used to log in to Bitwarden require user verification, such as biometrics or a PIN.",
+      "sources": [
+        "https://bitwarden.com/help/login-with-passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Push approvals come only from Duo, an optional Premium or organization method.",
+      "sources": [
+        "https://bitwarden.com/help/setup-two-step-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Premium",
+      "note": "Premium users can name emergency contacts with takeover access, which turns off 2FA after the wait time.",
+      "sources": [
+        "https://bitwarden.com/help/emergency-access/",
+        "https://bitwarden.com/help/lost-two-step-device/"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "If the listed recovery methods fail, Bitwarden says there is no way for it to recover the account.",
+      "sources": [
+        "https://bitwarden.com/help/lost-two-step-device/"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "FIDO2 2FA after the master password; passkey login is web app and Chromium extensions only.",
+        "sources": [
+          "https://bitwarden.com/help/setup-two-step-login-fido/",
+          "https://bitwarden.com/help/login-with-passkeys/"
+        ],
+        "checked": "2026-11"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "FIDO2 2FA after the master password; passkey login is web app and Chromium extensions only.",
+        "sources": [
+          "https://bitwarden.com/help/setup-two-step-login-fido/",
+          "https://bitwarden.com/help/login-with-passkeys/"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "migration": "- Turn on two-step login with FIDO2 keys (5 free, 10 with Premium) and keep a printed copy of the recovery code.\n- Add login passkeys (up to 5) on PRF-capable keys such as a YubiKey 5 in a Chromium browser, leaving \"Use for vault encryption\" checked.\n- Turn off authenticator-app and email 2FA if you had them; with any 2FA on, the new-device email code stops.\n- The master password can't be removed and is needed if a passkey is lost or lacks PRF, so keep it strong.\n- Bitwarden can't recover accounts; consider a Premium emergency contact with a wait time.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bitwarden.com.json",
+        "name": "Bitwarden",
+        "mfa": "allowed",
+        "documentation": "https://bitwarden.com/help/setup-two-step-login-fido/",
+        "categories": "identity"
+      }
+    }
+  ]
+}

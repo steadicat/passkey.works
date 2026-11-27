@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Horizon Pics",
+  "slug": "horizon-pics",
+  "url": "https://horizon.pics",
+  "domains": [
+    "horizon.pics"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Horizon Pics",
+        "site_url": "https://horizon.pics",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

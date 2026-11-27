@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Hyatt",
+  "slug": "hyatt",
+  "url": "https://hyatt.com",
+  "domains": [
+    "hyatt.com"
+  ],
+  "categories": [
+    "hotels"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.hyatt.com/member/passkey/what-is-passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/h/hyatt.com.json",
+        "name": "Hyatt",
+        "passwordless": "allowed",
+        "documentation": "https://www.hyatt.com/member/passkey/what-is-passkey",
+        "categories": "hotels"
+      }
+    }
+  ]
+}

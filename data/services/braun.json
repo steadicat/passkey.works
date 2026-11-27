@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "name": "Braun",
+  "slug": "braun",
+  "url": "https://braunhousehold.com",
+  "domains": [
+    "braunhousehold.com",
+    "delonghi.com",
+    "kenwoodworld.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/braunhousehold.com.json",
+        "name": "Braun",
+        "additional-domains": [
+          "delonghi.com",
+          "kenwoodworld.com"
+        ],
+        "passwordless": "allowed",
+        "categories": "retail"
+      }
+    }
+  ]
+}

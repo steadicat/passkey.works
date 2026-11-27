@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Wirtualna Polska",
+  "slug": "wirtualna-polska",
+  "url": "https://wp.pl",
+  "domains": [
+    "wp.pl"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [
+    "pl"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://pomoc.wp.pl/1login/jak-wlaczyc-i-wylaczyc-logowanie-dwustopniowe"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wp.pl.json",
+        "name": "Wirtualna Polska",
+        "mfa": "allowed",
+        "documentation": "https://pomoc.wp.pl/1login/jak-wlaczyc-i-wylaczyc-logowanie-dwustopniowe",
+        "regions": [
+          "pl"
+        ],
+        "categories": "email"
+      }
+    }
+  ]
+}

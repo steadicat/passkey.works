@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Microsoft To-Do",
+  "slug": "microsoft-to-do",
+  "url": "https://to-do.office.com",
+  "domains": [
+    "to-do.office.com"
+  ],
+  "categories": [
+    "task"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/to-do.office.com.json",
+        "name": "Microsoft To-Do",
+        "passwordless": "allowed",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "task"
+      }
+    }
+  ]
+}

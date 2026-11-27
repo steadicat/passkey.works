@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "name": "CVS Caremark",
+  "slug": "cvs-caremark",
+  "url": "https://caremark.com",
+  "domains": [
+    "caremark.com"
+  ],
+  "categories": [
+    "health"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/caremark.com.json",
+        "name": "CVS Caremark",
+        "img": "cvs.com.svg",
+        "passwordless": "allowed",
+        "categories": "health",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

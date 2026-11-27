@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Aha!",
+  "slug": "aha",
+  "url": "https://aha.io",
+  "domains": [
+    "aha.io"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.aha.io/support/ideas/ideas/settings/account-settings#security-and-single-sign-on"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/aha.io.json",
+        "name": "Aha!",
+        "mfa": "allowed",
+        "documentation": "https://www.aha.io/support/ideas/ideas/settings/account-settings#security-and-single-sign-on",
+        "categories": "developer"
+      }
+    }
+  ]
+}

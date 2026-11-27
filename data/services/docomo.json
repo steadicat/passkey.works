@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Docomo",
+  "slug": "docomo",
+  "url": "https://www.docomo.ne.jp",
+  "domains": [
+    "docomo.ne.jp"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.docomo.ne.jp/english/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Docomo",
+        "site_url": "https://www.docomo.ne.jp/english/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

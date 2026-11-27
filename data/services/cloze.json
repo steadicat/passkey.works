@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Cloze",
+  "slug": "cloze",
+  "url": "https://cloze.com",
+  "domains": [
+    "cloze.com"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.cloze.com/article/2729-how-do-i-sign-in-with-a-passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/cloze.com.json",
+        "name": "Cloze",
+        "passwordless": "allowed",
+        "documentation": "https://help.cloze.com/article/2729-how-do-i-sign-in-with-a-passkey",
+        "categories": "communication"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Vercel",
+  "slug": "vercel",
+  "url": "https://vercel.com",
+  "domains": [
+    "vercel.com"
+  ],
+  "categories": [
+    "cloud",
+    "hosting",
+    "marketing"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://vercel.com/docs/accounts#login-with-passkeys"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/vercel.com.json",
+        "name": "Vercel",
+        "passwordless": "allowed",
+        "categories": [
+          "cloud",
+          "hosting",
+          "marketing"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Canva",
+  "slug": "canva",
+  "url": "https://canva.com",
+  "domains": [
+    "canva.com"
+  ],
+  "categories": [
+    "creativity"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.canva.com/help/passkey-log-in/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/canva.com.json",
+        "name": "Canva",
+        "passwordless": "allowed",
+        "documentation": "https://www.canva.com/help/passkey-log-in/",
+        "categories": "creativity"
+      }
+    }
+  ]
+}

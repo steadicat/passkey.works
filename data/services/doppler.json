@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Doppler",
+  "slug": "doppler",
+  "url": "https://doppler.com",
+  "domains": [
+    "doppler.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.doppler.com/docs/security-fact-sheet#user-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/doppler.com.json",
+        "name": "Doppler",
+        "mfa": "allowed",
+        "documentation": "https://docs.doppler.com/docs/security-fact-sheet#user-authentication",
+        "categories": "developer"
+      }
+    }
+  ]
+}

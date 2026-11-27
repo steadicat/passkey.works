@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Target",
+  "slug": "target",
+  "url": "https://target.com",
+  "domains": [
+    "target.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.target.com/help/TargetGuestHelpArticleDetail?articleId=ka95d0000008R16AAE"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/target.com.json",
+        "name": "Target",
+        "passwordless": "allowed",
+        "documentation": "https://help.target.com/help/TargetGuestHelpArticleDetail?articleId=ka95d0000008R16AAE",
+        "categories": "retail"
+      }
+    }
+  ]
+}

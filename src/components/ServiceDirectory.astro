@@ -1,0 +1,237 @@
+---
+import { VALUES } from '../lib/criteria.ts';
+import { DIRECTORY_GROUPS as groups } from '../lib/directory.ts';
+import { initials, valueOf, type Entry } from '../lib/data.ts';
+import Symbol from './Symbol.astro';
+import MeteorIcon from './MeteorIcon.astro';
+
+interface Props {
+  entries: Entry[];
+}
+const { entries } = Astro.props;
+const columns = groups.flatMap((group) => group.columns);
+---
+
+<div class="directory table-scroll" data-directory role="region" aria-label="Service comparison" tabindex="0">
+  <table aria-label="Passkey support by service" style={`--criteria-count:${columns.length}`}>
+    <colgroup span="2" data-colgroup="service"></colgroup>
+    {groups.map((group) => <colgroup span={group.columns.length} data-colgroup={group.id}></colgroup>)}
+    <thead>
+      <tr>
+        <th scope="col" rowspan="2" aria-sort="descending" data-score-heading data-column="score">
+          <button type="button" data-sort-score>Score <MeteorIcon name="arrow-down" class="sort-arrow" /></button>
+        </th>
+        <th scope="col" rowspan="2" class="identity">Service</th>
+        {groups.map((group) => <th scope="colgroup" colspan={group.columns.length} data-group={group.id}>{group.label}</th>)}
+      </tr>
+      <tr>
+        {groups.map((group) => group.columns.map(({ id, label, definition }, i) => (
+          <th scope="col" data-column={id} class:list={[{ 'group-start': i === 0 }]}
+            aria-description={definition}>
+            {label}
+          </th>
+        )))}
+      </tr>
+    </thead>
+    <tbody>
+      {entries.map((entry) => {
+        const href = `/services/${entry.slug}`;
+        const filters: Record<string, string> = {};
+        if (entry.reviewed) {
+          for (const [id, result] of Object.entries(entry.criteria)) filters[`data-c-${id}`] = result.value;
+          for (const [id, result] of Object.entries(entry.scenarios)) filters[`data-s-${id}`] = result.outcome;
+        }
+        return (
+          <tr
+            data-name={`${entry.name} ${entry.domains.join(' ')}`.toLowerCase()}
+            data-label={entry.name}
+            data-score={entry.score.percent}
+            data-coverage={entry.score.checked}
+            {...filters}
+          >
+            <td class="score-cell" data-column="score">
+              {entry.score.percent === null
+                ? <span class="unscored">Unscored</span>
+                : <strong class="score">{entry.score.percent}%</strong>}
+            </td>
+            <th class="identity" scope="row">
+              <a class="service" href={href}>
+                <span class="service-icon" aria-hidden="true">
+                  {entry.icon ? <img src={`/icons/${entry.icon}`} alt="" width="20" height="20" loading="lazy" /> : initials(entry.name)}
+                </span>
+                <strong>{entry.name}</strong>
+              </a>
+            </th>
+            {columns.map(({ id, label, scored }) => {
+              if (!entry.reviewed) return <td data-column={id}><Symbol value="unknown" /></td>;
+              const value = valueOf(entry, id);
+              const status = VALUES.find((item) => item.id === value)!.label;
+              return (
+                <td data-column={id}>
+                  {scored || entry.criteria[id] ? (
+                    <a class="result" href={`${href}#c-${id}`} aria-label={`${entry.name}, ${label}: ${status}`}>
+                      <Symbol value={value} />
+                    </a>
+                  ) : <Symbol value={value} />}
+                </td>
+              );
+            })}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .directory {
+    --grid: #d6dbe4;
+    --row-highlight: #edf3fc;
+    --text: #182235;
+    --secondary: #505c70;
+    --unknown: #536177;
+    --unknown-bg: #eaecf0;
+    /* Extend the scroll region from the content column to the viewport gutters. */
+    margin-inline: min(0px, calc(50% - 50vw + var(--page-gutter)));
+    max-height: 75vh;
+    scroll-margin-block-start: 4rem;
+    overflow: auto;
+    border: 1px solid var(--grid);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+  }
+  table {
+    --score-width: 5.2rem;
+    --service-width: 13rem;
+    min-width: calc(var(--score-width) + var(--service-width) + var(--criteria-count) * 7.5rem);
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  [data-score-heading] { width: var(--score-width); }
+  thead .identity { width: var(--service-width); }
+  thead th { overflow-wrap: anywhere; }
+  th, td {
+    padding: 0.7rem;
+    vertical-align: middle;
+    border: 0;
+    border-bottom: 1px solid var(--grid);
+    line-height: 1.25;
+  }
+  th {
+    font-size: 0.9rem;
+    text-transform: none;
+    letter-spacing: normal;
+    color: inherit;
+  }
+  thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  thead th {
+    background: var(--surface);
+    font-weight: 700;
+    text-align: center;
+    text-wrap: balance;
+  }
+  th[scope='colgroup'] {
+    padding-block: 0.5rem;
+    color: var(--ink-2);
+    font-variant-caps: all-small-caps;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+  }
+  th[scope='colgroup'], .group-start, tbody td + th, tbody td:not(:first-child) {
+    border-left: 1px solid var(--grid);
+  }
+  thead button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  [aria-sort='ascending'] .sort-arrow { transform: rotate(180deg); }
+  .identity {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: 1px 0 0 var(--grid);
+  }
+  tbody .identity { background: var(--surface); }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover > *, tbody tr:has(:focus-visible) > * {
+    background-color: var(--row-highlight);
+  }
+  tbody tr:last-child > * { border-bottom: 0; }
+  .score-cell { text-align: right; }
+  .score { font-size: 1.15rem; }
+  .unscored {
+    color: var(--secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .service {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .service:focus-visible { outline: none; }
+  .service strong {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .service-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--grid);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #20384e;
+    font-weight: 750;
+  }
+  .service-icon img { object-fit: contain; }
+  .result {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    margin-inline: auto;
+    text-decoration: none;
+    border-radius: 0.5rem;
+  }
+  .result:hover { outline: 1px solid var(--secondary); }
+  td :global(.sym) {
+    display: grid;
+    margin-inline: auto;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 0.4rem;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 560px) {
+    table { --service-width: 10rem; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .directory {
+      --grid: #394350;
+      --row-highlight: #283342;
+      --text: var(--ink);
+      --secondary: #b4c0cf;
+      --unknown: #bcc7d5;
+      --unknown-bg: #303640;
+    }
+  }
+</style>

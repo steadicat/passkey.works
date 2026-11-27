@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "authentik",
+  "slug": "authentik",
+  "url": "https://goauthentik.io",
+  "domains": [
+    "goauthentik.io"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.goauthentik.io/docs/flow/stages/authenticator_validate/#passwordless-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "authentik",
+        "site_url": "https://docs.goauthentik.io/docs/flow/stages/authenticator_validate/#passwordless-authentication",
+        "features": {
+          "login": true,
+          "mfa": true
+        }
+      }
+    }
+  ]
+}

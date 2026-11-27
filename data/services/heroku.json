@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Heroku",
+  "slug": "heroku",
+  "url": "https://heroku.com",
+  "domains": [
+    "heroku.com"
+  ],
+  "categories": [
+    "cloud"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://devcenter.heroku.com/articles/multi-factor-authentication",
+    "recovery": "https://devcenter.heroku.com/articles/recovery-codes"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/h/heroku.com.json",
+        "name": "Heroku",
+        "mfa": "allowed",
+        "documentation": "https://devcenter.heroku.com/articles/multi-factor-authentication",
+        "recovery": "https://devcenter.heroku.com/articles/recovery-codes",
+        "categories": "cloud"
+      }
+    }
+  ]
+}

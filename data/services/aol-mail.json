@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Aol Mail",
+  "slug": "aol-mail",
+  "url": "https://mail.aol.com",
+  "domains": [
+    "mail.aol.com"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.aol.com/articles/2-step-verification-stronger-than-your-password-alone"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/mail.aol.com.json",
+        "name": "Aol Mail",
+        "mfa": "allowed",
+        "documentation": "https://help.aol.com/articles/2-step-verification-stronger-than-your-password-alone",
+        "categories": "email"
+      }
+    }
+  ]
+}

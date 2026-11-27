@@ -1,0 +1,331 @@
+{
+  "$schema": "../schema.json",
+  "name": "Discord",
+  "slug": "discord",
+  "url": "https://discord.com",
+  "domains": [
+    "discord.com",
+    "discordapp.com"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "summary": "Synced passkeys sign in without a password, but physical keys generally work only as MFA after it; up to 16 keys, and support can't help without backup codes.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord",
+    "recovery": "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Discord says security keys generally can't be used for one-step login; they act as MFA after the username and password.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Discord says security keys generally can't be used for one-step login; they act as MFA after the username and password.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "There is no documented passwordless sign-in with a physical key; keys follow the password.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Desktop and browser accept a security key at the MFA challenge after the password.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "note": "Mobile-browser use of a physical key isn't described.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "unknown",
+      "note": "Discord says its apps support WebAuthn natively, and mobile enrollment offers Other Options, but physical keys in the iOS app aren't stated.",
+      "sources": [
+        "https://discord.com/blog/how-discord-modernized-mfa-with-webauthn",
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "unknown",
+      "note": "Discord says its apps support WebAuthn natively, and mobile enrollment offers Other Options, but physical keys in the Android app aren't stated.",
+      "sources": [
+        "https://discord.com/blog/how-discord-modernized-mfa-with-webauthn",
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Passkeys and security keys share one Register a Security Key flow; whether a credential signs in alone depends on where it's stored, and docs hedge with generally.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 16 security keys/passkeys",
+      "note": "Up to 16 security keys and passkeys can be registered at once.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After registering a key you can choose a name for it.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "An individual passkey can be deleted from Account Settings.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The MFA screen has an Authenticate with security key button that starts the key prompt.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "Keys can be the only MFA method (any combination is allowed), but QR Code Login lets a signed-in phone approve a new desktop session.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
+        "https://support.discord.com/hc/en-us/articles/360057027354-How-to-Log-In-to-your-Discord-Account"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Docs keep username and password login as the fallback when a passkey fails and describe no way to remove the password.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord",
+        "https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Any combination of MFA methods is allowed, so a key can be used without an authenticator app.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "App codes are only offered if you set up an authenticator app; key-only MFA is allowed.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Remove Authenticator App removes app codes.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "SMS MFA is optional and can only be enabled after an authenticator app.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "SMS codes need an authenticator app first, so a key-only account is never offered a text code.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "SMS MFA is opt-in and depends on an authenticator app, which can be removed.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Password reset goes by email and still asks for the MFA code; SMS only helps if SMS MFA was enabled.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord",
+        "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Login uses email or phone plus password, a passkey, or QR code; email resets still ask for the MFA code.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/360057027354-How-to-Log-In-to-your-Discord-Account",
+        "https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding a key may ask for your password or an MFA challenge, and viewing backup codes needs the password.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord",
+        "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Backup codes restore access; without them Discord can't remove MFA.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
+        "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Backup codes are issued with MFA and can be downloaded or printed.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Only backup codes or another enrolled MFA method get past MFA; support won't remove it, and password resets still need the code.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA",
+        "https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Discord's steps for replacing a passkey: keep backup codes, register the new key, then delete the old one, so backup codes keep working.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Sign in with Passkey prompts for a saved passkey without a username.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "unknown",
+      "note": "QR Code Login from the signed-in mobile app approves desktop logins; no setting to disable it is documented.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/360057027354-How-to-Log-In-to-your-Discord-Account"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Discord Support can't remove MFA or issue new backup codes.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
+        "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Security keys are an MFA challenge after the username and password.",
+        "sources": [
+          "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "migration": "- Register two or more security keys under User Settings > My Account (up to 16 keys and passkeys).\n- Download the backup codes and store them offline; Discord support can't remove MFA without them.\n- Leave the authenticator app and SMS off, or remove the authenticator app later; SMS MFA needs the app first.\n- To replace a key, register the new one before deleting the old one.\n- Physical keys still follow the password, so keep it strong.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/discord.com.json",
+        "name": "Discord",
+        "additional-domains": [
+          "discordapp.com"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://support.discord.com/hc/articles/25966860846231",
+        "categories": "communication"
+      }
+    }
+  ]
+}

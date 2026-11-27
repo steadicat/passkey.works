@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "BMW",
+  "slug": "bmw",
+  "url": "https://bmwusa.com",
+  "domains": [
+    "bmwusa.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://mybmw.bmwusa.com/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "BMW",
+        "site_url": "https://mybmw.bmwusa.com/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

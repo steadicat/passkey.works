@@ -1,0 +1,272 @@
+---
+import Base from '../layouts/Base.astro';
+import MeteorIcon from '../components/MeteorIcon.astro';
+import { securityKeys } from '../lib/security-keys.ts';
+import { PASSKEYINDEX, SITE, TWOFA } from '../lib/site.ts';
+
+const vulnerabilities = [
+  {
+    title: '2026 1Password code and backend systems breach',
+    description: 'On November 25, 2026, 1Password disclosed that an attacker had used an employee’s GitHub account to reach its backend systems. The attacker copied names, sign-in email addresses, and other account metadata for some customers. According to 1Password, customer vaults remained secure. But access to source code can be used to find further vulnerabilities, or inject new ones.',
+    source: { label: '1Password’s incident report', url: 'https://1password.com/blog/update-on-nov-2026-security-incident' },
+  },
+  {
+    title: '2026 compromised sync server study',
+    description: 'In a 2026 study of Bitwarden, LastPass, Dashlane, and 1Password, researchers tested what would happen if an attacker controlled the provider’s server. They found weaknesses that could expose passwords, including during vault sharing and recovery.',
+    source: { label: 'Study findings and vendor responses', url: 'https://zkae.io/' },
+  },
+  {
+    title: '2025 1Password unintended autofill',
+    description: 'In 2025, 1Password documented how a deceptive webpage could trick someone into approving autofill for an item such as a saved address.',
+    source: { label: '1Password’s clickjacking advisory', url: 'https://1password.com/blog/clickjacking-what-it-means-for-1password-users' },
+  },
+  {
+    title: '2023 KeePass master password leak',
+    description: 'In KeePass 2.x before version 2.54, someone with access to a copy of the computer’s memory could recover most of a typed master password, even after the vault was locked.',
+    source: { label: 'CVE-2023-32784', url: 'https://www.cve.org/CVERecord?id=CVE-2023-32784' },
+  },
+  {
+    title: '2022 LastPass stolen vault backups',
+    description: 'In 2022, an attacker copied LastPass customer vault backups. Website addresses were readable. Passwords were encrypted, but someone holding a copy could try guesses at the master password offline.',
+    source: { label: 'LastPass incident notice', url: 'https://blog.lastpass.com/posts/notice-of-security-incident' },
+  },
+];
+---
+
+<Base title="About" description="How passwords and vaults can be compromised, where synced passkeys help, and how to choose a physical security key.">
+  <div class="prose">
+    <h1>About</h1>
+    <section aria-labelledby="password-safety">
+      <h2 id="password-safety">Passwords aren’t safe, but neither are password managers</h2>
+      <p>
+        Passwords that are easy to remember are also very likely to be guessed or leaked. For years, the standard advice was to use a password manager to create and store a strong, unique password for every account. But AI now helps attackers find and exploit software flaws, and password managers are not immune, as these incidents show.
+      </p>
+    </section>
+
+    <section aria-labelledby="password-manager-vulnerabilities" class="vulnerabilities">
+      <h2 id="password-manager-vulnerabilities">Recent password manager vulnerabilities</h2>
+      <div class="panel">
+        <table class="defs" aria-labelledby="password-manager-vulnerabilities">
+          <tbody>
+            {vulnerabilities.map(({ title, description, source }) => (
+              <tr>
+                <th scope="row">{title}</th>
+                <td>
+                  {description}
+                  <a class="source small" href={source.url}>{source.label}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="synced-passkeys">
+      <h2 id="synced-passkeys">Passkeys can help, but only if stored properly</h2>
+      <p>
+        Passkeys are the future. They can be both convenient and secure: you can log in with one tap, with no risk of your credentials getting stolen. But on most devices, the default is to save them in
+        a password manager that syncs to the cloud, like <a href="https://support.apple.com/en-us/102195">Apple Passwords</a>{' '}
+        or <a href="https://support.1password.com/save-use-passkeys/">1Password</a>. Just like with passwords, anyone who gets into your
+        unlocked vault – whether through the password manager, browser, operating system, or sync service – can use
+        those passkeys to sign in as you.
+      </p>
+      <p id="hardware-passkeys">
+        Fortunately, you can also store passkeys entirely offline on a physical security key. When you tap the key, you are automatically signed in while the private key stays on the hardware.
+      </p>
+    </section>
+
+    <section aria-labelledby="physical-security-keys" class="key-recommendations">
+      <h2 id="physical-security-keys">Physical security keys that can store passkeys</h2>
+      <p>
+        Each of these FIDO2 keys can store 100+ passkeys.
+      </p>
+      <ul class="key-tiles" role="list">
+        {securityKeys.map((key) => (
+          <li class="key-tile">
+            <img src={key.photo.src} width={key.photo.width} height={key.photo.height} alt={key.alt} loading="lazy" />
+            <div class="key-copy">
+              <p class="key-format">{key.format}</p>
+              <h3>{key.name}</h3>
+              <p>{key.description}</p>
+              <div class="key-links">
+                {key.specs && <a href={key.specs.url}>{key.specs.label}</a>}
+                <a href={key.shop.url}>{key.shop.label}</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="safe-and-convenient">
+      <h2 id="safe-and-convenient">How passkeys on a physical key can be both safe and convenient</h2>
+      <p>
+        Passkeys on a physical key don’t sync to the cloud, so it’s a good idea to have more than one key. Keep one with your
+        computer, carry one with you, and leave a spare at home. Registering all three keys with each site takes
+        a little extra time up front. But after that, signing in can be as simple as tapping the key you have handy.
+        And if you lose a key, you can still sign in with one of the others.
+      </p>
+      <p>
+        Most sites still make this setup difficult or impossible. Our <a href="/#sites">rankings</a> show which
+        sites get it right.
+      </p>
+    </section>
+
+    <section class="help-section" aria-labelledby="help">
+      <h2 id="help">Help more sites get it right</h2>
+      <ul class="help-cards" role="list">
+        <li>
+          <MeteorIcon name="key" class="help-icon" size={24} />
+          <h3>Enroll your keys</h3>
+          <p>Add a passkey on a physical security key wherever a site allows it. Every key you enroll shows the site there’s demand.</p>
+        </li>
+        <li>
+          <MeteorIcon name="comment-dots" class="help-icon" size={24} />
+          <h3>Ask for what’s missing</h3>
+          <p>Use the site’s feedback form or support chat to request improvements.</p>
+        </li>
+        <li>
+          <MeteorIcon name="code" class="help-icon" size={24} />
+          <h3>Fix it from the inside</h3>
+          <p>If you work at one of these companies, use our <a href="/criteria">criteria</a> and push for better support.</p>
+        </li>
+        <li>
+          <MeteorIcon name="pencil" class="help-icon" size={24} />
+          <h3>Keep us accurate</h3>
+          <p>If a rating is wrong or out of date, <a href="#contribute">tell us or fix it</a>.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="contribute">
+      <h2 id="contribute">Contribute</h2>
+      <p>
+        To correct a rating, use “Suggest an update” on the site’s scorecard or{' '}
+        <a href={`${SITE.repo}/tree/${SITE.branch}/data/services`}>edit its entry on GitHub</a>.
+        If you tested it yourself, include the device, browser or app, and security key you used.
+      </p>
+    </section>
+
+    <footer class="credits">
+      <p>
+        Data credits: some site listings are adapted from <a href={TWOFA.url}>{TWOFA.name}</a>’s{' '}
+        <a href={TWOFA.repo}>passkeys list</a> (<a href={TWOFA.licenseUrl}>{TWOFA.license}</a>)
+        and from <a href={PASSKEYINDEX.url}>{PASSKEYINDEX.name}</a>. Ratings rest on each
+        service’s own documentation and on maintainers’ tests.
+      </p>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .prose {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .prose > :not(.key-recommendations, .vulnerabilities, .help-section), .key-recommendations > p {
+    max-width: 720px;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--ink-2);
+  }
+  h2 {
+    margin-top: 18px;
+  }
+  section {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  .source {
+    display: block;
+    width: fit-content;
+    margin-top: 4px;
+  }
+  .key-tiles {
+    list-style: none;
+    padding: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .key-tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .key-tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .key-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+  }
+  .key-format {
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+  .key-copy h3 {
+    font-size: 1.15rem;
+  }
+  .help-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .help-cards li {
+    padding: 1rem;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .help-icon { display: block; color: var(--accent); }
+  .help-cards h3 { margin: 0.8rem 0 0.45rem; font-size: 1.05rem; }
+  @media (max-width: 840px) {
+    .help-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .help-cards { grid-template-columns: 1fr; }
+  }
+  .credits {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .credits a {
+    color: inherit;
+  }
+  .key-links {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  @media (max-width: 700px) {
+    .key-tiles { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

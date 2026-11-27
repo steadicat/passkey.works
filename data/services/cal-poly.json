@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Cal Poly",
+  "slug": "cal-poly",
+  "url": "https://calpoly.edu",
+  "domains": [
+    "calpoly.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://calpoly.atlassian.net/wiki/spaces/CPKB/pages/3539066"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/calpoly.edu.json",
+        "name": "Cal Poly",
+        "mfa": "allowed",
+        "documentation": "https://calpoly.atlassian.net/wiki/spaces/CPKB/pages/3539066",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

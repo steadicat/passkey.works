@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "FragDenStaat",
+  "slug": "fragdenstaat",
+  "url": "https://fragdenstaat.de",
+  "domains": [
+    "fragdenstaat.de"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "de"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://fragdenstaat.de/hilfe/ihr-konto-verwalten/zwei-faktor-login/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/fragdenstaat.de.json",
+        "name": "FragDenStaat",
+        "mfa": "allowed",
+        "documentation": "https://fragdenstaat.de/hilfe/ihr-konto-verwalten/zwei-faktor-login/",
+        "regions": [
+          "de"
+        ],
+        "categories": "government"
+      }
+    }
+  ]
+}

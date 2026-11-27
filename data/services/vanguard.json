@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema.json",
+  "name": "Vanguard",
+  "slug": "vanguard",
+  "url": "https://vanguard.com",
+  "domains": [
+    "vanguard.com"
+  ],
+  "categories": [
+    "investing"
+  ],
+  "regions": [
+    "-gb",
+    "-au"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://investor.vanguard.com/security/security-keys"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Security key support requires a phone number as a backup.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/vanguard.com.json",
+        "name": "Vanguard",
+        "mfa": "allowed",
+        "documentation": "https://investor.vanguard.com/security/security-keys",
+        "notes": "Security key support requires a phone number as a backup.",
+        "img": "vanguard.svg",
+        "regions": [
+          "-gb",
+          "-au"
+        ],
+        "categories": "investing"
+      }
+    }
+  ]
+}

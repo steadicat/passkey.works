@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "name": "Okta",
+  "slug": "okta",
+  "url": "https://okta.com",
+  "domains": [
+    "okta.com"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.okta.com/en-us/content/topics/security/mfa/mfa-factors.htm"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Passkeys can only be set up on an Android, iOS or macOS device.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/okta.com.json",
+        "name": "Okta",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://help.okta.com/en-us/content/topics/security/mfa/mfa-factors.htm",
+        "notes": "Passkeys can only be set up on an Android, iOS or macOS device.",
+        "categories": "identity"
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "name": "Morgan Stanley",
+  "slug": "morgan-stanley",
+  "url": "https://morganstanley.com",
+  "domains": [
+    "morganstanley.com"
+  ],
+  "categories": [
+    "investing",
+    "banking"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.morganstanley.com/what-we-do/wealth-management/online-security/authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/morganstanley.com.json",
+        "name": "Morgan Stanley",
+        "mfa": "allowed",
+        "documentation": "https://www.morganstanley.com/what-we-do/wealth-management/online-security/authentication",
+        "regions": [
+          "us"
+        ],
+        "categories": [
+          "investing",
+          "banking"
+        ]
+      }
+    }
+  ]
+}

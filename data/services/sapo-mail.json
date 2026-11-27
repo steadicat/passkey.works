@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "SAPO Mail",
+  "slug": "sapo-mail",
+  "url": "https://mail.sapo.pt",
+  "domains": [
+    "mail.sapo.pt"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [
+    "pt"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://ajuda.sapo.pt/id-67553"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/mail.sapo.pt.json",
+        "name": "SAPO Mail",
+        "mfa": "allowed",
+        "documentation": "https://ajuda.sapo.pt/id-67553",
+        "regions": [
+          "pt"
+        ],
+        "categories": "email"
+      }
+    }
+  ]
+}

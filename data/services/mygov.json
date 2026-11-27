@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "myGov",
+  "slug": "mygov",
+  "url": "https://my.gov.au",
+  "domains": [
+    "my.gov.au"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "au"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://my.gov.au/en/about/help/mygov-website/sign-in-to-mygov/use-passkeys"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/my.gov.au.json",
+        "name": "myGov",
+        "passwordless": "allowed",
+        "documentation": "https://my.gov.au/en/about/help/mygov-website/sign-in-to-mygov/use-passkeys",
+        "categories": "government",
+        "regions": [
+          "au"
+        ]
+      }
+    }
+  ]
+}

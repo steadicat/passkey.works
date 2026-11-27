@@ -1,0 +1,77 @@
+---
+import ServiceDetail from './ServiceDetail.astro';
+import MeteorIcon from './MeteorIcon.astro';
+import type { Entry } from '../lib/data.ts';
+
+interface Props { entry?: Entry }
+const { entry } = Astro.props;
+---
+
+<dialog class="service-dialog" id="service-dialog" aria-label="Service details">
+  <button class="close" type="button" aria-label="Close site details" autofocus><MeteorIcon name="xmark" /></button>
+  <div class="scroll">
+    <p class="loading" role="status" hidden>Loading site details…</p>
+    <div data-detail-content>{entry && <ServiceDetail entry={entry} />}</div>
+  </div>
+</dialog>
+
+<script>
+  import { initServiceDialog } from '../scripts/service-dialog';
+  initServiceDialog();
+</script>
+
+<style>
+  .service-dialog {
+    width: min(54rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.95rem;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 0.28);
+  }
+  .service-dialog::backdrop { background: rgb(12 19 32 / 0.68); }
+  :global(html:has(.service-dialog[open])) { overflow: hidden; scrollbar-gutter: stable; }
+  .scroll {
+    --inset: clamp(1.125rem, 3.75vw, 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--inset);
+  }
+  .scroll :global(.card.detail) {
+    margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) 0;
+    padding: var(--inset) 4.5rem var(--inset) var(--inset);
+    border: none;
+    border-radius: 0;
+    background: var(--surface);
+  }
+  .scroll :global([id]) { scroll-margin-block-start: 0.75rem; }
+  .close {
+    position: absolute;
+    z-index: 1;
+    inset: 0.65rem 0.65rem auto auto;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    corner-shape: round;
+    background: var(--surface);
+    color: var(--ink-2);
+    font: 700 1.35rem/1 var(--font);
+    cursor: pointer;
+  }
+  .close:hover { background: var(--surface-2); }
+  .loading { padding: 1rem 3.5rem 1rem 0; }
+  @media (max-width: 520px) {
+    .service-dialog { width: calc(100% - 1rem); }
+    .scroll :global(.card.detail) { padding: 3.5rem var(--inset) var(--inset); }
+  }
+</style>

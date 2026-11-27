@@ -1,0 +1,142 @@
+---
+import Monogram from './Monogram.astro';
+import MeteorIcon from './MeteorIcon.astro';
+import { MODE_LABEL, type Entry } from '../lib/data.ts';
+import { DIRECTORY_GROUPS, earnsGold } from '../lib/directory.ts';
+import { scoreCriteria } from '../lib/score.ts';
+
+interface Props {
+  entry: Entry;
+  detail?: boolean;
+}
+const { entry, detail = false } = Astro.props;
+const { percent, points, possible, total, checked, failed } = entry.score;
+const unknown = total - checked;
+const known = possible - unknown;
+const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) => ({
+  label: group.label,
+  percent: scoreCriteria(entry.criteria, entry.reviewed, group.columns.filter((c) => c.scored)).percent,
+}));
+---
+
+<div class:list={['card', { detail }]}>
+  {earnsGold(entry) && <p class="award">
+    <MeteorIcon name="badge-check" size="1.15em" />Gold
+  </p>}
+  <div class="identity">
+    <span class="icon"><Monogram name={entry.name} icon={entry.icon} size={26} /></span>
+    <div>
+      {detail ? <h1 id="service-detail-title">{entry.name}</h1> : <h3><a href={`/services/${entry.slug}`}>{entry.name}</a></h3>}
+      {detail && <p class="setup">{MODE_LABEL[entry.passkeyMode]}</p>}
+    </div>
+    {percent === null ? <span class="setup">Unscored</span> : <span class="ring score" style={{
+      '--earned-end': `${100 * points / possible}%`,
+      '--partial-end': `${100 * (known - failed) / possible}%`,
+      '--known-end': `${100 * known / possible}%`,
+    }}>
+      <span class="sr-only">Overall score </span>{percent}%
+      <span class="sr-only">. {points} of {possible} points earned. {failed} failed criteria, {unknown} unknown.</span>
+    </span>}
+  </div>
+  {entry.reviewed && <dl>
+    {breakdown.map(({ label, percent }) => (
+      <div><dt>{label}</dt><dd>{percent === null ? 'N/A' : `${percent}%`}</dd></div>
+    ))}
+  </dl>}
+</div>
+
+<style>
+  .card {
+    position: relative;
+    padding: 1.2rem;
+    border: 1px solid #404e67;
+    border-radius: 0.85rem;
+    background: linear-gradient(115deg, #1a1c20, #161617 75%);
+    color: #b5c1d6;
+  }
+  .card:not(.detail) { height: 100%; }
+  .card:not(.detail):hover { border-color: #758bad; }
+  .detail { padding: clamp(1rem, 3vw, 1.65rem); }
+  .detail h1 { font-size: clamp(1.5rem, 4vw, 2rem); overflow-wrap: anywhere; }
+  .detail .identity { margin-bottom: 0; }
+  .detail dl { margin-top: 1rem; }
+  .card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  a { color: inherit; text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; border-radius: 0.85rem; }
+  .award {
+    color: #d3a34f;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .identity {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.8rem 0;
+  }
+  .icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid #383b43;
+    border-radius: 0.7rem;
+    background: #161719;
+  }
+  h3 { font-size: 1.375rem; overflow-wrap: anywhere; }
+  .setup, dt { color: #a1abc0; font-size: 0.875rem; }
+  .setup { margin-top: 0.2rem; line-height: 1.3; }
+  .ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    aspect-ratio: 1;
+    font-size: 1.125rem;
+  }
+  .ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background: conic-gradient(
+      var(--yes) 0 var(--earned-end),
+      var(--partial) var(--earned-end) var(--partial-end),
+      var(--no) var(--partial-end) var(--known-end),
+      var(--ring-unknown, #8993a3) var(--known-end) 100%
+    );
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+  }
+  @media (prefers-color-scheme: dark) {
+    .ring { --ring-unknown: #30343c; }
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 1rem;
+    margin: 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid #373c46;
+  }
+  dd { margin: 0.1rem 0 0; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+
+  @media (prefers-color-scheme: light) {
+    .card {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+
+      &:not(.detail) { box-shadow: var(--shadow); }
+      &:not(.detail):hover { border-color: var(--ink-3); }
+      .award { color: #805910; }
+      .setup, dt { color: var(--ink-2); }
+      .icon { background: var(--surface); border-color: var(--line); }
+      dl { border-color: var(--line); }
+    }
+  }
+</style>

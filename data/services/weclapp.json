@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Weclapp",
+  "slug": "weclapp",
+  "url": "https://weclapp.com",
+  "domains": [
+    "weclapp.com"
+  ],
+  "categories": [
+    "other"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://doc.weclapp.com/en/documentation/dein-start-mit-weclapp/2-my-weclapp-personal-master-and-contact-data/2-4-security/2-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/weclapp.com.json",
+        "name": "Weclapp",
+        "mfa": "allowed",
+        "documentation": "https://doc.weclapp.com/en/documentation/dein-start-mit-weclapp/2-my-weclapp-personal-master-and-contact-data/2-4-security/2-factor-authentication/",
+        "categories": "other"
+      }
+    }
+  ]
+}

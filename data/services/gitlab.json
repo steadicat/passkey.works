@@ -1,0 +1,343 @@
+{
+  "$schema": "../schema.json",
+  "name": "GitLab",
+  "slug": "gitlab",
+  "url": "https://gitlab.com",
+  "domains": [
+    "gitlab.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "summary": "Passkeys, including on FIDO2 security keys, replace the password; keys can be the only 2FA method, but security changes ask for the password.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://docs.gitlab.com/auth/passkeys/",
+    "recovery": "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkeys, which can be stored on FIDO2 hardware security keys, sign in from the sign-in page instead of a password.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://docs.gitlab.com/releases/18/gitlab-18-10-released/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Hardware keys are listed passkey authenticators. GitLab's source signs the user in right after a valid passkey; email checks for new IPs run only on password sign-in.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/controllers/concerns/authenticates_with_two_factor.rb",
+        "https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/controllers/concerns/verifies_with_email.rb"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The documented passkey sign-in ends at the device prompt, and GitLab's source signs the user in straight after a valid passkey with no 2FA or email step.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/passkeys/",
+        "https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/controllers/concerns/authenticates_with_two_factor.rb"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Chrome, Firefox, Safari and Edge are supported, and FIDO2 security keys can hold passkeys.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Docs list Chrome and Firefox for Android and iOS Safari as WebAuthn browsers, and say WebAuthn devices are usually physical keys. Not confirmed on a phone.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
+        "https://docs.gitlab.com/auth/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "GitLab has no official iOS app; an open GitLab issue still requests one.",
+      "sources": [
+        "https://gitlab.com/gitlab-org/gitlab/-/issues/369066"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "GitLab has no official Android app; an open GitLab issue still requests one.",
+      "sources": [
+        "https://gitlab.com/gitlab-org/gitlab/-/issues/369066"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Settings separate \"Passkey sign-in\" from \"WebAuthn devices\" used as a second factor; once 2FA is on, passkeys also become the default 2FA option.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "No limit documented",
+      "note": "GitLab's launch post says you can register multiple passkeys, and each is deleted separately; no cap is stated.",
+      "sources": [
+        "https://about.gitlab.com/blog/passkeys-now-available-for-passwordless-sign-in-and-2fa-on-gitlab/",
+        "https://docs.gitlab.com/auth/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You enter a name for each passkey, and a device name for each WebAuthn 2FA device.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each passkey has its own Delete button; deleting the last one turns off passkey sign-in.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The sign-in page offers a Passkey option among the additional sign-in options, which goes to the device prompt.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Since GitLab 17.6 WebAuthn devices can be the only 2FA method, and email OTP can be disabled once a WebAuthn device or OTP app is registered.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkey sign-in needs no code, and 2FA can be set up with a WebAuthn device instead of an OTP app.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "OTP app codes are only offered if you register an OTP app; 2FA can use a WebAuthn device or email OTP instead.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The OTP authenticator and WebAuthn devices can be disabled individually.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "GitLab.com's 2FA methods are passkeys, OTP apps, WebAuthn devices and email OTP; text messages are not offered.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "GitLab.com's 2FA methods are passkeys, OTP apps, WebAuthn devices and email OTP; text messages are not offered.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "GitLab.com's 2FA methods are passkeys, OTP apps, WebAuthn devices and email OTP; text messages are not offered.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "No SMS method exists; recovery uses recovery codes, OTP apps or GitLab Support.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Email OTP is a second step after the password, mandatory on GitLab.com only without another factor, and can be disabled once an OTP app or WebAuthn device is set up.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding a passkey or WebAuthn device, disabling 2FA, and regenerating recovery codes all ask for the current password.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Recovery codes, an OTP app, or password sign-in when passkeys aren't your 2FA. Support resets 2FA only for paid GitLab.com accounts.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/",
+        "https://docs.gitlab.com/auth/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Codes are shown when 2FA is enabled with an OTP app and can be printed or downloaded. Docs conflict on whether a WebAuthn-only setup gets them.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Password, 2FA and recovery docs list passwords, codes, keys, email and Support; no security questions appear.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/",
+        "https://docs.gitlab.com/user/profile/user_passwords/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "With 2FA on, a password reset by email still needs a second factor. Without 2FA, a reset password plus an email OTP signs in at once.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/user_passwords/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkey sign-in starts from a button with no username; the design document asks for resident keys and sends an empty allow list.",
+      "sources": [
+        "https://docs.gitlab.com/auth/passkeys/",
+        "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Required for passkeys",
+      "note": "Passkey registration and sign-in require user verification (biometric or PIN).",
+      "sources": [
+        "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/passkeys/",
+        "https://docs.gitlab.com/auth/passkeys/"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "GitLab.com offers no push approvals; Cisco Duo is available only on GitLab Self-Managed.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "GitLab Support can disable 2FA only for accounts with a paid GitLab.com subscription; Free accounts are permanently locked out.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Active sessions are listed and can be revoked one at a time.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/active_sessions/"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Add a passkey on at least two security keys under Access > Password and authentication > Passkey sign-in. Each one asks for your current password.\n- A key already registered as a WebAuthn 2FA device must be deleted there before it can be registered as a passkey.\n- Enable 2FA. Docs advise keeping an OTP app as a backup; it also produces recovery codes, which you should save offline.\n- Once a WebAuthn device or OTP app is registered, email OTP can be disabled.\n- Support resets 2FA only for paid GitLab.com accounts; a Free account that loses every factor and code is locked out for good.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/gitlab.com.json",
+        "name": "GitLab",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://docs.gitlab.com/auth/passkeys/",
+        "categories": "developer"
+      }
+    }
+  ]
+}

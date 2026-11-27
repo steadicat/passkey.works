@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Capital One",
+  "slug": "capital-one",
+  "url": "https://capitalone.com",
+  "domains": [
+    "capitalone.com"
+  ],
+  "categories": [
+    "banking"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.capitalone.com/help-center/credit-cards/passkey-support/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/capitalone.com.json",
+        "name": "Capital One",
+        "passwordless": "allowed",
+        "documentation": "https://www.capitalone.com/help-center/credit-cards/passkey-support/",
+        "regions": [
+          "us"
+        ],
+        "categories": "banking"
+      }
+    }
+  ]
+}

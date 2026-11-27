@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Standard Notes",
+  "slug": "standard-notes",
+  "url": "https://standardnotes.com",
+  "domains": [
+    "standardnotes.com"
+  ],
+  "categories": [
+    "backup"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://standardnotes.com/help/25",
+    "recovery": "https://standardnotes.com/help/22"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Professional Subscription required to use security keys.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/standardnotes.com.json",
+        "name": "Standard Notes",
+        "mfa": "allowed",
+        "documentation": "https://standardnotes.com/help/25",
+        "recovery": "https://standardnotes.com/help/22",
+        "notes": "Professional Subscription required to use security keys.",
+        "categories": "backup"
+      }
+    }
+  ]
+}

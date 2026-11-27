@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Oracle Cloud Infrastructure",
+  "slug": "oracle-cloud-infrastructure",
+  "url": "https://cloud.oracle.com",
+  "domains": [
+    "cloud.oracle.com",
+    "oraclecloud.com"
+  ],
+  "categories": [
+    "cloud"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.oracle.com/en/cloud/paas/identity-cloud/uaids/configure-authentication-factors.html"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/cloud.oracle.com.json",
+        "name": "Oracle Cloud Infrastructure",
+        "additional-domains": [
+          "oraclecloud.com"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://docs.oracle.com/en/cloud/paas/identity-cloud/uaids/configure-authentication-factors.html",
+        "categories": "cloud"
+      }
+    }
+  ]
+}

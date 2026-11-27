@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Posteo",
+  "slug": "posteo",
+  "url": "https://posteo.de",
+  "domains": [
+    "posteo.de"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://posteo.de/hilfe/passkey-erstellen-und-benutzen"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/posteo.de.json",
+        "name": "Posteo",
+        "passwordless": "allowed",
+        "documentation": "https://posteo.de/hilfe/passkey-erstellen-und-benutzen",
+        "categories": "email"
+      }
+    }
+  ]
+}

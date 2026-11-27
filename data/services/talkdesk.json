@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Talkdesk",
+  "slug": "talkdesk",
+  "url": "https://talkdesk.com",
+  "domains": [
+    "talkdesk.com"
+  ],
+  "categories": [
+    "other"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.talkdesk.com/hc/en-us/articles/360015179592"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/talkdesk.com.json",
+        "name": "Talkdesk",
+        "mfa": "allowed",
+        "documentation": "https://support.talkdesk.com/hc/en-us/articles/360015179592",
+        "categories": "other"
+      }
+    }
+  ]
+}

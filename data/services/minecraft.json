@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Minecraft",
+  "slug": "minecraft",
+  "url": "https://minecraft.net",
+  "domains": [
+    "minecraft.net",
+    "mojang.com"
+  ],
+  "categories": [
+    "gaming"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/minecraft.net.json",
+        "name": "Minecraft",
+        "additional-domains": [
+          "mojang.com"
+        ],
+        "img": "minecraft.net.png",
+        "passwordless": "allowed",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

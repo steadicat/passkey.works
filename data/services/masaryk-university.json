@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "name": "Masaryk University",
+  "slug": "masaryk-university",
+  "url": "https://muni.cz",
+  "domains": [
+    "muni.cz"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "cz"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://it.muni.cz/en/services/muni-unified-login/multi-factor-authentication",
+    "recovery": "https://service.support.muni.cz/servicedesk/customer/portal/1/group/52/create/937"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/muni.cz.json",
+        "name": "Masaryk University",
+        "mfa": "allowed",
+        "documentation": "https://it.muni.cz/en/services/muni-unified-login/multi-factor-authentication",
+        "recovery": "https://service.support.muni.cz/servicedesk/customer/portal/1/group/52/create/937",
+        "regions": [
+          "cz"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

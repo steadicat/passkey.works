@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bolt",
+  "slug": "bolt",
+  "url": "https://bolt.eu",
+  "domains": [
+    "bolt.eu"
+  ],
+  "categories": [
+    "food",
+    "transport",
+    "travel",
+    "retail"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bolt.eu.json",
+        "name": "Bolt",
+        "passwordless": "allowed",
+        "categories": [
+          "food",
+          "transport",
+          "travel",
+          "retail"
+        ]
+      }
+    }
+  ]
+}

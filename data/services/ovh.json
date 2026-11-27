@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "OVH",
+  "slug": "ovh",
+  "url": "https://ovh.com",
+  "domains": [
+    "ovh.com"
+  ],
+  "categories": [
+    "hosting",
+    "domains"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.ovh.com/gb/en/customer/secure-account-with-2FA/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/ovh.com.json",
+        "name": "OVH",
+        "mfa": "allowed",
+        "documentation": "https://docs.ovh.com/gb/en/customer/secure-account-with-2FA/",
+        "categories": [
+          "hosting",
+          "domains"
+        ]
+      }
+    }
+  ]
+}

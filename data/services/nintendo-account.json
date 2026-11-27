@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Nintendo Account",
+  "slug": "nintendo-account",
+  "url": "https://accounts.nintendo.com",
+  "domains": [
+    "accounts.nintendo.com"
+  ],
+  "categories": [
+    "gaming"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/62531"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/accounts.nintendo.com.json",
+        "name": "Nintendo Account",
+        "passwordless": "allowed",
+        "documentation": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/62531",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json",
+  "name": "Visma",
+  "slug": "visma",
+  "url": "https://visma.com",
+  "domains": [
+    "dinero.dk",
+    "visma.com",
+    "easycruit.com",
+    "visma.fi",
+    "visma.net",
+    "visma.no",
+    "visma.se"
+  ],
+  "categories": [
+    "finance"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/dinero.dk.json",
+        "name": "Dinero",
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "documentation": "https://dinero.dk/support/to-faktor-login",
+        "categories": "finance",
+        "regions": [
+          "dk"
+        ]
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/visma.com.json",
+        "name": "Visma",
+        "additional-domains": [
+          "dinero.dk",
+          "easycruit.com",
+          "visma.fi",
+          "visma.net",
+          "visma.no",
+          "visma.se"
+        ],
+        "passwordless": "allowed",
+        "categories": "finance"
+      }
+    }
+  ]
+}

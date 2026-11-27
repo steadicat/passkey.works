@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "name": "AirAsia",
+  "slug": "airasia",
+  "url": "https://airasia.com",
+  "domains": [
+    "airasia.com"
+  ],
+  "categories": [
+    "retail",
+    "transport",
+    "travel"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/airasia.com.json",
+        "name": "AirAsia",
+        "passwordless": "allowed",
+        "categories": [
+          "retail",
+          "transport",
+          "travel"
+        ]
+      }
+    }
+  ]
+}

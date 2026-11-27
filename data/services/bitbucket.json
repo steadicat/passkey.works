@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bitbucket",
+  "slug": "bitbucket",
+  "url": "https://bitbucket.org",
+  "domains": [
+    "bitbucket.org"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.atlassian.com/bitbucket-cloud/docs/enable-two-step-verification/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "An SSH key must be associated with your account to enable 2FA.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bitbucket.org.json",
+        "name": "Bitbucket",
+        "mfa": "allowed",
+        "documentation": "https://support.atlassian.com/bitbucket-cloud/docs/enable-two-step-verification/",
+        "notes": "An SSH key must be associated with your account to enable 2FA.",
+        "categories": "developer"
+      }
+    }
+  ]
+}

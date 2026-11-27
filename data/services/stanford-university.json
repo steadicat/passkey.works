@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Stanford University",
+  "slug": "stanford-university",
+  "url": "https://stanford.edu",
+  "domains": [
+    "stanford.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://uit.stanford.edu/service/webauth/twostep"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/stanford.edu.json",
+        "name": "Stanford University",
+        "mfa": "allowed",
+        "documentation": "https://uit.stanford.edu/service/webauth/twostep",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

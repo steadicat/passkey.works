@@ -1,0 +1,401 @@
+{
+  "$schema": "../schema.json",
+  "name": "Amazon Web Services",
+  "slug": "amazon-web-services",
+  "url": "https://aws.amazon.com",
+  "domains": [
+    "aws.amazon.com"
+  ],
+  "categories": [
+    "cloud",
+    "domains",
+    "hosting"
+  ],
+  "regions": [],
+  "summary": "Passkeys and security keys are MFA after the password for root and IAM users, up to 8 devices each; root recovery uses the account email plus a phone call.",
+  "passkeyMode": "mfa",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+    "recovery": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Passkeys and security keys are MFA devices only; console sign-in starts with the root or IAM password.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The key is the step after the password on every device.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "There is no passwordless key sign-in; the key is the second page after the password.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security keys work as MFA in Chrome, Safari, Edge and Firefox on macOS, Windows and (Chrome) Linux; password also required.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_fido_supported_configurations.html"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "AWS's browser table marks security keys supported on iOS 14.5+ browsers and not supported in any Android browser.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_fido_supported_configurations.html"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Console Mobile App on iOS accepts FIDO security keys for MFA after the password. An older user-guide page still says U2F keys aren't supported.",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2023/10/aws-console-mobile-app-ios-enhanced-sign-in/",
+        "https://aws.amazon.com/console/faq-console/"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Console Mobile App on Android accepts FIDO security keys for MFA after the password (Jan 2024 announcement, console FAQ).",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2024/01/enhanced-sign-in-experience-aws-console-mobile-app-android/",
+        "https://aws.amazon.com/console/faq-console/"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkeys and security keys are enrolled under “Assign MFA device” and the docs call them a second factor, which matches sign-in.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 8 MFA devices",
+      "note": "Root and IAM users can register up to eight MFA devices of any type; any one completes sign-in.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You enter a device name when assigning each passkey or security key; names must be unique.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-fido-mfa-for-root.html"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Enrollment asks you to type the device name; the docs describe no automatic label from the key model.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-fido-mfa-for-root.html"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Select one MFA device under Security credentials and choose Remove; other devices stay.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_disable.html"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "With several MFA devices, you pick the device type after the password and are then prompted for that device.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Root MFA is enforced and sign-in offers only registered devices, so registering only security keys (removing synced passkeys and TOTP) makes every console sign-in need a key.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_disable.html"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Root and IAM console sign-in always asks for the password before MFA.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "With multiple MFA devices you need only one to sign in; a security key alone completes MFA.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Sign-in offers only the MFA devices you registered, so with keys only no authenticator code is offered.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Virtual and hardware TOTP devices can be removed from Security credentials.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_disable.html"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "AWS ended support for enabling SMS MFA.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "SMS MFA can no longer be enabled; only IAM users who already had it may still show it.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "SMS MFA can't be enabled, and AWS asks remaining SMS users to switch methods.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Root MFA recovery verifies the account email and a voice call to the primary contact phone, not a text message.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Email isn't a sign-in method; emailed links appear only in root password reset and MFA recovery, which are judged under Recovery.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Editing root account settings prompts you to re-authenticate, and changing the password asks for the current password.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-password.html"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Root: sign in with the password, then verify the account email and a call to the primary phone, or contact AWS Support. IAM users: an admin removes the device.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The MFA and recovery docs mention no backup or recovery codes; AWS recommends registering extra MFA devices instead.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "AWS stopped adding security challenge questions in January 2024 and ended support for all remaining accounts after January 6, 2025.",
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2024/01/aws-accounts-discontinues-security-challenge-questions/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Root access is restored right away with the password plus email verification and a phone call; the password itself can be reset by email.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/reset-root-password.html"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Up to 8 MFA devices can be active, so a new key can be added before the old one is removed; no waiting period is described.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Sign-in starts with the account email or account ID, user name and password; the key comes after.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "username-first": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Keys are used only after the user name and password are entered, so AWS already knows which credentials to ask for.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "AWS lists passkeys, security keys, authenticator apps and hardware TOTP tokens as MFA types; no push approvals are offered.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "If email and phone verification fail, AWS Support can deactivate the root MFA device.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Security key is MFA after the password.",
+        "sources": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html",
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html"
+        ],
+        "checked": "2026-11"
+      }
+    },
+    "ios-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Console Mobile App accepts FIDO keys for MFA after the password.",
+        "sources": [
+          "https://aws.amazon.com/about-aws/whats-new/2023/10/aws-console-mobile-app-ios-enhanced-sign-in/",
+          "https://aws.amazon.com/console/faq-console/"
+        ],
+        "checked": "2026-11"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Console Mobile App accepts FIDO keys for MFA after the password.",
+        "sources": [
+          "https://aws.amazon.com/about-aws/whats-new/2024/01/enhanced-sign-in-experience-aws-console-mobile-app-android/",
+          "https://aws.amazon.com/console/faq-console/"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "migration": "- Register two or more security keys as MFA devices (up to 8) before removing anything; any one key completes sign-in.\n- Then remove virtual or hardware TOTP devices and any synced passkeys you no longer want, so sign-in offers only keys.\n- Keep the root account email and primary contact phone current: they are the root recovery path if every key is lost.\n- IAM users can't recover MFA themselves; make sure an administrator can deactivate a lost key.\n- Security keys don't work in incognito mode, virtual machines or remote sessions, and not in Android browsers.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/aws.amazon.com.json",
+        "name": "Amazon Web Services",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://aws.amazon.com/iam/features/mfa/",
+        "notes": "Passkeys are not supported in the China (Beijing) or China (Ningxia) regions.",
+        "categories": [
+          "cloud",
+          "domains",
+          "hosting"
+        ]
+      }
+    }
+  ]
+}

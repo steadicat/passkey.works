@@ -1,0 +1,237 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/site.ts';
+import { securityKeys } from '../lib/security-keys.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Sites' },
+  { href: '/criteria', label: 'How we score' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#f6f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161b" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="/" aria-label="passkey.works home">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <span>passkey<span class="muted">.works</span></span>
+        </a>
+        <nav aria-label="Main">
+          {
+            nav.map((n) => (
+              <a href={n.href} aria-current={(n.href === '/' ? path === '/' : path.startsWith(n.href)) ? 'page' : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-columns">
+          <div>
+            <a class="brand" href="/">
+              <img src="/favicon.svg" alt="" width="36" height="36" />
+              <span>passkey<span class="muted">.works</span></span>
+            </a>
+            <p class="footer-summary">Sites ranked by how well they support passkeys and physical security keys.</p>
+          </div>
+          <nav aria-labelledby="footer-explore">
+            <h2 id="footer-explore">Explore</h2>
+            <ul>
+              <li><a href="/#sites">Directory</a></li>
+              {nav.slice(1).map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+              <li><a href={SITE.repo}>Contribute</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-devices">
+            <h2 id="footer-devices">FIDO security keys</h2>
+            <ul>
+              {securityKeys.map((key) => (
+                <li><a href={key.shop.url}>
+                  <img class="device-photo" src={key.photo.src} width="24" height="24" alt="" loading="lazy" />
+                  {key.name}
+                </a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-credit">
+          <p>Independent and unaffiliated with any service listed.</p>
+          <p>Made by <a href="https://attardi.org/">Stefano J. Attardi</a>.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body { --brand-icon-size: 36px; }
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: max(0.75rem, env(safe-area-inset-top));
+    z-index: 10;
+    width: max-content;
+    max-width: calc(100% - 1rem);
+    margin-inline: auto;
+    border-radius: 1.75rem;
+    background: var(--surface);
+    box-shadow: 0 5px 18px -6px rgb(21 15 35 / 20%);
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .site-header {
+      background: transparent;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute;
+      /* Sample beyond the bar while its corners clip the glass. */
+      inset: -20px;
+      background: color-mix(in srgb, var(--surface) 65%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      backdrop-filter: blur(18px) saturate(135%);
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header { background: var(--surface); }
+    .site-header::before { content: none; }
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 6px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 750;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand > span { position: relative; top: -1px; }
+  .brand img {
+    display: block;
+    width: var(--brand-icon-size);
+    height: var(--brand-icon-size);
+  }
+  .bar nav {
+    display: flex;
+    gap: 4px;
+  }
+  .bar nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--brand-icon-size);
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1;
+    padding-inline: 12px;
+    border-radius: 1.125rem;
+    white-space: nowrap;
+  }
+  .bar nav a:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .bar nav a[aria-current='page'] {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    font-weight: 600;
+  }
+  main {
+    padding-top: calc(var(--nav-clearance) + 1.25rem);
+    padding-bottom: 64px;
+  }
+  main:has(> :global(.hero)) {
+    display: grid;
+    grid-template-columns: minmax(var(--page-gutter), 1fr) minmax(0, calc(var(--page-width) - 2 * var(--page-gutter))) minmax(var(--page-gutter), 1fr);
+    max-width: none;
+    padding-inline: 0;
+    padding-top: 0;
+  }
+  main > :global(section) { grid-column: 2; }
+  main > :global(.hero) { grid-column: 1 / -1; }
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(2rem, 4vw, 3.5rem) 2rem;
+    color: var(--ink-2);
+  }
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-summary { max-width: 38ch; margin-top: 0.9rem; }
+  .site-footer h2 { font-size: 1.05rem; color: var(--ink); }
+  .site-footer ul { display: grid; gap: 0.45rem; list-style: none; margin: 0.8rem 0 0; padding: 0; }
+  .site-footer li a { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; text-decoration: none; }
+  .site-footer li a:hover, .site-footer li a:focus-visible { color: var(--ink); text-decoration: underline; }
+  .device-photo { flex: none; object-fit: contain; border-radius: 4px; background: white; }
+  .footer-credit {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+  .footer-credit a { color: inherit; }
+  @media (max-width: 660px) {
+    .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+    .footer-columns > div { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    body { --brand-icon-size: 32px; }
+    .site-header { width: min(24rem, calc(100% - 1rem)); }
+    .bar { gap: 5px; justify-content: space-between; padding: 4px 6px; }
+    .brand { font-size: 14px; gap: 5px; }
+    .bar nav { gap: 1px; }
+    .bar nav a {
+      min-height: 2.5rem;
+      padding-inline: clamp(4px, 2vw, 10px);
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 360px) {
+    .site-header { width: max-content; }
+    .bar .brand { justify-content: center; width: 2.5rem; height: 2.5rem; }
+    .bar .brand > span { display: none; }
+    .bar nav a { padding-inline: 0.625rem; }
+  }
+</style>

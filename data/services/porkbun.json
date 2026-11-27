@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema.json",
+  "name": "Porkbun",
+  "slug": "porkbun",
+  "url": "https://porkbun.com",
+  "domains": [
+    "porkbun.com"
+  ],
+  "categories": [
+    "domains"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://kb.porkbun.com/article/19--"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/porkbun.com.json",
+        "name": "Porkbun",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://kb.porkbun.com/article/19--",
+        "categories": "domains"
+      }
+    }
+  ]
+}

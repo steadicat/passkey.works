@@ -1,0 +1,244 @@
+{
+  "$schema": "../schema.json",
+  "name": "Coinbase",
+  "slug": "coinbase",
+  "url": "https://coinbase.com",
+  "domains": [
+    "coinbase.com"
+  ],
+  "categories": [
+    "cryptocurrencies"
+  ],
+  "regions": [],
+  "summary": "Coinbase supports passwordless sign-in with device passkeys. Both hardware enrollment options required a password.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification",
+    "recovery": "https://help.coinbase.com/en/coinbase/managing-my-account/get-back-into-my-account/account-access"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Both credentials on the same physical key required the account password. Coinbase also supports passwordless sign-in with device passkeys.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Coinbase accepts a registered physical key as a second factor on its website.",
+      "sources": [
+        "https://www.coinbase.com/blog/coinbase-now-supports-security-keys-for-2-factor-authentication-on-mobile",
+        "https://help.coinbase.com/en/coinbase/managing-my-account/get-back-into-my-account/2-step-verification-troubleshooting"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Coinbase recommends WebAuthn keys compatible with mobile browsers and documents USB and NFC verification.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification",
+        "https://help.coinbase.com/en/coinbase/managing-my-account/get-back-into-my-account/2-step-verification-troubleshooting"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Coinbase app supports hardware-key verification on iOS, including NFC.",
+      "sources": [
+        "https://www.coinbase.com/blog/coinbase-now-supports-security-keys-for-2-factor-authentication-on-mobile"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Coinbase app supports hardware-key verification on Android, including USB and NFC.",
+      "sources": [
+        "https://www.coinbase.com/blog/coinbase-now-supports-security-keys-for-2-factor-authentication-on-mobile"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Coinbase recommends two physical keys on a retail account. The retail guide does not specify whether a third can be added.",
+      "detail": "At least two confirmed",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Coinbase requires a second factor and lets users toggle methods individually. Keeping only hardware keys should require one at sign-in.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Coinbase describes passkey sign-in as optional and documents recovery of the existing password.",
+      "sources": [
+        "https://www.coinbase.com/blog/introducing-passkeys-a-safer-and-easier-way-to-sign-in-to-coinbase",
+        "https://help.coinbase.com/en/coinbase/managing-my-account/get-back-into-my-account/account-access"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A registered security key can satisfy the required second factor instead of an authenticator app.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Individual 2FA methods can be switched off once a replacement is set up.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security keys can be used as the primary and backup factors instead of text codes.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Text verification is a separate toggle in 2FA settings.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Users can reset lost 2FA methods after identity verification or use previously designated trusted contacts for recovery.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification",
+        "https://help.coinbase.com/en/coinbase/managing-my-account/get-back-into-my-account/account-access"
+      ],
+      "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Two to five preselected contacts can approve recovery requests.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The push-notification method has its own off switch.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding a security key does not switch off an existing authenticator-app method. Enabled methods remain available under Try another way.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "SMS is the default second factor, and linked methods can be switched off individually. Existing SMS can remain available until it is disabled.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Only “Security keys” appeared in two-step verification settings. Coinbase labeled “Passkeys” less secure even on identical hardware. Both credentials acted as a second factor.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "Physical-key sign-in from a fresh device remains unverified.",
+      "sources": [],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Both hardware enrollment options required the password first. The key completed the second step.",
+      "sources": [],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "The Coinbase mobile app accepts an external key as a second factor on the traditional password sign-in route.",
+        "sources": [
+          "https://www.coinbase.com/blog/coinbase-now-supports-security-keys-for-2-factor-authentication-on-mobile",
+          "https://www.coinbase.com/blog/introducing-passkeys-a-safer-and-easier-way-to-sign-in-to-coinbase"
+        ],
+        "checked": "2026-11"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "The Coinbase mobile app accepts an external key as a second factor on the traditional password sign-in route.",
+        "sources": [
+          "https://www.coinbase.com/blog/coinbase-now-supports-security-keys-for-2-factor-authentication-on-mobile",
+          "https://www.coinbase.com/blog/introducing-passkeys-a-safer-and-easier-way-to-sign-in-to-coinbase"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/coinbase.com.json",
+        "name": "Coinbase",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://help.coinbase.com/en/coinbase/getting-started/verify-my-account/how-do-i-set-up-2-factor-authentication",
+        "recovery": "https://help.coinbase.com/en/coinbase/managing-my-account/get-back-into-my-account/2-step-verification-troubleshooting",
+        "categories": "cryptocurrencies"
+      }
+    }
+  ]
+}

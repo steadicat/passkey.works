@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Card Pointers",
+  "slug": "card-pointers",
+  "url": "https://cardpointers.com",
+  "domains": [
+    "cardpointers.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://cardpointers.com/login/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Card Pointers",
+        "site_url": "https://cardpointers.com/login/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

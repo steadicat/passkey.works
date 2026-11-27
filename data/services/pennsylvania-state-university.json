@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Pennsylvania State University",
+  "slug": "pennsylvania-state-university",
+  "url": "https://psu.edu",
+  "domains": [
+    "psu.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://get2fa.psu.edu"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/psu.edu.json",
+        "name": "Pennsylvania State University",
+        "mfa": "allowed",
+        "documentation": "https://get2fa.psu.edu",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

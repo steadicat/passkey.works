@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "WhatsApp",
+  "slug": "whatsapp",
+  "url": "https://whatsapp.com",
+  "domains": [
+    "whatsapp.com"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://faq.whatsapp.com/1850567238795036/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/whatsapp.com.json",
+        "name": "WhatsApp",
+        "mfa": "allowed",
+        "documentation": "https://faq.whatsapp.com/1850567238795036/",
+        "categories": "communication"
+      }
+    }
+  ]
+}

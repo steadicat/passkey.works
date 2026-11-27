@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Hanko",
+  "slug": "hanko",
+  "url": "https://hanko.io",
+  "domains": [
+    "hanko.io"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://cloud.hanko.io/login"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Hanko",
+        "site_url": "https://cloud.hanko.io/login",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "$schema": "../schema.json",
+  "name": "Apple Account",
+  "slug": "apple",
+  "url": "https://account.apple.com",
+  "domains": [
+    "account.apple.com",
+    "appleid.apple.com",
+    "icloud.com"
+  ],
+  "categories": [
+    "identity",
+    "backup",
+    "retail"
+  ],
+  "regions": [],
+  "summary": "Security keys are a second step after the password on Apple devices and the web; once on, they replace SMS and device codes, but a trusted Apple device can still approve sign-ins.",
+  "passkeyMode": "mfa",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://support.apple.com/en-us/102637",
+    "recovery": "https://support.apple.com/en-us/118574"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "With Security Keys on, sign-in needs the Apple Account password plus a key or a trusted Apple device.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Signing in on a new device or the web needs the password plus a key or trusted device.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Keys only work as the second factor after the password; there is no passwordless key sign-in.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Keys are used to sign in on the web, after the password, in a modern browser.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The iPhone guide covers signing in to a device, website or app with a key; NFC keys are held near the top of the iPhone.",
+      "sources": [
+        "https://support.apple.com/en-ie/guide/iphone/use-security-keys-iph5acc5b28c/ios",
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "On iPhone, sign-in to the device or an app prompts for the key after the password; NFC, Lightning and USB-C keys are supported.",
+      "sources": [
+        "https://support.apple.com/en-ie/guide/iphone/use-security-keys-iph5acc5b28c/ios",
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Keys are added under Sign-in & Security > Two-Factor Authentication > Security Keys, matching their role as a second factor only.",
+      "sources": [
+        "https://support.apple.com/en-us/102637",
+        "https://support.apple.com/guide/mac-help/mchld6920426/26/mac/26"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "2 to 6 keys",
+      "note": "At least two keys must be kept and up to six can be paired.",
+      "sources": [
+        "https://support.apple.com/en-us/102637",
+        "https://support.apple.com/guide/mac-help/mchld6920426/26/mac/26"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Select a key and choose Remove Key; Remove All Security Keys reverts to six-digit codes.",
+      "sources": [
+        "https://support.apple.com/guide/mac-help/mchld6920426/26/mac/26",
+        "https://support.apple.com/en-ie/guide/iphone/use-security-keys-iph5acc5b28c/ios"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "With Security Keys on, new devices and the web need a key, but another trusted Apple device can approve instead.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The password is always the first factor; keys and trusted devices are the second.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Apple's two-factor authentication uses codes shown on trusted devices or sent to trusted numbers; authenticator apps are never offered.",
+      "sources": [
+        "https://support.apple.com/en-us/102660",
+        "https://support.apple.com/122621"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "No authenticator-app option appears in Apple's two-factor documentation.",
+      "sources": [
+        "https://support.apple.com/en-us/102660",
+        "https://support.apple.com/122621"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Authenticator-app codes were never a method for Apple Account.",
+      "sources": [
+        "https://support.apple.com/en-us/102660"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Keys replace six-digit verification codes at sign-in.",
+      "sources": [
+        "https://support.apple.com/guide/mac-help/mchld6920426/26/mac/26",
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "\"When you enable security keys, these are the only ways to sign in\": a key or a trusted device, after the password.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Turning on Security Keys stops codes for sign-in; at least one trusted phone number must still stay on file.",
+      "sources": [
+        "https://support.apple.com/en-us/102637",
+        "https://support.apple.com/122621"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "With keys on, a password reset needs a key or trusted device, and Apple warns losing both may lock you out, so a text alone can't restore access.",
+      "sources": [
+        "https://support.apple.com/en-us/102637",
+        "https://support.apple.com/en-us/109345"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Sign-in is password plus a code or key; email appears only as a code destination during web 2FA setup, not as a sign-in method.",
+      "sources": [
+        "https://support.apple.com/en-us/102660",
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "A trusted Apple device can stand in for a lost key, but Apple warns that losing all trusted devices and keys could lock you out permanently.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "One 28-character recovery key",
+      "note": "Used with a trusted phone number to reset the password; it turns off standard account recovery. How it combines with security keys isn't documented.",
+      "sources": [
+        "https://support.apple.com/en-us/109345"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Two-factor sign-in uses codes, not questions; questions appear only as a possible step when turning 2FA on for an older account on the web.",
+      "sources": [
+        "https://support.apple.com/en-us/102660"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Account recovery waits several days and notifies by email and text; with keys on, password reset needs a key or trusted device; a recovery key is set up in advance.",
+      "sources": [
+        "https://support.apple.com/en-us/118574",
+        "https://support.apple.com/en-us/102637",
+        "https://support.apple.com/en-us/109345"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Docs warn before setup that devices unused for 90 days are signed out; trusted devices keep working, and removing every key reverts to codes.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Even with keys on, another trusted Apple device can approve a sign-in; the only way to stop a device is to remove it from the account.",
+      "sources": [
+        "https://support.apple.com/en-us/102637",
+        "https://support.apple.com/en-us/102649"
+      ],
+      "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 5 recovery contacts",
+      "note": "A recovery contact can get a code that lets you reset your password; they get no access to the account.",
+      "sources": [
+        "https://support.apple.com/en-us/102641"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The device list shows where you're signed in; Remove from Account signs a device out and stops it showing 2FA codes.",
+      "sources": [
+        "https://support.apple.com/en-us/102649"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Update every device signed in to the account to iOS 16.3, iPadOS 16.3 or macOS Ventura 13.2 or later; devices not used in 90 days are signed out during setup, and devices that can't update can't sign back in.\n- Get at least two FIDO Certified keys (up to six); keys with both NFC and USB-C fit most Apple devices.\n- Add them under Settings > [your name] > Sign-in & Security > Two-Factor Authentication > Security Keys.\n- Consider a recovery contact; a recovery key turns off Apple's standard account recovery.\n- Keep keys in separate places: Apple warns that losing every trusted device and key can lock you out permanently.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/appleid.apple.com.json",
+        "name": "Apple",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://support.apple.com/en-us/HT204915",
+        "notes": "Passwordless authentication only works on Apple devices.",
+        "categories": "retail"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/i/icloud.com.json",
+        "name": "Apple iCloud",
+        "mfa": "allowed",
+        "documentation": "https://support.apple.com/en-us/HT204915",
+        "notes": "Passwordless authentication only works on Apple devices.",
+        "categories": "backup"
+      }
+    }
+  ]
+}

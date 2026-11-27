@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of Notre Dame",
+  "slug": "university-of-notre-dame",
+  "url": "https://nd.edu",
+  "domains": [
+    "nd.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://nd.service-now.com/nd_portal?id=kb_article_view&sysparm_article=KB0017218"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/nd.edu.json",
+        "name": "University of Notre Dame",
+        "mfa": "allowed",
+        "documentation": "https://nd.service-now.com/nd_portal?id=kb_article_view&sysparm_article=KB0017218",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

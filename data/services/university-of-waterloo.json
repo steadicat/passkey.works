@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of Waterloo",
+  "slug": "university-of-waterloo",
+  "url": "https://uwaterloo.ca",
+  "domains": [
+    "uwaterloo.ca"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "ca"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://uwaterloo.ca/two-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/uwaterloo.ca.json",
+        "name": "University of Waterloo",
+        "mfa": "allowed",
+        "documentation": "https://uwaterloo.ca/two-factor-authentication/",
+        "img": "uwaterloo.ca.png",
+        "regions": [
+          "ca"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

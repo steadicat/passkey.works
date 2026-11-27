@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "AliExpress",
+  "slug": "aliexpress",
+  "url": "https://aliexpress.com",
+  "domains": [
+    "aliexpress.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/aliexpress.com.json",
+        "name": "AliExpress",
+        "mfa": "allowed",
+        "categories": "retail",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

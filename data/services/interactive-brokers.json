@@ -1,0 +1,216 @@
+{
+  "$schema": "../schema.json",
+  "name": "Interactive Brokers",
+  "slug": "interactive-brokers",
+  "url": "https://www.interactivebrokers.com",
+  "domains": [
+    "interactivebrokers.com"
+  ],
+  "categories": [
+    "investing"
+  ],
+  "regions": [],
+  "summary": "IBKR Client Portal requires your username and password at every sign-in. A physical security key completes the second step.",
+  "passkeyMode": "mfa",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm",
+    "recovery": "https://www.interactivebrokers.com/support/faq/content/1136195828"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Client Portal requires your username and password before it offers the physical security key.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The physical key completes the second step. Signing in always starts with the account username and password.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Client Portal accepts a physical FIDO2 key in the browser after the account credentials.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "unknown",
+      "evidence": "documented",
+      "note": "The FAQ calls passkeys passwordless. The platform guide calls the same type of key a second factor. The live enrollment label has not been checked.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/activate-use-passkey-1529809028",
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A username can register three separate authenticators, including physical keys. Each can be used independently.",
+      "detail": "Up to three",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/manage-existing-passkeys-activate-additional-1436625195",
+        "https://www.ibkrguides.com/securelogin/sls/activating-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The management FAQ says a descriptive name can be assigned during or after registration.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/identify-remove-old-passkey-after-1436625408"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Client Portal removes a chosen key. Removing the final registered passkey requires calling Client Services.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/am-still-being-prompted-use-1436625482"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After entering your username and password, choose Passkey from the two-factor menu, then select Security Key.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A registered physical key can complete the second step instead of the mobile authenticator code.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm",
+        "https://www.interactivebrokers.com/support/faq/content/passkey-not-being-accepted-regain-1436625673"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The documented physical-key login finishes without a text-message code.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm",
+        "https://www.interactivebrokers.com/support/faq/content/passkey-not-being-accepted-regain-1436625673"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Client Services can restore access by phone after verifying your identity.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/1136195828",
+        "https://www.interactivebrokers.com/support/faq/content/am-still-being-prompted-use-1436625482"
+      ],
+      "checked": "2026-11"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The physical-key instructions include entering the security key’s PIN and touching the key.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Client Services verifies identity by telephone before restoring access or replacing a security device.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/1136195828"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "If a mobile authenticator was already enrolled, adding a passkey leaves authenticator codes available in the sign-in menu.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/passkey-not-being-accepted-regain-1436625673",
+        "https://www.interactivebrokers.com/support/faq/content/am-still-being-asked-authentication-649485237"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Previously enabled SMS stays available in the method selector alongside a newly enrolled passkey.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/passkey-not-being-accepted-regain-1436625673"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "After hardware keys were added, Client Portal showed no setting to remove authenticator codes. Deleting the code generator leaves the method active at IBKR.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/am-still-being-asked-authentication-649485237"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Client Portal requires the account password even with a physical key enrolled. The key can only complete two-factor authentication.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "You must enter your IBKR username and password before the key prompt appears.",
+      "sources": [
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Client Portal’s browser sign-in prompts for the username and password, then the physical key.",
+        "sources": [
+          "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "docsConflict": {
+    "note": "The FAQ advertises passwordless sign-in. In Client Portal, the username and password are required before the physical key, just as the sign-in guide describes.",
+    "evidence": "tested",
+    "sources": [
+      "https://www.interactivebrokers.com/support/faq/content/activate-use-passkey-1529809028",
+      "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+    ],
+    "checked": "2026-11"
+  },
+  "notes": "This review covers the individual Client Portal. The physical key is a second factor. IBKR’s FAQ describes passwordless sign-in, while its Client Portal guide shows the username and password prompt that appears before the key.",
+  "imported": []
+}

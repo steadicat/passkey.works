@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema.json",
+  "name": "OpenRouter",
+  "slug": "openrouter",
+  "url": "https://openrouter.ai",
+  "domains": [
+    "openrouter.ai"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "summary": "OpenRouter advertises passwordless passkeys. Sign-in with a physical key still required the account password.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Sign-in with a physical key still required the account password.",
+      "sources": [
+        "https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "evidence": "documented",
+      "note": "OpenRouter does not document physical-key sign-in on a new device. A fresh-device test is still needed.",
+      "sources": [
+        "https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "unknown",
+      "evidence": "inferred",
+      "note": "Clerk’s MFA behavior depends on the application’s settings. OpenRouter does not document those settings.",
+      "sources": [
+        "https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/",
+        "https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "unknown",
+      "note": "Web sign-in required a password. Whether the physical key can then complete a second step remains unverified.",
+      "sources": [
+        "https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "notes": "OpenRouter’s announcement covers passkeys generally. Its sign-in provider supports external keys, but the provider’s capabilities do not establish how OpenRouter configures hardware sign-in.",
+  "imported": []
+}

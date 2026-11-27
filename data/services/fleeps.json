@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "fleeps",
+  "slug": "fleeps",
+  "url": "https://fleeps.co",
+  "domains": [
+    "fleeps.co"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "fleeps",
+        "site_url": "https://fleeps.co/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

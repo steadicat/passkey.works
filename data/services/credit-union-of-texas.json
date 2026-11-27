@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Credit Union of Texas",
+  "slug": "credit-union-of-texas",
+  "url": "https://cutx.org",
+  "domains": [
+    "cutx.org"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://online.cutx.org/settings/security"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Credit Union of Texas",
+        "site_url": "https://online.cutx.org/settings/security",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

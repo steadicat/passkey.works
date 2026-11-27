@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of Otago",
+  "slug": "university-of-otago",
+  "url": "https://otago.ac.nz",
+  "domains": [
+    "otago.ac.nz"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "nz"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://otago.custhelp.com/app/answers/detail/a_id/3073"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Security key MFA is only available to staff.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/otago.ac.nz.json",
+        "name": "University of Otago",
+        "mfa": "allowed",
+        "documentation": "https://otago.custhelp.com/app/answers/detail/a_id/3073",
+        "notes": "Security key MFA is only available to staff.",
+        "regions": [
+          "nz"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

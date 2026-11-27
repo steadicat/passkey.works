@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Wells Fargo",
+  "slug": "wells-fargo",
+  "url": "https://wellsfargo.com",
+  "domains": [
+    "wellsfargo.com"
+  ],
+  "categories": [
+    "banking"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.wellsfargo.com/help/security-and-fraud/passkey-faqs/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wellsfargo.com.json",
+        "name": "Wells Fargo",
+        "passwordless": "allowed",
+        "documentation": "https://www.wellsfargo.com/help/security-and-fraud/passkey-faqs/",
+        "regions": [
+          "us"
+        ],
+        "categories": "banking"
+      }
+    }
+  ]
+}

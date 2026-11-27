@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema.json",
+  "name": "Nvidia GeForce",
+  "slug": "nvidia-geforce",
+  "url": "https://geforce.com",
+  "domains": [
+    "geforce.com",
+    "nvidia.com",
+    "login.nvgs.nvidia.com"
+  ],
+  "categories": [
+    "gaming"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://login.nvgs.nvidia.com/v1/help/nfactor"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/geforce.com.json",
+        "name": "Nvidia GeForce",
+        "additional-domains": [
+          "nvidia.com",
+          "login.nvgs.nvidia.com"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://login.nvgs.nvidia.com/v1/help/nfactor",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

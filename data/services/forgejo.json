@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Forgejo",
+  "slug": "forgejo",
+  "url": "https://forgejo.org",
+  "domains": [
+    "forgejo.org"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Forgejo",
+        "site_url": "https://forgejo.org/",
+        "features": {
+          "login": true,
+          "mfa": true
+        }
+      }
+    }
+  ]
+}

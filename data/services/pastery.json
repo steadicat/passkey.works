@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Pastery",
+  "slug": "pastery",
+  "url": "https://pastery.net",
+  "domains": [
+    "pastery.net"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Pastery",
+        "site_url": "https://pastery.net/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+---
+import MeteorIcon from './MeteorIcon.astro';
+import CriteriaTable from './CriteriaTable.astro';
+import RankedServiceCard from './RankedServiceCard.astro';
+import ScenarioList from './ScenarioList.astro';
+import EvidenceBadge from './EvidenceBadge.astro';
+import { DIRECTORY_GROUPS } from '../lib/directory.ts';
+import { MODE_LABEL, formatDate, hostOf, miniMarkdown, sourceIndex, type Entry } from '../lib/data.ts';
+import { PASSKEYINDEX, TWOFA, editUrl, suggestUrl, contributingUrl } from '../lib/site.ts';
+
+interface Props { entry: Entry }
+const { entry: e } = Astro.props;
+const sources = sourceIndex(e);
+const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
+---
+
+<article data-service-detail={e.slug}>
+  <RankedServiceCard entry={e} detail />
+  <div class="actions">
+    <a class="btn" href={e.url} rel="noopener">Website <MeteorIcon name="arrow-up-right" /></a>
+    {e.docs.passkeys && <a class="btn" href={e.docs.passkeys} rel="noopener">Passkey help <MeteorIcon name="arrow-up-right" /></a>}
+    {e.docs.recovery && <a class="btn" href={e.docs.recovery} rel="noopener">Recovery help <MeteorIcon name="arrow-up-right" /></a>}
+    <a class="btn" href={suggestUrl(e.slug, e.name)} rel="noopener">Suggest an update <MeteorIcon name="arrow-up-right" /></a>
+    <a class="btn" href={editUrl(e.slug)} rel="noopener">Edit on GitHub <MeteorIcon name="arrow-up-right" /></a>
+  </div>
+  {e.lastChecked && <p class="tiny muted checked">Last checked {formatDate(e.lastChecked)}</p>}
+
+  {
+    e.docsConflict && (
+      <section class="conflict" role="note" aria-labelledby={`conflict-${e.slug}`}>
+        <h2 id={`conflict-${e.slug}`}>Conflicting documentation</h2>
+        <p>{e.docsConflict.note}</p>
+        <p class="small conflict-evidence">
+          <EvidenceBadge evidence={e.docsConflict.evidence} />
+          {e.docsConflict.sources.map((url) => {
+            const number = sources.get(url);
+            return <a href={url} rel="noopener" aria-label={`Source ${number} on ${hostOf(url)}`}>[{number}]</a>;
+          })}
+        </p>
+      </section>
+    )
+  }
+
+  {
+    !e.reviewed && (
+      <section class="panel notice">
+        <h2>Not reviewed yet</h2>
+        <p>
+          This site is listed because{' '}
+          {e.imported.map((r) => (r.from === '2fa-directory' ? TWOFA.name : PASSKEYINDEX.name)).filter((v, i, a) => a.indexOf(v) === i).join(' and ') || e.name}{' '}
+          lists this service under “{MODE_LABEL[e.passkeyMode]}.” That listing
+          doesn’t show whether a <em>physical</em> key works, so none of the{' '}
+          <a href="/criteria">{e.score.total} criteria</a> has been checked yet. Know how it behaves?{' '}
+          <a href={suggestUrl(e.slug, e.name)}>Tell us</a>, or read the{' '}
+          <a href={contributingUrl}>contribution guide</a>.
+        </p>
+      </section>
+    )
+  }
+
+  {
+    e.reviewed && (
+      <>
+        {scoredGroups.map((group) => (
+          <section>
+            <div class="section-head"><h2>{group.label}</h2></div>
+            <div class="panel"><CriteriaTable entry={e} criteria={group.columns} sources={sources} /></div>
+          </section>
+        ))}
+
+        <section>
+          <div class="section-head">
+            <h2>What if…</h2>
+            <span class="small muted">Based on the criteria above</span>
+          </div>
+          <div class="panel"><ScenarioList entry={e} /></div>
+        </section>
+
+      </>
+    )
+  }
+
+  {
+    e.migration && (
+      <section>
+        <div class="section-head">
+          <h2>Moving to key-only sign-in</h2>
+        </div>
+        <div class="panel pad prose" set:html={miniMarkdown(e.migration)} />
+      </section>
+    )
+  }
+
+  {
+    e.notes && (
+      <section>
+        <div class="section-head">
+          <h2>Notes</h2>
+        </div>
+        <p class="panel pad">{e.notes}</p>
+      </section>
+    )
+  }
+
+  {
+    sources.size > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>Sources</h2>
+        </div>
+        <ol class="sources panel small">
+          {[...sources.entries()].map(([url, n]) => (
+            <li id={`source-${n}`}>
+              <a href={url} rel="noopener">
+                {url.replace(/^https?:\/\//, '')}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+</article>
+
+<style>
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .checked {
+    margin-top: 10px;
+  }
+  .notice {
+    margin-top: 28px;
+    padding: 16px 18px;
+    display: grid;
+    gap: 6px;
+    border-color: var(--line-2);
+  }
+  .notice h2 {
+    font-size: 16px;
+  }
+  .pad {
+    padding: 14px 16px;
+  }
+  .conflict {
+    margin-top: 20px;
+    padding: 14px 16px;
+    display: grid;
+    gap: 6px;
+    border-radius: var(--radius);
+    background: var(--partial-bg);
+    border-left: 3px solid var(--partial);
+  }
+  .conflict h2 {
+    font-size: 15px;
+    color: var(--partial);
+  }
+  .conflict-evidence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    align-items: baseline;
+  }
+  .conflict-evidence a {
+    color: var(--ink-2);
+  }
+  .sources {
+    margin: 0;
+    padding: 12px 16px 12px 40px;
+    display: grid;
+    gap: 4px;
+    word-break: break-all;
+  }
+  .sources li:target {
+    background: var(--partial-bg);
+  }
+  .prose :global(ul) {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 4px;
+  }
+  .prose :global(p + p),
+  .prose :global(p + ul),
+  .prose :global(ul + p) {
+    margin-top: 8px;
+  }
+</style>

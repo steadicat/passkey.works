@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Boston University",
+  "slug": "boston-university",
+  "url": "https://bu.edu",
+  "domains": [
+    "bu.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.bu.edu/tech/support/duo/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bu.edu.json",
+        "name": "Boston University",
+        "mfa": "allowed",
+        "documentation": "https://www.bu.edu/tech/support/duo/",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

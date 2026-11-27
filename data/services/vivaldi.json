@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Vivaldi",
+  "slug": "vivaldi",
+  "url": "https://vivaldi.com",
+  "domains": [
+    "vivaldi.com",
+    "vivaldi.net"
+  ],
+  "categories": [
+    "other"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.vivaldi.com/services/account/two-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/vivaldi.com.json",
+        "name": "Vivaldi",
+        "additional-domains": [
+          "vivaldi.net"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://help.vivaldi.com/services/account/two-factor-authentication/",
+        "categories": "other"
+      }
+    }
+  ]
+}

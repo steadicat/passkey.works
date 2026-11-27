@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema.json",
+  "name": "DocuSign",
+  "slug": "docusign",
+  "url": "https://docusign.com",
+  "domains": [
+    "docusign.com"
+  ],
+  "categories": [
+    "legal"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/docusign.com.json",
+        "name": "DocuSign",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html",
+        "categories": "legal"
+      }
+    }
+  ]
+}

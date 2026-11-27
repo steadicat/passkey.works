@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Fidelity Investments",
+  "slug": "fidelity-investments",
+  "url": "https://fidelity.com",
+  "domains": [
+    "fidelity.com"
+  ],
+  "categories": [
+    "investing"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.fidelity.com/security/extra-security-login"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/fidelity.com.json",
+        "name": "Fidelity Investments",
+        "passwordless": "allowed",
+        "documentation": "https://www.fidelity.com/security/extra-security-login",
+        "regions": [
+          "us"
+        ],
+        "categories": "investing"
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import Symbol from '../components/Symbol.astro';
+import MeteorIcon from '../components/MeteorIcon.astro';
+import { EVIDENCE, GROUPS, SCORED_CRITERIA, VALUES, criteriaInGroup } from '../lib/criteria.ts';
+import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
+---
+
+<Base
+  title="How we score"
+  description="How passkey.works scores sites, which sites qualify for Gold, and what evidence supports each rating."
+>
+  <section class="intro">
+    <h1>How we score</h1>
+    <p class="lede">
+      The score captures how easy and secure it is to use a <strong>physical security key</strong> instead of a password. Is the passkey easy to set up and use across apps and devices? Can you disable weaker sign in options? Is recovery possible without becoming an attack vector?
+    </p>
+  </section>
+
+  <section>
+    <h2>The score</h2>
+    <div class="prose">
+      <p>
+        There are <strong>{SCORED_CRITERIA.length} scored criteria</strong>. Each one scores 1 for
+        <Symbol value="yes" /> yes and ½ for <Symbol value="partial" /> partly. <Symbol value="no" /> no and
+        <Symbol value="unknown" /> unknown score 0, and <Symbol value="na" /> not applicable is left out. The key score
+        is points ÷ applicable criteria.
+      </p>
+    </div>
+  </section>
+
+  {
+    GROUPS.map((g) => (
+      <section id={g.id}>
+        <div class="section-head">
+          <h2>{g.label}</h2>
+          {!g.scored && <span class="small muted">Not counted in score</span>}
+        </div>
+        <div class="panel">
+          <table class="defs">
+            <tbody>
+              {criteriaInGroup(g.id).map((c) => (
+                <tr id={c.id}>
+                  <th scope="row">{c.label}</th>
+                  <td>
+                    {c.definition}
+                    {c.detailHint && <span class="muted"> Detail: {c.detailHint}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+
+  <section id="gold-eligibility" class="gold-card" aria-labelledby="gold-title">
+    <h2 id="gold-title"><MeteorIcon name="badge-check" size="1.15em" />Gold eligibility</h2>
+    <div class="prose">
+      <p>
+        A reviewed site earns Gold if doesn’t have a known failure on any criteria, with one exception: <a href="#password-off">Password sign-in off</a>. While disabling passwords is a nice option to have, few sites do this, and there's an easy workaround: set a long, randomly generated, unique password keep the only copy offline.
+      </p>
+    </div>
+  </section>
+  
+  <section id="scenarios">
+    <h2>What-if scenarios</h2>
+    <p class="muted small sub">Each scenario is derived from the criteria. It passes only when every part it needs passes.</p>
+    <div class="panel">
+      <table class="defs">
+        <tbody>
+          {
+            SCENARIOS.map((s) => (
+              <tr>
+                <th scope="row">
+                  {s.title}
+                  <span class="block small muted">Desired: {s.desired}</span>
+                </th>
+                <td>Passes when: {describeRule(s.rule)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Values</h2>
+    <div class="panel pad values">
+      {
+        VALUES.map((v) => (
+          <span>
+            <Symbol value={v.id} /> {v.label}
+          </span>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="evidence">
+    <h2>Evidence</h2>
+    <div class="panel">
+      <table>
+        <tbody>
+          {
+            EVIDENCE.map((e) => (
+              <tr>
+                <th scope="row">
+                  <span class={`ev e-${e.id}`}>{e.label}</span>
+                </th>
+                <td>{e.description}</td>
+              </tr>
+            ))
+          }
+          <tr>
+            <th scope="row"><Symbol value="unknown" /></th>
+            <td>Nobody has established it yet. We prefer unknown to a guess, and documentation alone is never treated as a test.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--ink-2);
+  }
+  h2 {
+    margin-bottom: 12px;
+  }
+  .sub {
+    margin: -6px 0 12px;
+  }
+  .pad {
+    padding: 16px 18px;
+  }
+  .prose {
+    display: grid;
+    gap: 10px;
+  }
+  .prose :global(.sym) {
+    vertical-align: middle;
+  }
+  .gold-card {
+    --gold-ink: #745013;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    border: 1px solid #d9be78;
+    border-radius: var(--radius);
+    background: linear-gradient(115deg, #fff0bd, #fbf6e8);
+  }
+  .gold-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--gold-ink);
+  }
+  .gold-card a { color: var(--gold-ink); }
+  @media (prefers-color-scheme: dark) {
+    .gold-card {
+      --gold-ink: #f1cd7c;
+      border-color: #6c572f;
+      background: linear-gradient(115deg, #392e19, #231f17);
+    }
+  }
+  .block {
+    display: block;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  tr:last-child th,
+  tr:last-child td {
+    border-bottom: none;
+  }
+  .values {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .values span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+</style>

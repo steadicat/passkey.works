@@ -1,0 +1,64 @@
+{
+  "$schema": "../schema.json",
+  "name": "OKX",
+  "slug": "okx",
+  "url": "https://okx.com",
+  "domains": [
+    "okx.com"
+  ],
+  "categories": [
+    "cryptocurrencies"
+  ],
+  "regions": [
+    "-bd",
+    "-bo",
+    "-cu",
+    "-ec",
+    "-gb",
+    "-hk",
+    "-ir",
+    "-kg",
+    "-kp",
+    "-mt",
+    "-my",
+    "-sd",
+    "-sy",
+    "-us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.okx.com/help/how-do-i-create-passkeys-web"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/okx.com.json",
+        "name": "OKX",
+        "passwordless": "allowed",
+        "documentation": "https://www.okx.com/help/how-do-i-create-passkeys-web",
+        "categories": "cryptocurrencies",
+        "regions": [
+          "-bd",
+          "-bo",
+          "-cu",
+          "-ec",
+          "-gb",
+          "-hk",
+          "-ir",
+          "-kg",
+          "-kp",
+          "-mt",
+          "-my",
+          "-sd",
+          "-sy",
+          "-us"
+        ]
+      }
+    }
+  ]
+}

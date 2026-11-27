@@ -1,0 +1,400 @@
+{
+  "$schema": "../schema.json",
+  "name": "Facebook",
+  "slug": "facebook",
+  "url": "https://facebook.com",
+  "domains": [
+    "facebook.com",
+    "messenger.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "summary": "Passkeys replace the password and a FIDO2 key can hold one on a computer; security keys also work as 2FA on web and in the apps, but the password always stays.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://www.facebook.com/help/1181045243159511",
+    "recovery": "https://www.facebook.com/help/147926301947841"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Facebook's computer help says a FIDO2 hardware security key can hold the passkey, and a passkey replaces the password. Meta says passkeys aren't available to everyone yet.",
+      "sources": [
+        "https://www.facebook.com/help/1181045243159511",
+        "https://www.meta.com/help/meta-account/1991801474748071/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "A key-held passkey should travel, but no page says whether a new computer gets extra checks after it.",
+      "sources": [
+        "https://www.facebook.com/help/1181045243159511",
+        "https://www.meta.com/help/meta-account/1991801474748071/"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "unknown",
+      "note": "Docs don't say whether a passkey sign-in can still trigger two-factor or a security check.",
+      "sources": [
+        "https://www.meta.com/help/meta-account/1991801474748071/"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security keys work for 2FA in current Chrome, Opera, Firefox, Edge and Safari on computers, after the password.",
+      "sources": [
+        "https://www.facebook.com/help/1167409720358611",
+        "https://www.facebook.com/help/1602873633234048"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "note": "The security-key login article has no mobile-browser version; NFC and USB keys are only described for computers and the apps.",
+      "sources": [
+        "https://www.facebook.com/help/1602873633234048"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "In the iPhone app, after the password, Try another way > Security key accepts a plugged-in or NFC key.",
+      "sources": [
+        "https://www.facebook.com/help/1602873633234048?cms_platform=iphone-app"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "In the Android app, after the password, Try another way > Security key accepts a plugged-in or NFC key.",
+      "sources": [
+        "https://www.facebook.com/help/1602873633234048?cms_platform=android-app"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passkeys and 2FA security keys are enrolled in separate sections, and the security-key page says keys are not a replacement for your password. The enrollment screens weren't checked.",
+      "sources": [
+        "https://www.facebook.com/help/401566786855239",
+        "https://www.facebook.com/help/1181045243159511"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 5 passkeys; no limit stated for 2FA keys",
+      "note": "Meta allows up to 5 passkeys per Meta Account, and FIDO2 keys can hold one on a computer. Facebook also recommends several 2FA security keys.",
+      "sources": [
+        "https://www.meta.com/help/meta-account/1991801474748071/",
+        "https://www.facebook.com/help/1181045243159511",
+        "https://www.facebook.com/help/401566786855239"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "A passkey is named after your confirmed email or phone number and you can't change the name.",
+      "sources": [
+        "https://www.facebook.com/help/1181045243159511"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "unknown",
+      "note": "The passkey name is your email or phone number, but Meta says each entry also shows where it's stored. Whether a security key is identified wasn't confirmed.",
+      "sources": [
+        "https://www.facebook.com/help/1181045243159511",
+        "https://www.meta.com/help/meta-account/1991801474748071/"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Tap Remove next to the passkey you want to remove.",
+      "sources": [
+        "https://www.facebook.com/help/1181045243159511",
+        "https://www.meta.com/help/meta-account/1991801474748071/"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Login shows Use Passkey; for 2FA the computer prompts for the key directly and the apps list a Security key option.",
+      "sources": [
+        "https://www.meta.com/help/meta-account/1991801474748071/",
+        "https://www.facebook.com/help/1602873633234048",
+        "https://www.facebook.com/help/1602873633234048?cms_platform=iphone-app"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "On a computer the key prompt appears after the password; in the apps it sits behind Try another way under the device-approval screen.",
+      "sources": [
+        "https://www.facebook.com/help/1602873633234048",
+        "https://www.facebook.com/help/1602873633234048?cms_platform=android-app",
+        "https://www.facebook.com/help/1602873633234048?cms_platform=iphone-app"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "SMS and app codes can be removed once a key is added, but Facebook also lets a recognized device approve the login and accepts recovery codes.",
+      "sources": [
+        "https://www.facebook.com/help/1756727521321961",
+        "https://www.facebook.com/help/132694786861712"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Meta says you can still use other methods such as your password; removing a passkey returns you to the password.",
+      "sources": [
+        "https://about.fb.com/news/2025/06/introducing-passkeys-facebook-easier-sign-in/",
+        "https://www.facebook.com/help/1181045243159511"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A security key is one of three primary 2FA methods; an authenticator app is optional.",
+      "sources": [
+        "https://www.facebook.com/help/148233965247823",
+        "https://www.facebook.com/help/358336074294704"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "App codes are only offered if you set up an authenticator app; adding a key doesn't add one.",
+      "sources": [
+        "https://www.facebook.com/help/148233965247823",
+        "https://www.facebook.com/help/132694786861712"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Authenticator apps are an optional 2FA method you choose; docs describe changing methods after login.",
+      "sources": [
+        "https://www.facebook.com/help/148233965247823",
+        "https://www.facebook.com/help/147926301947841"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "SMS is one of three 2FA methods, and a security key can be the method instead.",
+      "sources": [
+        "https://www.facebook.com/help/148233965247823",
+        "https://www.facebook.com/help/1756727521321961"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "unknown",
+      "note": "Not documented whether a confirmed phone number on the account is offered for login codes when only a key is enrolled.",
+      "sources": [
+        "https://www.facebook.com/help/132694786861712",
+        "https://www.facebook.com/help/458801388097062"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Turn off next to the number removes SMS codes, as long as a security key or authenticator app is enrolled.",
+      "sources": [
+        "https://www.facebook.com/help/1756727521321961"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The 2FA phone number can't reset the password, and other numbers can be deleted from Accounts Center.",
+      "sources": [
+        "https://www.facebook.com/help/458801388097062",
+        "https://www.facebook.com/help/124895950923762"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "unknown",
+      "note": "No page says whether an emailed code can stand in for the key at login; email resets are documented as recovery.",
+      "sources": [
+        "https://www.facebook.com/help/147926301947841"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Opening 2FA settings, removing a passkey and deleting a phone number all ask for the password.",
+      "sources": [
+        "https://www.facebook.com/help/1167409720358611",
+        "https://www.facebook.com/help/1181045243159511",
+        "https://www.facebook.com/help/124895950923762"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Recovery codes, approval from a logged-in device, or identity confirmation with a government ID restore access.",
+      "sources": [
+        "https://www.facebook.com/help/147926301947841",
+        "https://www.facebook.com/help/148104135383285"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "10 codes",
+      "note": "10 one-time recovery codes can be printed or written down once 2FA is on.",
+      "sources": [
+        "https://www.facebook.com/help/148104135383285"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "unknown",
+      "note": "The 2FA troubleshooting page says identity confirmation may involve security questions about your account; it's unclear if these are reusable secret answers.",
+      "sources": [
+        "https://www.facebook.com/help/147926301947841"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "unknown",
+      "note": "Docs don't say whether an email password reset still requires the second factor.",
+      "sources": [
+        "https://www.facebook.com/help/147926301947841"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "New keys work at once, SMS can only be turned off after a key or app is enrolled, and the password stays, so no step leaves you without a way in.",
+      "sources": [
+        "https://www.facebook.com/help/1167409720358611",
+        "https://www.facebook.com/help/1756727521321961",
+        "https://www.facebook.com/help/401566786855239"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Meta says to tap Use Passkey on the login screen or pick the passkey from autofill, which implies discoverable credentials.",
+      "sources": [
+        "https://www.meta.com/help/meta-account/1991801474748071/"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "unknown",
+      "note": "Approving a login from a recognized device is listed as a 2FA option; no setting to disable it is documented.",
+      "sources": [
+        "https://www.facebook.com/help/132694786861712"
+      ],
+      "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "unknown",
+      "note": "Two help pages still mention trusted contacts, but no page describes setting them up; the feature's current status is unclear.",
+      "sources": [
+        "https://www.facebook.com/help/147926301947841",
+        "https://www.facebook.com/help/1756727521321961"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Facebook reviews identity confirmation, such as a government ID, and replies with access instructions, typically in 1–2 business days.",
+      "sources": [
+        "https://www.facebook.com/help/147926301947841"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Where you're logged in lists sessions; you can log out selected ones.",
+      "sources": [
+        "https://www.facebook.com/help/211990645501187"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Security key is offered after the password, under Try another way. Passkeys on a key in the app aren't documented.",
+        "sources": [
+          "https://www.facebook.com/help/1602873633234048?cms_platform=iphone-app"
+        ],
+        "checked": "2026-11"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Security key is offered after the password, under Try another way. Passkeys on a key in the app aren't documented.",
+        "sources": [
+          "https://www.facebook.com/help/1602873633234048?cms_platform=android-app"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "migration": "- Add at least two security keys under Accounts Center > Password and security > Two-factor authentication > Security keys; Facebook says multiple keys are the safest backup.\n- Save the 10 recovery codes offline before removing other methods.\n- Turn off SMS codes only after a key is enrolled; removing the last method turns 2FA off.\n- Optionally create a passkey on a FIDO2 key from a computer (up to 5 per Meta Account). The password can't be removed, so keep it strong.\n- Delete phone numbers you don't use for 2FA; the 2FA number can't reset the password.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/facebook.com.json",
+        "name": "Facebook",
+        "additional-domains": [
+          "messenger.com"
+        ],
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "documentation": "https://www.facebook.com/help/1181045243159511",
+        "recovery": "https://www.facebook.com/help/147926301947841",
+        "categories": "social"
+      }
+    }
+  ]
+}

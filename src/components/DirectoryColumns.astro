@@ -1,0 +1,115 @@
+---
+import { DIRECTORY_GROUPS } from '../lib/directory.ts';
+---
+
+<div class="options panel" id="column-options" hidden>
+  <div class="heading">
+    <h3>Visible columns</h3>
+    <button type="button" class="btn" data-show-all>Show all</button>
+  </div>
+  <div class="groups">
+    <fieldset data-group="service">
+      <legend>Service</legend>
+      <label><input type="checkbox" checked disabled /> Service</label>
+      <label><input type="checkbox" value="score" checked /> Score</label>
+    </fieldset>
+    {DIRECTORY_GROUPS.map((group) => (
+      <fieldset data-group={group.id}>
+        <legend>{group.label}{!group.scored && <small> · unscored</small>}</legend>
+        {group.columns.map((column) => (
+          <label><input type="checkbox" value={column.id} checked /> {column.label}</label>
+        ))}
+      </fieldset>
+    ))}
+  </div>
+</div>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('#column-options')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#choose-columns')!;
+  const showAll = panel.querySelector<HTMLButtonElement>('[data-show-all]')!;
+  const boxes = [...panel.querySelectorAll<HTMLInputElement>('input:not(:disabled)')];
+  const table = document.querySelector<HTMLTableElement>('[data-directory] table')!;
+  const head = table.tHead!;
+  const groups = [...panel.querySelectorAll<HTMLFieldSetElement>('fieldset')].map((fieldset) => {
+    const id = fieldset.dataset.group!;
+    return {
+      boxes: [...fieldset.querySelectorAll<HTMLInputElement>('input')],
+      columns: table.querySelector<HTMLTableColElement>(`colgroup[data-colgroup="${id}"]`)!,
+      header: head.querySelector<HTMLTableCellElement>(`[data-group="${id}"]`),
+    };
+  });
+  const key = 'passkey.works:hidden-columns';
+  let hidden = new Set<string>();
+
+  function applyColumns() {
+    const next = new Set(boxes.filter((box) => !box.checked).map((box) => box.value));
+    for (const box of boxes) {
+      if (next.has(box.value) === hidden.has(box.value)) continue;
+      for (const cell of table.querySelectorAll<HTMLElement>(`[data-column="${box.value}"]`)) {
+        cell.hidden = !box.checked;
+      }
+    }
+    hidden = next;
+    let criteriaCount = 0;
+    for (const group of groups) {
+      const count = group.boxes.filter((box) => box.checked).length;
+      if (group.header) {
+        group.header.hidden = count === 0;
+        group.header.colSpan = Math.max(1, count);
+        criteriaCount += count;
+      }
+      if (count) {
+        group.columns.span = count;
+        table.insertBefore(group.columns, head);
+      } else {
+        group.columns.remove();
+      }
+    }
+    table.style.setProperty('--criteria-count', String(criteriaCount));
+    if (hidden.has('score')) table.style.setProperty('--score-width', '0rem');
+    else table.style.removeProperty('--score-width');
+    head.rows[1]!.hidden = criteriaCount === 0;
+    for (const cell of head.querySelectorAll<HTMLTableCellElement>('[rowspan]')) cell.rowSpan = criteriaCount ? 2 : 1;
+    showAll.disabled = hidden.size === 0;
+    toggle.textContent = hidden.size ? `Choose columns (${hidden.size} hidden)` : 'Choose columns';
+  }
+
+  function saveColumns() {
+    applyColumns();
+    try {
+      if (hidden.size) localStorage.setItem(key, JSON.stringify([...hidden]));
+      else localStorage.removeItem(key);
+    } catch { /* Column selection also works when storage is unavailable. */ }
+  }
+
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (Array.isArray(saved)) {
+      for (const box of boxes) box.checked = !saved.includes(box.value);
+    }
+  } catch { /* An invalid preference falls back to showing all columns. */ }
+  applyColumns();
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  panel.addEventListener('change', saveColumns);
+  showAll.addEventListener('click', () => {
+    for (const box of boxes) box.checked = true;
+    saveColumns();
+  });
+</script>
+
+<style>
+  .options { padding: 1rem; margin-bottom: 0.75rem; }
+  .heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 0.4rem; font-weight: 650; }
+  small { font-weight: 400; color: var(--ink-2); }
+  label { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.15rem 0; font-size: 0.875rem; }
+  input { flex: none; margin: 0; }
+  button:disabled { opacity: 0.6; cursor: default; }
+</style>

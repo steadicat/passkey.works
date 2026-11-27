@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "DNSimple",
+  "slug": "dnsimple",
+  "url": "https://dnsimple.com",
+  "domains": [
+    "dnsimple.com"
+  ],
+  "categories": [
+    "domains"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.dnsimple.com/articles/two-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/dnsimple.com.json",
+        "name": "DNSimple",
+        "mfa": "allowed",
+        "documentation": "https://support.dnsimple.com/articles/two-factor-authentication/",
+        "categories": "domains"
+      }
+    }
+  ]
+}

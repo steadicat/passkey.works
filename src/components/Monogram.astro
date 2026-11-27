@@ -1,0 +1,18 @@
+---
+import { initials, monogramColor } from '../lib/data.ts';
+
+interface Props {
+  name: string;
+  icon: string | null;
+  size?: number;
+}
+const { name, icon, size = 40 } = Astro.props;
+---
+
+<span
+  class="monogram"
+  style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px;background:${icon ? 'transparent' : monogramColor(name)}`}
+  aria-hidden="true"
+>
+  {icon ? <img src={`/icons/${icon}`} alt="" width={size} height={size} loading="lazy" /> : initials(name)}
+</span>

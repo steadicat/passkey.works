@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "name": "Logitech",
+  "slug": "logitech",
+  "url": "https://logitech.com",
+  "domains": [
+    "logitech.com",
+    "astrogaming.com",
+    "logi.com"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/l/logitech.com.json",
+        "name": "Logitech",
+        "additional-domains": [
+          "astrogaming.com",
+          "logi.com"
+        ],
+        "passwordless": "allowed",
+        "categories": "retail"
+      }
+    }
+  ]
+}

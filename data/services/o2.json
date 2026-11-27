@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "o2",
+  "slug": "o2",
+  "url": "https://o2.pl",
+  "domains": [
+    "o2.pl"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [
+    "pl"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://pomoc.o2.pl/1login/jak-wlaczyc-i-wylaczyc-logowanie-dwustopniowe"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/o2.pl.json",
+        "name": "o2",
+        "mfa": "allowed",
+        "documentation": "https://pomoc.o2.pl/1login/jak-wlaczyc-i-wylaczyc-logowanie-dwustopniowe",
+        "regions": [
+          "pl"
+        ],
+        "categories": "email"
+      }
+    }
+  ]
+}

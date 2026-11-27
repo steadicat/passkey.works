@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Braintree",
+  "slug": "braintree",
+  "url": "https://braintreepayments.com",
+  "domains": [
+    "braintreepayments.com"
+  ],
+  "categories": [
+    "payments"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://articles.braintreepayments.com/reference/security/two-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/braintreepayments.com.json",
+        "name": "Braintree",
+        "mfa": "allowed",
+        "documentation": "https://articles.braintreepayments.com/reference/security/two-factor-authentication",
+        "categories": "payments"
+      }
+    }
+  ]
+}

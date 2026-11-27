@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema.json",
+  "name": "Instacart",
+  "slug": "instacart",
+  "url": "https://instacart.com",
+  "domains": [
+    "instacart.com"
+  ],
+  "categories": [
+    "food",
+    "retail"
+  ],
+  "regions": [
+    "ca",
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.instacart.com/company/shopper-community/new-features-to-make-your-experience-seamless/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/i/instacart.com.json",
+        "name": "Instacart",
+        "passwordless": "allowed",
+        "documentation": "https://www.instacart.com/company/shopper-community/new-features-to-make-your-experience-seamless/",
+        "categories": [
+          "food",
+          "retail"
+        ],
+        "regions": [
+          "ca",
+          "us"
+        ]
+      }
+    }
+  ]
+}

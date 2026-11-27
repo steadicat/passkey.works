@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Registro.br",
+  "slug": "registro-br",
+  "url": "https://registro.br",
+  "domains": [
+    "registro.br"
+  ],
+  "categories": [
+    "domains"
+  ],
+  "regions": [
+    "br"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://registro.br/ajuda/gerenciamento-de-conta/token/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/r/registro.br.json",
+        "name": "Registro.br",
+        "mfa": "allowed",
+        "documentation": "https://registro.br/ajuda/gerenciamento-de-conta/token/",
+        "regions": [
+          "br"
+        ],
+        "categories": "domains"
+      }
+    }
+  ]
+}

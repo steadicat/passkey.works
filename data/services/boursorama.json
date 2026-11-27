@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Boursorama",
+  "slug": "boursorama",
+  "url": "https://boursorama.com",
+  "domains": [
+    "boursorama.com"
+  ],
+  "categories": [
+    "investing"
+  ],
+  "regions": [
+    "fr"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.boursobank.com/aide-en-ligne/securite/proteger-mon-espace-client/question/5165516"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/boursorama.com.json",
+        "name": "Boursorama",
+        "passwordless": "allowed",
+        "documentation": "https://www.boursobank.com/aide-en-ligne/securite/proteger-mon-espace-client/question/5165516",
+        "categories": "investing",
+        "regions": [
+          "fr"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "CyberArk Identity",
+  "slug": "cyberark-identity",
+  "url": "https://cyberark.com",
+  "domains": [
+    "cyberark.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.cyberark.com/identity/Latest/en/Content/UserPortal/user-setup-passkey.htm?tocpath=End%20User%7CSet%20up%20authentication%7C_____6"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "CyberArk Identity",
+        "site_url": "https://docs.cyberark.com/identity/Latest/en/Content/UserPortal/user-setup-passkey.htm?tocpath=End%20User%7CSet%20up%20authentication%7C_____6",
+        "features": {
+          "login": true,
+          "mfa": true
+        }
+      }
+    }
+  ]
+}

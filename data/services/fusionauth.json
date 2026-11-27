@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "FusionAuth",
+  "slug": "fusionauth",
+  "url": "https://fusionauth.io",
+  "domains": [
+    "fusionauth.io"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://fusionauth.io/docs/lifecycle/manage-users/account-management/add-webauthn"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Requires Essentials or Enterprise plan",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/fusionauth.io.json",
+        "name": "FusionAuth",
+        "passwordless": "allowed",
+        "documentation": "https://fusionauth.io/docs/lifecycle/manage-users/account-management/add-webauthn",
+        "notes": "Requires Essentials or Enterprise plan",
+        "categories": "identity"
+      }
+    }
+  ]
+}

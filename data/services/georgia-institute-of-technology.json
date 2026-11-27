@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Georgia Institute of Technology",
+  "slug": "georgia-institute-of-technology",
+  "url": "https://gatech.edu",
+  "domains": [
+    "gatech.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://oit.gatech.edu/two-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/gatech.edu.json",
+        "name": "Georgia Institute of Technology",
+        "mfa": "allowed",
+        "documentation": "https://oit.gatech.edu/two-factor-authentication",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

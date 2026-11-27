@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bridgecrest",
+  "slug": "bridgecrest",
+  "url": "https://bridgecrest.com",
+  "domains": [
+    "bridgecrest.com"
+  ],
+  "categories": [
+    "finance"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/bridgecrest.com.json",
+        "name": "Bridgecrest",
+        "passwordless": "allowed",
+        "categories": "finance",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

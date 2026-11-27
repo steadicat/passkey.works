@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "omg.lol",
+  "slug": "omg-lol",
+  "url": "https://omg.lol",
+  "domains": [
+    "omg.lol"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "omg.lol",
+        "site_url": "https://omg.lol",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

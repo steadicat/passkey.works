@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "LinkedIn",
+  "slug": "linkedin",
+  "url": "https://linkedin.com",
+  "domains": [
+    "linkedin.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.linkedin.com/help/linkedin/answer/a1621596"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/l/linkedin.com.json",
+        "name": "LinkedIn",
+        "passwordless": "allowed",
+        "documentation": "https://www.linkedin.com/help/linkedin/answer/a1621596",
+        "categories": "social"
+      }
+    }
+  ]
+}

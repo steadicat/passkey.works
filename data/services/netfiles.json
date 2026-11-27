@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "netfiles",
+  "slug": "netfiles",
+  "url": "https://netfiles.de",
+  "domains": [
+    "netfiles.de"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.netfiles.de/en/creating-a-passkey-for-netfiles/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "netfiles",
+        "site_url": "https://help.netfiles.de/en/creating-a-passkey-for-netfiles/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Codeberg",
+  "slug": "codeberg",
+  "url": "https://codeberg.org",
+  "domains": [
+    "codeberg.org"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.codeberg.org/security/2fa/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/codeberg.org.json",
+        "name": "Codeberg",
+        "mfa": "allowed",
+        "documentation": "https://docs.codeberg.org/security/2fa/",
+        "categories": "developer"
+      }
+    }
+  ]
+}

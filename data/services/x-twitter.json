@@ -1,0 +1,330 @@
+{
+  "$schema": "../schema.json",
+  "name": "X (Twitter)",
+  "slug": "x-twitter",
+  "url": "https://x.com",
+  "domains": [
+    "x.com",
+    "twitter.com"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "summary": "Security keys can be the only second step on web, iOS and Android; passkeys are app-only and documented as synced, and the password can't be removed.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://help.x.com/en/managing-your-account/how-to-use-passkey",
+    "recovery": "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "unknown",
+      "note": "X documents passkeys only in the iOS and Android apps and describes them as iCloud Keychain passkeys; whether one on a physical key works isn't stated.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "Not documented for passkeys on physical keys.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "unknown",
+      "note": "Docs don't say whether a passkey sign-in still asks for two-factor.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security keys work for 2FA in current Chrome, Edge, Firefox, Opera or Safari, after the password.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "note": "mobile.x.com is named for SMS codes and backup codes, but security-key support in mobile browsers isn't stated.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication",
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The iOS app enrolls and accepts security keys over USB, Bluetooth or NFC as 2FA after the password.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Android app enrolls and accepts security keys over USB, Bluetooth or NFC as 2FA after the password.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Multiple keys; no maximum stated",
+      "note": "You can add additional security keys at any time; they appear under Manage security keys.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Manage security keys lets you rename each key.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Manage security keys lets you delete individual keys.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Login first asks for the 2FA method you used last time; other enrolled methods sit behind Choose a different two-factor authentication method.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "X says security keys can be your sole 2FA method, with no backup method required.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "X says you can still use your password if your device is lost, and new accounts can't be created with a passkey instead of a password.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security keys can be the only 2FA method, so no app code is needed.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Adding a key doesn't require another method, so no app code is offered unless you set one up.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each 2FA method has its own checkbox or slider to turn it off.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "SMS 2FA is Premium-only since March 2023, and a key can be the sole method.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "SMS codes are Premium-only and opt-in. Accounts enrolled before March 2016 may still see a link to text a code.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication",
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Text message 2FA can be unchecked, and non-Premium accounts must turn it off.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication",
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Password reset by text message isn't available to accounts with login verification; they can only reset by email.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/forgotten-or-lost-password-reset"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "unknown",
+      "note": "No page says whether an emailed code can stand in for the key at login; email password reset is documented as recovery.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/forgotten-or-lost-password-reset"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding a security key or opening passkey settings asks for your password.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication",
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A backup code restores access; without one, X says to contact support.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 5 active backup codes",
+      "note": "Backup codes can be written down, printed or screenshotted. Up to five can be active and must be used in order.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "unknown",
+      "note": "Docs don't say whether an email password reset keeps two-factor in place, or what support needs before restoring access.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/forgotten-or-lost-password-reset",
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Keys can be added anytime and backup codes stay valid, but the 2025 forced re-enrollment from twitter.com to x.com locked out users who couldn't re-enroll.",
+      "sources": [
+        "https://techcrunch.com/2025/11/12/elon-musks-x-botched-its-security-key-switchover-locking-users-out",
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "unknown",
+      "note": "Push login approvals are described only for accounts enrolled before March 21, 2016; whether they can be turned off isn't stated.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication",
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "unknown",
+      "note": "X tells users without a backup code to contact support, but doesn't say support can restore access.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/issues-with-login-authentication",
+        "https://help.x.com/en/managing-your-account/forgotten-or-lost-password-reset"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Apps and sessions lists active sessions; each can be logged out individually.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/connect-or-revoke-access-to-third-party-apps"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Security keys are a 2FA method after the password. Passkeys on a physical key aren't documented.",
+        "sources": [
+          "https://help.x.com/en/managing-your-account/two-factor-authentication"
+        ],
+        "checked": "2026-11"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Security keys are a 2FA method after the password. Passkeys on a physical key aren't documented.",
+        "sources": [
+          "https://help.x.com/en/managing-your-account/two-factor-authentication"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "migration": "- Confirm an email address; 2FA enrollment requires one, and with 2FA on, password resets go by email only.\n- Add two or more security keys under Security > Two-factor authentication on x.com; keys made on twitter.com had to be re-enrolled in 2025.\n- Generate a backup code and store it offline; up to five can be active, and using one out of order voids the earlier ones.\n- Then turn off authenticator-app and text-message 2FA; X says a key can be the only method.\n- The password stays even with a passkey, so keep it strong.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/x/x.com.json",
+        "name": "X (Twitter)",
+        "additional-domains": [
+          "twitter.com"
+        ],
+        "passwordless": "allowed",
+        "mfa": "allowed",
+        "documentation": "https://help.x.com/managing-your-account/how-to-use-passkey",
+        "recovery": "https://help.x.com/managing-your-account/issues-with-login-authentication",
+        "categories": "social"
+      }
+    }
+  ]
+}

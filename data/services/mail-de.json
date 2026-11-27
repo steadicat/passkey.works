@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "mail.de",
+  "slug": "mail-de",
+  "url": "https://mail.de",
+  "domains": [
+    "mail.de"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://mail.de/hilfe/u2f-authenticator"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/m/mail.de.json",
+        "name": "mail.de",
+        "mfa": "allowed",
+        "documentation": "https://mail.de/hilfe/u2f-authenticator",
+        "categories": "email"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Booking.com",
+  "slug": "booking-com",
+  "url": "https://booking.com",
+  "domains": [
+    "booking.com"
+  ],
+  "categories": [
+    "travel"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/b/booking.com.json",
+        "name": "Booking.com",
+        "passwordless": "allowed",
+        "categories": "travel"
+      }
+    }
+  ]
+}

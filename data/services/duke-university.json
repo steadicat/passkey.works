@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Duke University",
+  "slug": "duke-university",
+  "url": "https://duke.edu",
+  "domains": [
+    "duke.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://oit.duke.edu/service/duke-unlock/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/d/duke.edu.json",
+        "name": "Duke University",
+        "passwordless": "allowed",
+        "documentation": "https://oit.duke.edu/service/duke-unlock/",
+        "categories": "universities",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

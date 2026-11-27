@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Norton",
+  "slug": "norton",
+  "url": "https://norton.com",
+  "domains": [
+    "norton.com"
+  ],
+  "categories": [
+    "security"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.norton.com/sp/en/us/home/current/solutions/v100023155_NortonM_Retail_1_en_us"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/norton.com.json",
+        "name": "Norton",
+        "mfa": "allowed",
+        "documentation": "https://support.norton.com/sp/en/us/home/current/solutions/v100023155_NortonM_Retail_1_en_us",
+        "categories": "security"
+      }
+    }
+  ]
+}

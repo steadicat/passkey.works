@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Aflac Japan",
+  "slug": "aflac-japan",
+  "url": "https://www.aflac.co.jp",
+  "domains": [
+    "aflac.co.jp"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Aflac Japan",
+        "site_url": "https://www.aflac.co.jp/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

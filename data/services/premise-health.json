@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Premise Health",
+  "slug": "premise-health",
+  "url": "https://premisehealth.com",
+  "domains": [
+    "premisehealth.com"
+  ],
+  "categories": [
+    "health"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.mypremisehealth.com/MyChart/Authentication/Login?mode=stdfile&option=faq#Technical_2"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/premisehealth.com.json",
+        "name": "Premise Health",
+        "passwordless": "allowed",
+        "documentation": "https://www.mypremisehealth.com/MyChart/Authentication/Login?mode=stdfile&option=faq#Technical_2",
+        "categories": "health",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

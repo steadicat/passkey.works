@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "US Internal Revenue Service",
+  "slug": "us-internal-revenue-service",
+  "url": "https://irs.gov",
+  "domains": [
+    "irs.gov"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.irs.gov/privacy-disclosure/secure-access-how-to-register-for-certain-online-self-help-tools"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/i/irs.gov.json",
+        "name": "US Internal Revenue Service",
+        "mfa": "allowed",
+        "documentation": "https://www.irs.gov/privacy-disclosure/secure-access-how-to-register-for-certain-online-self-help-tools",
+        "regions": [
+          "us"
+        ],
+        "categories": "government"
+      }
+    }
+  ]
+}

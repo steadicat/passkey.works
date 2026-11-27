@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema.json",
+  "name": "Grab",
+  "slug": "grab",
+  "url": "https://grab.com",
+  "domains": [
+    "grab.com"
+  ],
+  "categories": [
+    "food",
+    "payments",
+    "retail",
+    "transport",
+    "postal",
+    "insurance",
+    "travel",
+    "banking"
+  ],
+  "regions": [
+    "sg",
+    "my",
+    "kh",
+    "id",
+    "mm",
+    "ph",
+    "vn",
+    "th"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://engineering.grab.com/embracing-passwordless-authentication-with-passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/grab.com.json",
+        "name": "Grab",
+        "passwordless": "allowed",
+        "documentation": "https://engineering.grab.com/embracing-passwordless-authentication-with-passkey",
+        "regions": [
+          "sg",
+          "my",
+          "kh",
+          "id",
+          "mm",
+          "ph",
+          "vn",
+          "th"
+        ],
+        "categories": [
+          "food",
+          "payments",
+          "retail",
+          "transport",
+          "postal",
+          "insurance",
+          "travel",
+          "banking"
+        ]
+      }
+    }
+  ]
+}

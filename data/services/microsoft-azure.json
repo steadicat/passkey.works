@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema.json",
+  "name": "Microsoft Azure",
+  "slug": "microsoft-azure",
+  "url": "https://azure.microsoft.com",
+  "domains": [
+    "azure.microsoft.com",
+    "visualstudio.microsoft.com"
+  ],
+  "categories": [
+    "cloud",
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/azure.microsoft.com.json",
+        "name": "Microsoft Azure",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "passwordless": "allowed",
+        "categories": "cloud"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/visualstudio.microsoft.com.json",
+        "name": "Visual Studio Codespaces",
+        "passwordless": "allowed",
+        "documentation": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless",
+        "categories": "developer"
+      }
+    }
+  ]
+}

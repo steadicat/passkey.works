@@ -1,0 +1,185 @@
+{
+  "$schema": "../schema.json",
+  "name": "PlayStation",
+  "slug": "playstation",
+  "url": "https://playstation.com",
+  "domains": [
+    "playstation.com",
+    "sonyentertainmentnetwork.com"
+  ],
+  "categories": [
+    "gaming"
+  ],
+  "regions": [],
+  "summary": "Turning on passkey sign-in replaces the password. Sony warns that some hardware security keys may have issues, and Can't Sign In with Passkey falls back to email or a QR code.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://www.playstation.com/en-us/support/account/set-up-passkey/",
+    "recovery": "https://www.playstation.com/en-us/support/account/recover-account/"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "Passkey sign-in removes the password. Sony's warning that some hardware security keys may have issues implies keys are accepted, but not reliably.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "The website accepts passkeys. Sony warns some hardware security keys may encounter issues and suggests synced passkeys instead.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "No limit stated",
+      "note": "You can add more passkeys under Manage Passkeys. No maximum is given.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Under Security > Manage Passkeys, select Remove next to the passkey.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Can't Sign In with Passkey on the sign-in screen lets you sign in by email or QR code instead.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Turning on Sign in with Passkey replaces the password. Turning it off asks you to create a new password.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "2-step verification is optional and described for password sign-in. Sony presents passkeys as the alternative to it.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/2sv-login/",
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "2-step verification can be deactivated online or on PS5 and PS4 consoles.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/2sv-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Text codes are an optional 2-step method, described for password sign-in. An authenticator app can be used instead.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/2sv-login/",
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Deactivate 2-step verification, or reactivate it with the authenticator app instead of text messages.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/2sv-login/"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "If a passkey fails, Can't Sign In with Passkey lets you sign in via email or QR code. No setting to turn this off is described.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Without your passkey device you can sign in via email, or contact support through the Online Assistant.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/",
+        "https://www.playstation.com/en-us/support/account/recover-account/"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "10 single-use codes",
+      "note": "Setting up 2-step verification gives backup codes to record. Each can be used once in place of the code.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/2sv-login/",
+        "https://www.playstation.com/en-us/support/account/2sv-issues/"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Can't Sign In with Passkey signs you in via email, and email recovery runs from Trouble Signing In. No waiting period is described.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/",
+        "https://www.playstation.com/en-us/support/account/recover-account/"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "You add passkeys while signed in, email sign-in stays as a fallback, and reverting asks you to create a password. No waiting period is described.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Under Account Management > Security, turn on Sign in with Passkey and create a passkey. This replaces the password.\n- Add more passkeys from Manage Passkeys. Sony warns some hardware security keys may have issues and suggests synced passkeys.\n- Keep access to your sign-in email. Can't Sign In with Passkey falls back to email or QR code.\n- Reverting to passwords means creating a new password. PS3 and PS Vita still need a device password.",
+  "notes": "Passkey sign-in is listed for PS5, PS4, the website, the PlayStation App and Remote Play for Mac. Whether a hardware key works in the apps or on mobile browsers isn't documented.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/playstation.com.json",
+        "name": "PlayStation",
+        "additional-domains": [
+          "sonyentertainmentnetwork.com"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://www.playstation.com/passkey/",
+        "categories": "gaming"
+      }
+    }
+  ]
+}

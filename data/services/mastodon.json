@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema.json",
+  "name": "Mastodon",
+  "slug": "mastodon",
+  "url": "https://joinmastodon.org",
+  "domains": [
+    "joinmastodon.org",
+    "mastodon.social"
+  ],
+  "categories": [
+    "social"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://github.com/McKael/mastodon-documentation/blob/master/Using-Mastodon/2FA.md"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "TOTP must be enabled to use a security key.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/j/joinmastodon.org.json",
+        "name": "Mastodon",
+        "additional-domains": [
+          "mastodon.social"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://github.com/McKael/mastodon-documentation/blob/master/Using-Mastodon/2FA.md",
+        "notes": "TOTP must be enabled to use a security key.",
+        "categories": "social"
+      }
+    }
+  ]
+}

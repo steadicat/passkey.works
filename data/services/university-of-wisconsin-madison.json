@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of Wisconsin Madison",
+  "slug": "university-of-wisconsin-madison",
+  "url": "https://wisc.edu",
+  "domains": [
+    "wisc.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://it.wisc.edu/services/duo-multi-factor-authentication-mfa/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wisc.edu.json",
+        "name": "University of Wisconsin Madison",
+        "mfa": "allowed",
+        "documentation": "https://it.wisc.edu/services/duo-multi-factor-authentication-mfa/",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Qapital",
+  "slug": "qapital",
+  "url": "https://qapital.com",
+  "domains": [
+    "qapital.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Qapital",
+        "site_url": "https://qapital.com/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

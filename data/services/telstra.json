@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema.json",
+  "name": "Telstra",
+  "slug": "telstra",
+  "url": "https://telstra.com.au",
+  "domains": [
+    "telstra.com.au",
+    "telstra.com",
+    "bigpond.com",
+    "bigpond.com.au"
+  ],
+  "categories": [
+    "utilities",
+    "email"
+  ],
+  "regions": [
+    "au"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.telstra.com.au/support/account-payment/set-up-and-manage-a-passkey"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/t/telstra.com.au.json",
+        "name": "Telstra",
+        "additional-domains": [
+          "telstra.com",
+          "bigpond.com",
+          "bigpond.com.au"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://www.telstra.com.au/support/account-payment/set-up-and-manage-a-passkey",
+        "categories": [
+          "utilities",
+          "email"
+        ],
+        "regions": [
+          "au"
+        ]
+      }
+    }
+  ]
+}

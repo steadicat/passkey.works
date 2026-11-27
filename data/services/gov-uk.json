@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "GOV.UK",
+  "slug": "gov-uk",
+  "url": "https://gov.uk",
+  "domains": [
+    "gov.uk"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "gb"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.gov.uk/guidance/using-a-passkey-to-sign-in-to-govuk-one-login"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/g/gov.uk.json",
+        "name": "GOV.UK",
+        "passwordless": "allowed",
+        "documentation": "https://www.gov.uk/guidance/using-a-passkey-to-sign-in-to-govuk-one-login",
+        "categories": "government",
+        "regions": [
+          "gb"
+        ]
+      }
+    }
+  ]
+}

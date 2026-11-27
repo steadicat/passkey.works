@@ -1,0 +1,250 @@
+{
+  "$schema": "../schema.json",
+  "name": "Uber",
+  "slug": "uber",
+  "url": "https://uber.com",
+  "domains": [
+    "uber.com",
+    "ubereats.com"
+  ],
+  "categories": [
+    "transport",
+    "food"
+  ],
+  "regions": [],
+  "summary": "Passkey sign-in on web and in the apps for one account shared by rides and Uber Eats; physical keys get only a passing mention, and phone text codes remain a sign-in and recovery route.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8",
+    "recovery": "https://help.uber.com/en/riders/article/i-cant-sign-in-to-my-account?nodeId=53cf8809-a0fc-4856-8706-de637266d4f3"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Rider help says passkeys replace the password and can be protected by \"physical keys\"; no security-key flow is documented.",
+      "sources": [
+        "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "Uber says it may still ask you to verify your phone number from time to time; whether that follows a passkey sign-in on a new device isn't stated.",
+      "sources": [
+        "https://help.uber.com/riders/article/troubleshooting-2-step-verification-?nodeId=bda9eae2-b394-4224-8090-06802a45bef2"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Uber may require 2-step verification or phone verification for account security even when you haven't enabled it.",
+      "sources": [
+        "https://help.uber.com/riders/article/troubleshooting-2-step-verification-?nodeId=bda9eae2-b394-4224-8090-06802a45bef2",
+        "https://help.uber.com/en/riders/article/what-can-i-do-to-protect-my-account-?nodeId=8e3abfb4-5e9b-46d0-801c-f445be124f39"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passkeys work on Uber's websites, and rider help lists physical keys among passkey authenticators. Not confirmed with a key.",
+      "sources": [
+        "https://www.uber.com/us/en/blog/use-passkeys-wherever-you-sign-in-to-uber/",
+        "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Each passkey has its own bin icon under Security > Passkeys; removal unlinks only that one, and it should apply to any authenticator.",
+      "sources": [
+        "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A passkey icon (key next to a person) in the phone/email field starts passkey sign-in directly; docs show it for passkeys generally, not keys.",
+      "sources": [
+        "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8",
+        "https://www.uber.com/us/en/blog/use-passkeys-wherever-you-sign-in-to-uber/"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Sign-in by phone number and text code remains available, and no setting restricts sign-in to passkeys or keys.",
+      "sources": [
+        "https://help.uber.com/riders/article/troubleshooting-2-step-verification-?nodeId=bda9eae2-b394-4224-8090-06802a45bef2",
+        "https://help.uber.com/riders/article/im-not-receiving-mobile-verification-texts?nodeId=2371f506-c68b-4744-a4e2-a2ae73e2542c"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Security-app codes are used only if you opt into 2-step verification and pick a security app; 2-step verification is off unless enabled.",
+      "sources": [
+        "https://help.uber.com/en/riders/article/what-is-2-step-verification?nodeId=e8a311a4-e2a9-40d0-b54a-92878175ea7d"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Authenticator codes come only from opt-in 2-step verification with a security app, so they aren't offered unless you set them up.",
+      "sources": [
+        "https://help.uber.com/en/riders/article/what-is-2-step-verification?nodeId=e8a311a4-e2a9-40d0-b54a-92878175ea7d"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "2-step verification can be toggled off under account management > Security.",
+      "sources": [
+        "https://help.uber.com/riders/article/turn-on-2-step-verification?nodeId=b8bb9152-8c91-4f49-83c4-35cf2e1dcf72"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Uber says it will still ask you to verify your phone number from time to time, and may require 2-step verification even when it's off.",
+      "sources": [
+        "https://help.uber.com/riders/article/troubleshooting-2-step-verification-?nodeId=bda9eae2-b394-4224-8090-06802a45bef2",
+        "https://help.uber.com/en/riders/article/what-is-2-step-verification?nodeId=e8a311a4-e2a9-40d0-b54a-92878175ea7d"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Sign-in can use a code sent by text or phone call, and help tells users to pick another option under More Options.",
+      "sources": [
+        "https://help.uber.com/riders/article/troubleshooting-2-step-verification-?nodeId=bda9eae2-b394-4224-8090-06802a45bef2",
+        "https://help.uber.com/en/riders/article/i-cant-sign-in-to-my-account?nodeId=53cf8809-a0fc-4856-8706-de637266d4f3"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "No setting to stop text-code sign-in is documented; phone verification texts continue regardless of the 2-step setting.",
+      "sources": [
+        "https://help.uber.com/riders/article/troubleshooting-2-step-verification-?nodeId=bda9eae2-b394-4224-8090-06802a45bef2",
+        "https://help.uber.com/riders/article/im-not-receiving-mobile-verification-texts?nodeId=2371f506-c68b-4744-a4e2-a2ae73e2542c"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "A recovery phone, verified by text, helps regain access after a lost password or device; removing it requires chatting with support.",
+      "sources": [
+        "https://help.uber.com/en/riders/article/recovery-phone-set-up?nodeId=052f1df1-04b2-430d-8953-7f1d585c883e"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Changing the phone number needs a texted code, and changing email needs an emailed code.",
+      "sources": [
+        "https://help.uber.com/riders/article/how-do-i-update-my-contact-or-login-information?nodeId=8a661c77-fd7a-4016-857a-531a50084d42"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can sign in with your phone number or email, a linked Apple or Google login, or a support form or chat.",
+      "sources": [
+        "https://help.uber.com/en/riders/article/i-cant-sign-in-to-my-account?nodeId=53cf8809-a0fc-4856-8706-de637266d4f3",
+        "https://help.uber.com/riders/article/i-lost-access-to-my-phone-number-or-email?nodeId=4e6160f1-ba17-45a5-ae4f-e921d2880598"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Single-use backup codes are issued when you set up 2-step verification and can replace a missing verification code.",
+      "sources": [
+        "https://help.uber.com/en/riders/article/what-is-2-step-verification?nodeId=e8a311a4-e2a9-40d0-b54a-92878175ea7d"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Support checks ask for recent trips and the last digits of a card on file; no created secret answers appear in Uber's sign-in or recovery help.",
+      "sources": [
+        "https://help.uber.com/en/riders/article/i-cant-sign-in-to-my-account?nodeId=53cf8809-a0fc-4856-8706-de637266d4f3",
+        "https://help.uber.com/riders/article/my-phone-or-email-is-already-in-use--?nodeId=121c9c63-33a3-4b89-867f-79ae0c9538a1"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "A text code to the account or recovery phone restores access without the key; no waiting period or notice is described.",
+      "sources": [
+        "https://help.uber.com/en/riders/article/recovery-phone-set-up?nodeId=052f1df1-04b2-430d-8953-7f1d585c883e",
+        "https://help.uber.com/riders/article/im-not-receiving-mobile-verification-texts?nodeId=2371f506-c68b-4744-a4e2-a2ae73e2542c"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Selecting the passkey icon in the phone/email field and picking a saved passkey signs you in; the blog also mentions an autofill prompt.",
+      "sources": [
+        "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8",
+        "https://www.uber.com/us/en/blog/use-passkeys-wherever-you-sign-in-to-uber/"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Riders who lost both phone and email can contact support through chat or a form, which asks for recent trips and card digits.",
+      "sources": [
+        "https://help.uber.com/riders/article/i-lost-access-to-my-phone-number-or-email?nodeId=4e6160f1-ba17-45a5-ae4f-e921d2880598",
+        "https://help.uber.com/en/riders/article/i-cant-sign-in-to-my-account?nodeId=53cf8809-a0fc-4856-8706-de637266d4f3"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/uber.com.json",
+        "name": "Uber",
+        "passwordless": "allowed",
+        "documentation": "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8",
+        "categories": "transport"
+      }
+    },
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/ubereats.com.json",
+        "name": "Uber Eats",
+        "passwordless": "allowed",
+        "documentation": "https://help.uber.com/riders/article/-?nodeId=61701cda-3615-43b2-8187-1440e91035d8",
+        "categories": "food"
+      }
+    }
+  ]
+}

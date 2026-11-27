@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "JumpCloud",
+  "slug": "jumpcloud",
+  "url": "https://jumpcloud.com",
+  "domains": [
+    "jumpcloud.com"
+  ],
+  "categories": [
+    "identity"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://jumpcloud.com/support/set-up-authenticator-app-for-user-account",
+    "recovery": "https://jumpcloud.com/support/reset-mfa-in-user-portal"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/j/jumpcloud.com.json",
+        "name": "JumpCloud",
+        "mfa": "allowed",
+        "documentation": "https://jumpcloud.com/support/set-up-authenticator-app-for-user-account",
+        "recovery": "https://jumpcloud.com/support/reset-mfa-in-user-portal",
+        "categories": "identity"
+      }
+    }
+  ]
+}

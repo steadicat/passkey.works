@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Vault Vision",
+  "slug": "vault-vision",
+  "url": "https://vaultvision.com",
+  "domains": [
+    "vaultvision.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Vault Vision",
+        "site_url": "https://vaultvision.com/",
+        "features": {
+          "login": true,
+          "mfa": true
+        }
+      }
+    }
+  ]
+}

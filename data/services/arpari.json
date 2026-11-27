@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Arpari",
+  "slug": "arpari",
+  "url": "https://arpari.com",
+  "domains": [
+    "arpari.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://app.arpari.com/login"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Arpari",
+        "site_url": "https://app.arpari.com/login",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

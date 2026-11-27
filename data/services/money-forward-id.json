@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Money Forward ID",
+  "slug": "money-forward-id",
+  "url": "https://moneyforward.com",
+  "domains": [
+    "moneyforward.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://id.moneyforward.com/sign_in"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Money Forward ID",
+        "site_url": "https://id.moneyforward.com/sign_in",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

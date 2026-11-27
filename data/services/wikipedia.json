@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema.json",
+  "name": "Wikipedia",
+  "slug": "wikipedia",
+  "url": "https://wikipedia.org",
+  "domains": [
+    "wikipedia.org"
+  ],
+  "categories": [
+    "other"
+  ],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://meta.wikimedia.org/wiki/Help:Two-factor_authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "To add a passkey you must first set up two-factor authentication.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wikipedia.org.json",
+        "name": "Wikipedia",
+        "mfa": "allowed",
+        "passwordless": "allowed",
+        "documentation": "https://meta.wikimedia.org/wiki/Help:Two-factor_authentication",
+        "notes": "To add a passkey you must first set up two-factor authentication.",
+        "categories": "other"
+      }
+    }
+  ]
+}

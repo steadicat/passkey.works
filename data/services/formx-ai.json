@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "FormX.ai",
+  "slug": "formx-ai",
+  "url": "https://formextractorai.com",
+  "domains": [
+    "formextractorai.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://auth.formextractorai.com/login"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "FormX.ai",
+        "site_url": "https://auth.formextractorai.com/login",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

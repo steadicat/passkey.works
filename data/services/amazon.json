@@ -1,0 +1,230 @@
+{
+  "$schema": "../schema.json",
+  "name": "Amazon",
+  "slug": "amazon",
+  "url": "https://amazon.com",
+  "domains": [
+    "amazon.com",
+    "amazon.ae",
+    "amazon.ca",
+    "amazon.cn",
+    "amazon.co.jp",
+    "amazon.co.uk",
+    "amazon.com.au",
+    "amazon.com.br",
+    "amazon.com.mx",
+    "amazon.com.tr",
+    "amazon.de",
+    "amazon.es",
+    "amazon.fr",
+    "amazon.in",
+    "amazon.it",
+    "amazon.nl",
+    "amazon.sa",
+    "amazon.se",
+    "amazon.sg"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [],
+  "summary": "A physical key can replace the shopping account password. Accounts with two-step verification can still be prompted for a code.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p",
+    "recovery": "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Token2 shows an enrolled key signing in to an Amazon retail account in a previously used browser.",
+      "sources": [
+        "https://www.token2.com/site/page/using-token2-security-keys-with-amazon-com",
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Token2 shows the key on a new PC. Amazon’s recovery instructions allow a passkey first and then prompt for a code when two-step verification is enabled.",
+      "sources": [
+        "https://www.token2.com/site/page/using-token2-security-keys-with-amazon-com",
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "A passkey can complete sign-in on its own. With two-step verification enabled, Amazon can ask for another code.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light",
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Token2 documents enrolling and using its FIDO2 key in a desktop browser on Amazon.com.",
+      "sources": [
+        "https://www.token2.com/site/page/using-token2-security-keys-with-amazon-com"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "The newly enrolled Token2 hardware key was given a generic label.",
+      "sources": [
+        "https://www.token2.com/site/page/using-token2-security-keys-with-amazon-com"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Login & Security has a delete control next to each individual passkey.",
+      "sources": [
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TDKJ0Bccq0arCj4EKU"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "A dedicated passkey option on the retail sign-in screen opens the authenticator chooser.",
+      "sources": [
+        "https://www.token2.com/site/page/using-token2-security-keys-with-amazon-com",
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TsfzMlkp9pNh0GzriE"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "On an account with a password, turning off two-step verification leaves a password-only route. Keeping it on can require a code even when signing in with the passkey.",
+      "sources": [
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p",
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Adding a passkey to an account with a password leaves password sign-in enabled. Login & Security offers no setting to turn it off.",
+      "sources": [
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p",
+        "https://digprjsurvey.amazon.com/csad/help/node/GAM5QWMWMTFCHEQT"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "With two-step verification enabled, Amazon can ask for an authenticator-app code after the passkey.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "SMS is optional, but accounts configured to receive two-step codes by text can still need one after the passkey.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light",
+        "https://www.aboutamazon.in/news/customer-trust/amazon-shopping-account-security"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Accounts created without a password can sign in by email code, including when a passkey has been added.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GAM5QWMWMTFCHEQT"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Amazon offers a verified recovery process if a backup verification method or trusted device is unavailable.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The iOS shopping app offered a software passkey. Its sign-in screen had no option for a physical key.",
+      "sources": [
+        "https://www.aboutamazon.com/news/retail/amazon-passwordless-sign-in-passkey"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "hardware": {
+        "outcome": "not-offered",
+        "evidence": "tested",
+        "note": "The shopping app offered a software passkey and omitted the external security key.",
+        "sources": [],
+        "checked": "2026-11"
+      },
+      "synced": {
+        "outcome": "works",
+        "evidence": "documented",
+        "note": "The shopping app supports sign-in with a device passkey. An account with two-step verification enabled can still be asked for a code.",
+        "sources": [
+          "https://www.aboutamazon.com/news/retail/amazon-passwordless-sign-in-passkey",
+          "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "notes": "Passkeys must be activated individually on different regional Amazon sites, such as UK and DE.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/a/amazon.com.json",
+        "name": "Amazon",
+        "additional-domains": [
+          "amazon.ae",
+          "amazon.ca",
+          "amazon.cn",
+          "amazon.co.jp",
+          "amazon.co.uk",
+          "amazon.com.au",
+          "amazon.com.br",
+          "amazon.com.mx",
+          "amazon.com.tr",
+          "amazon.de",
+          "amazon.es",
+          "amazon.fr",
+          "amazon.in",
+          "amazon.it",
+          "amazon.nl",
+          "amazon.sa",
+          "amazon.se",
+          "amazon.sg"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://www.amazon.com/gp/help/customer/display.html?nodeId=TPphmhSWBgcI9Ak87p",
+        "notes": "Passkeys must be activated individually on different regional Amazon sites, such as UK and DE.",
+        "categories": "retail"
+      }
+    }
+  ]
+}

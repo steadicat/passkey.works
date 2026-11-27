@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "BoursoBank",
+  "slug": "boursobank",
+  "url": "https://boursobank.com",
+  "domains": [
+    "boursobank.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://clients.boursobank.com/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "BoursoBank",
+        "site_url": "https://clients.boursobank.com/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

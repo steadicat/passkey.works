@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "University of Idaho",
+  "slug": "university-of-idaho",
+  "url": "https://uidaho.edu",
+  "domains": [
+    "uidaho.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.uidaho.edu/TDClient/KB/ArticleDet?ID=109"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/uidaho.edu.json",
+        "name": "University of Idaho",
+        "mfa": "allowed",
+        "documentation": "https://support.uidaho.edu/TDClient/KB/ArticleDet?ID=109",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

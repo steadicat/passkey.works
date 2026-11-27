@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "domains": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+      }
+    },
+    "categories": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "backup",
+          "banking",
+          "cloud",
+          "communication",
+          "creativity",
+          "crowdfunding",
+          "cryptocurrencies",
+          "developer",
+          "domains",
+          "education",
+          "email",
+          "entertainment",
+          "finance",
+          "food",
+          "gaming",
+          "government",
+          "health",
+          "hosting",
+          "hotels",
+          "identity",
+          "insurance",
+          "investing",
+          "iot",
+          "legal",
+          "marketing",
+          "other",
+          "payments",
+          "postal",
+          "remote",
+          "retail",
+          "security",
+          "social",
+          "task",
+          "tickets",
+          "transport",
+          "travel",
+          "universities",
+          "utilities",
+          "vpn"
+        ]
+      }
+    },
+    "regions": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^-?[a-z]{2}$"
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "passkeyMode": {
+      "type": "string",
+      "enum": [
+        "passwordless",
+        "mfa",
+        "both",
+        "step-up"
+      ]
+    },
+    "reviewed": {
+      "type": "boolean"
+    },
+    "lastChecked": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "docs": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "passkeys": {
+          "type": "string",
+          "format": "uri"
+        },
+        "recovery": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "criteria": {
+      "default": {},
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "no-password-familiar": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Passwordless sign-in: On a device and browser you have signed in from before, a passkey stored on a physical key signs you in without the account password."
+        },
+        "no-password-new-device": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "No password on a new device: On a device or fresh browser profile that has never signed in, the physical key signs you in without the account password, a code, an old phone, or a synced vault."
+        },
+        "no-extra-step": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "No extra step after the key: A passwordless key sign-in finishes without a separate code, email, push approval, or other check, including when the service flags the sign-in as unusual."
+        },
+        "web": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Web: At least one desktop or mobile browser accepts a passkey stored on a physical key. The site may also require a password."
+        },
+        "mobile-web": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Mobile web: A mobile browser on iOS or Android accepts the physical key over NFC or USB. The site may also require a password."
+        },
+        "ios-app": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "iOS app: Starting from the iOS app, a passkey stored on a physical key signs you in to the app. A password may also be required."
+        },
+        "android-app": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Android app: Starting from the Android app, a passkey stored on a physical key signs you in to the app. A password may also be required."
+        },
+        "labels-sign-in-vs-2fa": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Clear enrollment options: Enrollment states, for each credential type, whether it signs you in or only verifies a second step, and sign-in behaves as stated."
+        },
+        "three-plus-keys": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Spare hardware key: At least three physical keys can be enrolled at the same time, and any one of them can sign in. Two keys earns partial credit."
+        },
+        "name-each-key": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Name each passkey: You can give each passkey a name of your choice."
+        },
+        "automatic-key-name": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Automatic key name: The service labels a new passkey with the name or model of the device or physical key that stores it. A generic label such as “Passkey 1” earns no point."
+        },
+        "remove-one-key": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Remove one key: You can remove one registered key without removing the others."
+        },
+        "key-option-easy": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Key option is easy to pick: When several sign-in methods are offered, one is clearly the physical key or passkey, and choosing it goes straight to the key prompt."
+        },
+        "key-option-always-shown": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Key option always shown: Once a key is enrolled, sign-in offers it every time. It is not hidden behind “Other ways to sign in” and does not disappear on some devices."
+        },
+        "usernameless": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Usernameless sign-in: Sign-in can start from the key without typing a username first (discoverable credentials)."
+        },
+        "username-first": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Username-first key sign-in: Keys that do not store the credential (non-discoverable credentials) work after you enter your username."
+        },
+        "require-physical-key": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Require a physical key: You can configure new-device sign-in to require a physical key, including as a second step. You may need to remove passkeys stored on a device or in a synced vault first."
+        },
+        "user-verification": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "PIN or biometric checked: Sign-in requires the key’s PIN or biometric, not just a touch."
+        },
+        "password-off": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Password sign-in off: You can turn off signing in with the account password."
+        },
+        "totp-never-required": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Authenticator code never required: The key completes sign-in. You are never forced to enter an authenticator-app code."
+        },
+        "totp-no-fallback": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "No authenticator-code fallback: With a key enrolled and no settings changed, sign-in does not offer an authenticator-app code as another way in. Passes if the site never offered authenticator codes."
+        },
+        "totp-can-turn-off": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Authenticator codes can be turned off: A setting removes authenticator-app codes as a way to sign in. Passes if the site never offered them."
+        },
+        "sms-never-required": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Text code never required: The key completes sign-in. You are never forced to enter a text-message code."
+        },
+        "sms-no-fallback": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "No text-code fallback: With a key enrolled and no settings changed, sign-in does not offer a text-message code as another way in. Passes if the site never offered text codes."
+        },
+        "sms-can-turn-off": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Text codes can be turned off: A setting removes text-message codes as a way to sign in. Passes if the site never offered them."
+        },
+        "sms-recovery-off": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Text messages can’t recover the account: You can prevent text messages from restoring access to the account, for example by removing the recovery phone, or they never could."
+        },
+        "email-not-shortcut": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Email code isn’t a sign-in shortcut: Emailed codes or links cannot sign you in in place of the key, or you can turn them off. Email-based recovery does not count against this; it is judged under Recovery."
+        },
+        "push-can-turn-off": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Push approvals can be turned off: App-based push approvals can be removed as a way to sign in, or the site never offered them."
+        },
+        "federated-can-disconnect": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Federated login can be disconnected: “Sign in with Google / Apple / Facebook” links can be removed, or the site never offered them."
+        },
+        "no-password-security-changes": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "No password for security changes: Adding or removing keys, or changing email, phone, or recovery settings, asks you to confirm with the key, and the key alone is enough. No password or code is demanded."
+        },
+        "session-review": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Sessions can be reviewed and ended: You can see signed-in sessions and sign out individual ones."
+        },
+        "recovery-all-keys-lost": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Recovery after losing every key: With every enrolled key lost, some path still restores access: recovery codes, a recovery contact, verified support, or email with a waiting period."
+        },
+        "offline-recovery-codes": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Offline recovery codes: The service issues a recovery key or backup codes in advance that can be printed or saved offline, and they can restore access or replace a missing second factor."
+        },
+        "trusted-contacts": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Trusted recovery contacts: You can nominate people who can help you regain access."
+        },
+        "human-recovery": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Human-assisted recovery: A person at the service can review a recovery request and restore access."
+        },
+        "no-security-questions": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "No required security questions: Account setup, sign-in, and recovery work without creating or remembering reusable secret answers. Optional questions, or questions left on older accounts, do not fail this."
+        },
+        "recovery-no-instant-bypass": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Recovery can’t instantly skip the key: Every recovery path that works without a key either uses something set up in advance (recovery codes, a recovery contact) or waits and notifies you before granting access. Immediate access through email or SMS alone fails."
+        },
+        "safe-migration": {
+          "$ref": "#/$defs/criterionValue",
+          "description": "Keep access when changing sign-in methods: When you replace keys or recovery methods, the service tells you about any waiting period before you give up your old methods. You keep a working way to sign in or prove ownership throughout the change."
+        }
+      }
+    },
+    "signIn": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "desktop-known",
+          "desktop-fresh",
+          "mobile-web-known",
+          "mobile-web-fresh",
+          "ios-app",
+          "android-app"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "hardware": {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "works",
+                  "password",
+                  "extra-step",
+                  "not-offered",
+                  "fails",
+                  "untested"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "enum": [
+                  "tested",
+                  "reported",
+                  "documented",
+                  "inferred"
+                ]
+              },
+              "note": {
+                "type": "string"
+              },
+              "sources": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "checked": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+              }
+            },
+            "required": [
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "synced": {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "works",
+                  "password",
+                  "extra-step",
+                  "not-offered",
+                  "fails",
+                  "untested"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "enum": [
+                  "tested",
+                  "reported",
+                  "documented",
+                  "inferred"
+                ]
+              },
+              "note": {
+                "type": "string"
+              },
+              "sources": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "checked": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+              }
+            },
+            "required": [
+              "outcome"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "docsConflict": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "enum": [
+            "tested",
+            "reported",
+            "documented",
+            "inferred"
+          ]
+        },
+        "sources": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "checked": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+        }
+      },
+      "required": [
+        "note",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "migration": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "imported": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "enum": [
+              "2fa-directory",
+              "passkeyindex"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "raw": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "from",
+          "at",
+          "raw"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "name",
+    "slug",
+    "url",
+    "domains",
+    "passkeyMode",
+    "reviewed"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "criterionValue": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "partial",
+            "no",
+            "unknown",
+            "na"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "enum": [
+            "tested",
+            "reported",
+            "documented",
+            "inferred"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "sources": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "checked": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "title": "passkey.works service"
+}

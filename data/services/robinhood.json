@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Robinhood",
+  "slug": "robinhood",
+  "url": "https://robinhood.com",
+  "domains": [
+    "robinhood.com"
+  ],
+  "categories": [
+    "investing"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://robinhood.com/us/en/support/articles/passkeys/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/r/robinhood.com.json",
+        "name": "Robinhood",
+        "passwordless": "allowed",
+        "documentation": "https://robinhood.com/us/en/support/articles/passkeys/",
+        "categories": "investing",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema.json",
+  "name": "Veracode",
+  "slug": "veracode",
+  "url": "https://veracode.com",
+  "domains": [
+    "veracode.com"
+  ],
+  "categories": [
+    "developer",
+    "security"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.veracode.com/r/t_configure_mfa"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/veracode.com.json",
+        "name": "Veracode",
+        "mfa": "allowed",
+        "documentation": "https://help.veracode.com/r/t_configure_mfa",
+        "categories": [
+          "developer",
+          "security"
+        ]
+      }
+    }
+  ]
+}

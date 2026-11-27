@@ -1,0 +1,334 @@
+{
+  "$schema": "../schema.json",
+  "name": "Proton",
+  "slug": "proton",
+  "url": "https://proton.me",
+  "domains": [
+    "proton.me",
+    "account.proton.me",
+    "pm.me",
+    "protonmail.com",
+    "protonvpn.com"
+  ],
+  "categories": [
+    "email",
+    "backup",
+    "vpn",
+    "identity"
+  ],
+  "regions": [],
+  "summary": "Security keys are 2FA after the password, and up to four can replace authenticator codes; recovery email or SMS can still reset the password or disable 2FA unless you turn them off.",
+  "passkeyMode": "mfa",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://proton.me/support/2fa-security-key",
+    "recovery": "https://proton.me/support/set-account-recovery-methods"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Sign-in is username and password first; the security key is step 2.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Every sign-in starts with the password; keys are only a second factor.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "There is no passwordless key sign-in for the Proton Account.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key",
+        "https://proton.me/support/two-factor-authentication-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Keys are registered at account.proton.me and used after the password; protonvpn.com and the Tor Browser don't support them.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "The Proton Pass mobile guide covers security-key 2FA over USB or NFC, and the key guide says \"any Proton app\"; other mobile apps and iOS aren't named.",
+      "sources": [
+        "https://proton.me/support/set-up-fido2-on-mobile",
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "The Proton Pass mobile guide covers security-key 2FA over USB or NFC, and the key guide says \"any Proton app\"; other mobile apps and Android aren't named.",
+      "sources": [
+        "https://proton.me/support/set-up-fido2-on-mobile",
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Keys are enabled under Two-factor authentication and described as step 2 after the password, which is how they behave.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 4 keys",
+      "note": "Up to four security keys; Proton recommends several to reduce lockout risk.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You enter a name at setup and can rename a key with the pencil icon.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Setup asks you to enter a name for the key; no automatic device or model label is described.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each registered key has its own trash icon under Security keys.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "At the 2FA step you pick the Security key tab (if not already selected) and insert or scan the key.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "With key 2FA on and authenticator 2FA off, every sign-in needs the key after the password; leave \"Allow platform keys\" unchecked.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key",
+        "https://proton.me/support/2fa-authenticator-app"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Step 1 of every sign-in is the username and password.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security-key 2FA can be enabled on its own; authenticator 2FA is a separate optional toggle.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key",
+        "https://proton.me/support/two-factor-authentication-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Authenticator codes are offered at sign-in only \"if you also have authenticator app 2FA enabled\".",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Turn off the Authenticator app toggle under Two-factor authentication.",
+      "sources": [
+        "https://proton.me/support/2fa-authenticator-app"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "2FA methods are an authenticator app or a security key; SMS isn't one.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "SMS isn't a sign-in method; it only appears as an optional recovery method.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa",
+        "https://proton.me/support/email-sms-recovery"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Text codes were never a sign-in method; SMS recovery has its own off toggle.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa",
+        "https://proton.me/support/email-sms-recovery"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Turn off \"Allow recovery by phone\" under Recovery > Password reset options.",
+      "sources": [
+        "https://proton.me/support/email-sms-recovery"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Sign-in is password plus 2FA; email codes appear only in password reset and 2FA recovery, which can be turned off.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa",
+        "https://proton.me/support/email-sms-recovery"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Adding recovery email or phone and disabling authenticator 2FA ask for your password; enabling key 2FA may ask for it too.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key",
+        "https://proton.me/support/2fa-authenticator-app",
+        "https://proton.me/support/email-sms-recovery"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "One-time 2FA recovery codes, another 2FA method, or a saved recovery method (phrase, email or SMS) can disable 2FA.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Several one-time 2FA codes, plus a 12-word recovery phrase",
+      "note": "Recovery codes are given at 2FA setup; the recovery phrase can be downloaded as a PDF or printed and resets the password and data.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa",
+        "https://proton.me/support/recovery-phrase"
+      ],
+      "checked": "2026-11"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Recovery methods are a phrase, email, SMS, recovery files, signed-in reset and contacts; no security questions are listed.",
+      "sources": [
+        "https://proton.me/support/set-account-recovery-methods"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "With email or SMS recovery on, a code to that address resets the password or yields a 2FA recovery code, with no wait described; both can be switched off.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa",
+        "https://proton.me/support/reset-password",
+        "https://proton.me/support/email-sms-recovery"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Key and authenticator 2FA can be on together and keys work as soon as they're registered; no waiting periods apply, and the password stays throughout.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa",
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "Up to 5 emergency contacts, paid plans",
+      "note": "Emergency contacts with a Proton address can request access, granted after a 1 to 30 day wait unless you deny it.",
+      "sources": [
+        "https://proton.me/support/emergency-access"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "migration": "- Enable the recovery phrase and save it offline, and keep the 2FA recovery codes from setup.\n- Register two to four security keys at account.proton.me (Account and password > Two-factor authentication), leaving \"Allow platform keys\" unchecked.\n- Then turn off the Authenticator app toggle if you want key-only 2FA.\n- Turn off \"Allow recovery by email\" and \"Allow recovery by phone\" if you don't want those codes to reset the password or disable 2FA; email or SMS resets also leave old data locked without a data recovery method.\n- protonvpn.com and the Tor Browser don't support security keys.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/proton.me.json",
+        "name": "Proton",
+        "additional-domains": [
+          "pm.me",
+          "protonmail.com",
+          "protonvpn.com"
+        ],
+        "mfa": "allowed",
+        "documentation": "https://proton.me/support/two-factor-authentication-2fa",
+        "notes": "TOTP must be enabled to use a security key.",
+        "categories": [
+          "email",
+          "backup",
+          "vpn",
+          "identity"
+        ]
+      }
+    }
+  ]
+}

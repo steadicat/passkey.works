@@ -1,0 +1,375 @@
+{
+  "$schema": "../schema.json",
+  "name": "Kraken",
+  "slug": "kraken",
+  "url": "https://kraken.com",
+  "domains": [
+    "kraken.com"
+  ],
+  "categories": [
+    "cryptocurrencies"
+  ],
+  "regions": [],
+  "summary": "Opt-in passwordless passkey sign-in on web and in the app, including PIN-protected security keys; up to five passkeys and no SMS, but the password stays as a fallback that still needs 2FA.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://support.kraken.com/articles/passwordless-sign-in",
+    "recovery": "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "With Passwordless sign-in on, Sign in with passkey needs no username or password; a security key works if it has its own PIN set.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "Kraken may email a new-device approval link after sign-in; the docs describe it for password sign-in and don't say whether passkey sign-in skips it.",
+      "sources": [
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Docs: signing in with a passkey doesn't need a separate 2FA step. Whether new-device email approval also applies is not stated.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A FIDO2 hardware key can be added as a passkey in web Security settings and used for 2FA or passwordless sign-in.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Kraken's troubleshooting covers NFC security keys on iPhone and Android phones; it doesn't name a mobile browser specifically.",
+      "sources": [
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide"
+      ],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Sign in with passkey is offered in the Kraken app, and app-only users are told a FIDO2 key works on mobile; NFC needs iPhone 7 or newer.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in",
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide"
+      ],
+      "checked": "2026-11"
+    },
+    "android-app": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Sign in with passkey is offered in the Kraken app, and app-only users are told a FIDO2 key works on mobile, including over NFC on Android.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in",
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide"
+      ],
+      "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkeys created while Passwordless sign-in is on get a Passwordless tag; untagged passkeys work only as 2FA. The capability is fixed at creation.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Sign-in 2FA accepts up to five passkeys plus one authenticator app; hardware keys count as passkeys and are matched automatically.",
+      "detail": "Up to 5 passkeys",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/360000570283-using-a-hardware-security-key-for-two-factor-authentication-2fa-"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each 2FA method gets a default description that can be edited from the three-dot menu, up to 256 characters.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "unknown",
+      "note": "Settings show the passkey type (e.g. Hardware Security Key) and a description of where it was created, e.g. Chrome on Mac; whether the key model appears isn't stated.",
+      "sources": [
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Any 2FA method can be removed from its three-dot menu, as long as one cross-device method stays enabled.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Sign-in page and app offer Sign in with passkey. The browser may list device passkeys first, so a security key can sit behind More options.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in",
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Password, Apple and Google sign-ins always ask for Sign-in 2FA. If every passkey and the Master Key are hardware keys, each new sign-in needs a key.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in",
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/apple-google-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Turning on passwordless sign-in doesn't remove other ways in; an account with a Kraken password can still sign in with it plus 2FA.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A passkey satisfies Sign-in 2FA, and a passwordless passkey sign-in needs no separate 2FA step; the authenticator app is optional.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in",
+        "https://support.kraken.com/articles/360000911823-how-does-two-factor-authentication-2fa-for-sign-in-work-"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "An authenticator app is a separate, opt-in Sign-in 2FA method, so it is only offered if you enabled it (or one as a Master Key).",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The authenticator app can be removed from Security settings once a cross-device passkey, such as a hardware key, is enabled.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Kraken's sign-in 2FA options are passkeys, one authenticator app and the Master Key; no text-message method is documented.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/360000911823-how-does-two-factor-authentication-2fa-for-sign-in-work-"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "No text-message sign-in or 2FA method appears in Kraken's sign-in, 2FA or troubleshooting docs.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passes because Kraken documents no text-message codes for sign-in.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Documented recovery paths are emailed password reset, the Master Key and a support request with an ID photo; none uses text messages.",
+      "sources": [
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/360001330283-account-recovery-photo-arp-instructions"
+      ],
+      "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Email carries password resets, username reminders and new-device approvals, but every documented sign-in still needs Sign-in 2FA.",
+      "sources": [
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Adding or removing 2FA methods is confirmed with Step-up 2FA, which a passkey satisfies. Changing email needs codes sent to the old and new address.",
+      "sources": [
+        "https://support.kraken.com/articles/4406211200404-what-is-step-up-2fa-",
+        "https://support.kraken.com/articles/360000672283-updating-account-information"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Sign in with the Master Key, or choose Recover account and submit a support request, which may require an Account Recovery Photo with ID.",
+      "sources": [
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/360001330283-account-recovery-photo-arp-instructions"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "No backup codes are issued. The Master Key backup is a passkey, an authenticator app or a legacy static password you choose.",
+      "sources": [
+        "https://support.kraken.com/articles/360000444923-what-is-a-master-key-",
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Without a key, the paths are a Master Key set up in advance or a support review with an ID photo; email reset alone doesn't skip 2FA.",
+      "sources": [
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/360001330283-account-recovery-photo-arp-instructions"
+      ],
+      "checked": "2026-11"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Docs say to add the new method before removing the old; Kraken blocks removing the last cross-device method and states the Global Settings Lock delay.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide",
+        "https://support.kraken.com/articles/201396837-securing-your-kraken-account-and-digital-life"
+      ],
+      "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Sign in with passkey asks for no username, email or password.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "username-first": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Older FIDO2 keys without a PIN, and passkeys without the Passwordless tag, work only as 2FA after username and password.",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passwordless sign-in always asks for a fingerprint, face scan or PIN; security keys need their own PIN set.",
+      "detail": "Required for passwordless sign-in",
+      "sources": [
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "federated-can-disconnect": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Sign in with Apple or Google can be unlinked in Security settings after setting a Kraken password.",
+      "sources": [
+        "https://support.kraken.com/articles/apple-google-sign-in"
+      ],
+      "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Clients who lost all Sign-in 2FA and the Master Key submit a support request; Kraken may ask for an Account Recovery Photo.",
+      "sources": [
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/360001330283-account-recovery-photo-arp-instructions"
+      ],
+      "checked": "2026-11"
+    },
+    "session-review": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Device Management lists active sessions and connected devices; the page doesn't say whether one session can be signed out.",
+      "sources": [
+        "https://support.kraken.com/articles/201396837-securing-your-kraken-account-and-digital-life"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "docsConflict": {
+    "note": "The Aug 2025 2FA page says sign-in needs a password plus 2FA, contradicting the passwordless page. Troubleshooting gives two rules for the method you must keep.",
+    "evidence": "documented",
+    "sources": [
+      "https://support.kraken.com/articles/360000426923-secure-your-account-with-two-factor-authentication-2fa-",
+      "https://support.kraken.com/articles/passwordless-sign-in",
+      "https://support.kraken.com/articles/passkey-troubleshooting-guide"
+    ],
+    "checked": "2026-11"
+  },
+  "migration": "- Turn on Passwordless sign-in (Settings > Security) *before* registering keys; passkeys created earlier stay 2FA-only.\n- Set a PIN on each security key; keys without a PIN can only be used as 2FA.\n- Register up to five passkeys. To re-register an existing key as passwordless, add another 2FA method first, because you can't delete the only one.\n- Set up a Master Key on a separate hardware key; it backs up Sign-in 2FA and is required to reset the password.\n- Remove the authenticator app last. Kraken requires at least one cross-device passkey or authenticator app to stay enabled.\n- The password can't be removed; it remains a way in that still requires 2FA.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/k/kraken.com.json",
+        "name": "Kraken",
+        "mfa": "allowed",
+        "documentation": "https://support.kraken.com/hc/en-us/articles/360000426923",
+        "categories": "cryptocurrencies"
+      }
+    }
+  ]
+}

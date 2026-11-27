@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Air New Zealand",
+  "slug": "air-new-zealand",
+  "url": "https://www.airnewzealand.com",
+  "domains": [
+    "airnewzealand.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "both",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.airnewzealand.com/manage-multi-factor-authentication#passkeys"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Air New Zealand",
+        "site_url": "https://www.airnewzealand.com/manage-multi-factor-authentication#passkeys",
+        "features": {
+          "login": true,
+          "mfa": true
+        }
+      }
+    }
+  ]
+}

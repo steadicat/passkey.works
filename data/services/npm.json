@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "npm",
+  "slug": "npm",
+  "url": "https://npmjs.com",
+  "domains": [
+    "npmjs.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://docs.npmjs.com/configuring-two-factor-authentication",
+    "recovery": "https://docs.npmjs.com/recovering-your-2fa-enabled-account"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/npmjs.com.json",
+        "name": "npm",
+        "mfa": "allowed",
+        "documentation": "https://docs.npmjs.com/configuring-two-factor-authentication",
+        "recovery": "https://docs.npmjs.com/recovering-your-2fa-enabled-account",
+        "categories": "developer"
+      }
+    }
+  ]
+}

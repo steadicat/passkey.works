@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "0pass",
+  "slug": "0pass",
+  "url": "https://0pass.com",
+  "domains": [
+    "0pass.com"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "0pass",
+        "site_url": "https://0pass.com/",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

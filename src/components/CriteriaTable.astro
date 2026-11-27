@@ -1,0 +1,67 @@
+---
+import type { Criterion, CriterionId } from '../lib/criteria.ts';
+import { hostOf, valueOf, type Entry } from '../lib/data.ts';
+import EvidenceBadge from './EvidenceBadge.astro';
+import Symbol from './Symbol.astro';
+
+interface Props {
+  entry: Entry;
+  criteria: (Criterion & { id: CriterionId })[];
+  sources: Map<string, number>;
+}
+const { entry, criteria, sources } = Astro.props;
+---
+
+<ul class="criteria">
+  {criteria.map((c) => {
+    const result = entry.criteria[c.id];
+    const value = valueOf(entry, c.id);
+    return (
+      <li id={`c-${c.id}`}>
+        <div class="criterion">
+          <strong>{c.label}</strong>
+          <p class="definition small">{c.definition}</p>
+        </div>
+        <Symbol value={value} />
+        <div class="finding">
+          {result?.note ? <p>{result.note}</p> : value === 'unknown' && <p>This criterion has yet to be verified for this site.</p>}
+          {result?.detail && <span class="chip">{result.detail}</span>}
+          {result && (result.evidence || result.sources.length > 0) && (
+            <div class="evidence small">
+              <EvidenceBadge evidence={result.evidence} />
+              {result.sources.map((url) => {
+                const number = sources.get(url);
+                return <a href={url} aria-label={`Source ${number} on ${hostOf(url)}`}>[{number}]</a>;
+              })}
+            </div>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .criteria { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) 1.75rem minmax(0, 54fr);
+    align-items: start;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    overflow-wrap: anywhere;
+  }
+  li + li { border-top: 1px solid var(--line); }
+  li:target { background: var(--surface-2); }
+  li :global(.sym) { width: 1.75rem; height: 1.75rem; font-size: 1rem; }
+  .criterion strong { font-weight: 650; }
+  .definition { margin-top: 0.25rem; color: var(--ink-2); }
+  .finding { display: grid; gap: 0.4rem; justify-items: start; }
+  .evidence { display: flex; flex-wrap: wrap; gap: 0.25rem 0.55rem; align-items: baseline; }
+  .evidence a { color: var(--ink-2); }
+  @media (max-width: 520px) {
+    li { grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.25rem 0.6rem; padding: 0.75rem; }
+    .criterion, .finding { grid-column: 2; }
+    li :global(.sym) { grid-row: 1; grid-column: 1; }
+  }
+</style>

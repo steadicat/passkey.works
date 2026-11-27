@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Nitrado",
+  "slug": "nitrado",
+  "url": "https://server.nitrado.net",
+  "domains": [
+    "server.nitrado.net"
+  ],
+  "categories": [
+    "hosting"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://server.nitrado.net/en-US/guides/two-factor-authentication-en"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/server.nitrado.net.json",
+        "name": "Nitrado",
+        "mfa": "allowed",
+        "documentation": "https://server.nitrado.net/en-US/guides/two-factor-authentication-en",
+        "categories": "hosting"
+      }
+    }
+  ]
+}

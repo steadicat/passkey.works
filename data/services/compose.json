@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Compose",
+  "slug": "compose",
+  "url": "https://compose.com",
+  "domains": [
+    "compose.com"
+  ],
+  "categories": [
+    "developer"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.compose.com/articles/introducing-fido-universal-2nd-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/c/compose.com.json",
+        "name": "Compose",
+        "mfa": "allowed",
+        "documentation": "https://www.compose.com/articles/introducing-fido-universal-2nd-factor-authentication/",
+        "categories": "developer"
+      }
+    }
+  ]
+}

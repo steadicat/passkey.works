@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "Harvey Mudd College",
+  "slug": "harvey-mudd-college",
+  "url": "https://hmc.edu",
+  "domains": [
+    "hmc.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.hmc.edu/cis/duo-two-factor-authentication/"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/h/hmc.edu.json",
+        "name": "Harvey Mudd College",
+        "mfa": "allowed",
+        "documentation": "https://www.hmc.edu/cis/duo-two-factor-authentication/",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

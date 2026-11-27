@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Discourse",
+  "slug": "discourse",
+  "url": "https://discourse.org",
+  "domains": [
+    "discourse.org"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://meta.discourse.org/t/support-passwordless-login-with-passkeys"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Discourse",
+        "site_url": "https://meta.discourse.org/t/support-passwordless-login-with-passkeys",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

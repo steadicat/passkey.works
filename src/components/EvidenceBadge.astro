@@ -1,0 +1,10 @@
+---
+import { EVIDENCE, type EvidenceId } from '../lib/criteria.ts';
+
+interface Props {
+  evidence: EvidenceId | undefined;
+}
+const e = Astro.props.evidence ? EVIDENCE.find((x) => x.id === Astro.props.evidence) : undefined;
+---
+
+{e && <span class={`ev e-${e.id}`}>{e.label}</span>}

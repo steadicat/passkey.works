@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema.json",
+  "name": "Square",
+  "slug": "square",
+  "url": "https://squareup.com",
+  "domains": [
+    "squareup.com",
+    "weebly.com"
+  ],
+  "categories": [
+    "hosting",
+    "payments"
+  ],
+  "regions": [
+    "au",
+    "ca",
+    "fr",
+    "ie",
+    "jp",
+    "es",
+    "gb",
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://squareup.com/help/article/8460"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/squareup.com.json",
+        "name": "Square",
+        "additional-domains": [
+          "weebly.com"
+        ],
+        "passwordless": "allowed",
+        "documentation": "https://squareup.com/help/article/8460",
+        "categories": [
+          "hosting",
+          "payments"
+        ],
+        "regions": [
+          "au",
+          "ca",
+          "fr",
+          "ie",
+          "jp",
+          "es",
+          "gb",
+          "us"
+        ]
+      }
+    }
+  ]
+}

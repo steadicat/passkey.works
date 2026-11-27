@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema.json",
+  "name": "Marshmallow-qa\\.com",
+  "slug": "marshmallow-qa-com",
+  "url": "https://wraptas.site",
+  "domains": [
+    "wraptas.site"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://diverdown.wraptas.site/3ec9bbfd244d41149909d1cd5f8003ec"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Marshmallow-qa\\.com",
+        "site_url": "https://diverdown.wraptas.site/3ec9bbfd244d41149909d1cd5f8003ec",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}

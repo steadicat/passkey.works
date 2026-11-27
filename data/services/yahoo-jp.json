@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Yahoo [JP]",
+  "slug": "yahoo-jp",
+  "url": "https://yahoo.co.jp",
+  "domains": [
+    "yahoo.co.jp"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [
+    "jp"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/y/yahoo.co.jp.json",
+        "name": "Yahoo [JP]",
+        "passwordless": "allowed",
+        "categories": "email",
+        "regions": [
+          "jp"
+        ]
+      }
+    }
+  ]
+}

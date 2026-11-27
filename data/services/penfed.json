@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "PenFed",
+  "slug": "penfed",
+  "url": "https://penfed.org",
+  "domains": [
+    "penfed.org"
+  ],
+  "categories": [
+    "banking"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/penfed.org.json",
+        "name": "PenFed",
+        "categories": "banking",
+        "passwordless": "allowed",
+        "regions": [
+          "us"
+        ]
+      }
+    }
+  ]
+}

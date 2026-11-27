@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "US Veteran Affairs",
+  "slug": "us-veteran-affairs",
+  "url": "https://va.gov",
+  "domains": [
+    "va.gov"
+  ],
+  "categories": [
+    "government"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.va.gov/resources/verifying-your-identity-on-vagov"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/v/va.gov.json",
+        "name": "US Veteran Affairs",
+        "mfa": "allowed",
+        "documentation": "https://www.va.gov/resources/verifying-your-identity-on-vagov",
+        "regions": [
+          "us"
+        ],
+        "categories": "government"
+      }
+    }
+  ]
+}

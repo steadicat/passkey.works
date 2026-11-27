@@ -1,0 +1,223 @@
+{
+  "$schema": "../schema.json",
+  "name": "Fastmail",
+  "slug": "fastmail",
+  "url": "https://fastmail.com",
+  "domains": [
+    "fastmail.com"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [],
+  "summary": "A physical key alone works on familiar and new devices. A passkey can also verify security changes. Password sign-in stays enabled. Fastmail offers a printable recovery code.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+    "recovery": "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "A physical key signs you in on a familiar device without the account password.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Fastmail’s web sign-in accepts an enrolled USB security key after the password.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Three YubiKeys can be registered for two-step verification on one account.",
+      "sources": [
+        "https://www.reddit.com/r/fastmail/comments/1qavnym/testing_disaster_recovery_of_my_fastmail_account/",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Both passkey enrollment and security-key enrollment let you choose a name.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can remove a credential individually in the passkey or verification-device list.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The sign-in screen offers a passkey button. A key registered for two-step verification can be selected after the password.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "With only hardware second factors registered, removing the recovery phone removes the SMS fallback. Also remove any separately registered software passkeys.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA",
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Password sign-in stays enabled after passkey enrollment, with no option to turn it off.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "At the second step you can use a hardware key without an authenticator code.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "An authenticator is a removable verification device. A security key can remain enrolled.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A registered security key completes normal sign-in. A verified phone is required to set up two-step verification initially.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Enrolling a passkey does not enable text-code sign-in. Separate two-step verification setup requires a recovery phone. Removing that number also removes the text-code fallback.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After setting up two-step verification, remove the recovery number to turn off SMS verification.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can remove the recovery phone number after enabling two-step verification.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "In the “Verify it’s you” dialog, choosing “Continue with a passkey” confirms the change without entering the account password.",
+      "sources": [],
+      "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A recovery code saved ahead of time can help restore access if the security device is lost.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Account Recovery shows a code that Fastmail recommends printing or writing down.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "For accounts with two-step verification, recovery requires two factors, a 24-hour delay and an email with a chance to cancel.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "A physical key signs you in on a new device or fresh browser profile without the account password.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "Sign-in finishes at the key prompt on both familiar and new devices.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
+      ],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {},
+  "notes": "A recovery phone is initially required when enabling two-step verification. It can be removed afterward. The passkey guide describes a separate passwordless enrollment flow.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/f/fastmail.com.json",
+        "name": "Fastmail",
+        "mfa": "allowed",
+        "documentation": "https://www.fastmail.com/help/account/2fa.html",
+        "notes": "Setup requires SMS verification.",
+        "categories": "email"
+      }
+    }
+  ]
+}

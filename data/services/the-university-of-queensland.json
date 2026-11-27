@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "The University of Queensland",
+  "slug": "the-university-of-queensland",
+  "url": "https://uq.edu.au",
+  "domains": [
+    "uq.edu.au"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "au"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://my.uq.edu.au/information-and-services/information-technology/uq-accounts-and-passwords/multi-factor-authentication-mfa"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/u/uq.edu.au.json",
+        "name": "The University of Queensland",
+        "mfa": "allowed",
+        "documentation": "https://my.uq.edu.au/information-and-services/information-technology/uq-accounts-and-passwords/multi-factor-authentication-mfa",
+        "regions": [
+          "au"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

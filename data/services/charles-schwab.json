@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "name": "Charles Schwab",
+  "slug": "charles-schwab",
+  "url": "https://schwab.com",
+  "domains": [
+    "schwab.com"
+  ],
+  "categories": [
+    "investing",
+    "banking"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://www.schwab.com/schwabsafe/keepingsafe"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/s/schwab.com.json",
+        "name": "Charles Schwab",
+        "passwordless": "allowed",
+        "documentation": "https://www.schwab.com/schwabsafe/keepingsafe",
+        "regions": [
+          "us"
+        ],
+        "categories": [
+          "investing",
+          "banking"
+        ]
+      }
+    }
+  ]
+}

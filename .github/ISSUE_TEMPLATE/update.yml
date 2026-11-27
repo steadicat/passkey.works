@@ -1,0 +1,39 @@
+name: Update a site
+description: Report how a site behaves with a passkey on a physical security key.
+title: "Update: "
+labels: [data]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Site
+      description: The site's slug (from its URL on passkey.works) or name.
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: How do you know?
+      options:
+        - I tested it myself
+        - The site's documentation says so
+        - Someone else reported it
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you find?
+      description: Which criteria are affected, and what happened. Link the help page if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Test setup
+      description: "If you tested it: the device, the OS, the browser or app with versions, and the key model. For example: iPhone 16, iOS 26.1, Amazon app 25.21, YubiKey 5C NFC."
+  - type: input
+    id: date
+    attributes:
+      label: When
+      placeholder: 2026-11

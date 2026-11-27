@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema.json",
+  "name": "Perimeter 81",
+  "slug": "perimeter-81",
+  "url": "https://perimeter81.com",
+  "domains": [
+    "perimeter81.com"
+  ],
+  "categories": [
+    "security"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.perimeter81.com/docs/two-factor-authentication"
+  },
+  "criteria": {},
+  "signIn": {},
+  "notes": "Security key MFA is available through Duo integration.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/p/perimeter81.com.json",
+        "name": "Perimeter 81",
+        "mfa": "allowed",
+        "documentation": "https://support.perimeter81.com/docs/two-factor-authentication",
+        "notes": "Security key MFA is available through Duo integration.",
+        "categories": "security"
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+---
+import RankedServiceCard from './RankedServiceCard.astro';
+import { getEntries } from '../lib/data.ts';
+import { earnsGold } from '../lib/directory.ts';
+import { SITE } from '../lib/site.ts';
+
+const entries = await getEntries();
+const top = entries.filter(earnsGold);
+---
+
+<section class="hero">
+  <h1>{SITE.tagline}</h1>
+  <p class="lede">
+    In the age of AI-powered attacks, passwords are unsafe, and even password managers <a href="/about#password-manager-vulnerabilities">get breached</a>.
+    Passkeys can help, but only when implemented properly.
+  </p>
+  <p class="lede">
+    We score sites based on whether a passkey on a <a href="/about#physical-security-keys"><strong>physical security key</strong></a> can
+    replace your password and provide enough convenience without sacrificing security.
+  </p>
+</section>
+
+{
+  top.length > 0 && (
+    <section>
+      <div class="section-head">
+        <h2>Best in class</h2>
+        <a class="btn" href="/#sites">See full list</a>
+      </div>
+      <ul class="top" role="list">
+        {top.map((entry) => (
+          <li>
+            <RankedServiceCard entry={entry} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .hero {
+    --headline: #182745;
+    --body-ink: #313a4e;
+    --link-ink: #134494;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: calc(var(--nav-clearance) + clamp(2rem, 4vw, 4rem)) var(--page-gutter) clamp(3.5rem, 6vw, 5rem);
+    background: var(--bg);
+    color: var(--headline);
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('../assets/ink-on-paper.webp') center / cover no-repeat;
+    /* Lift the paper toward white so the page color shows through the ink. */
+    filter: contrast(1.08) brightness(1.12);
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(black 50%, transparent 100%);
+  }
+  .hero h1 {
+    max-width: 24ch;
+  }
+  .hero a {
+    color: var(--link-ink);
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  }
+  .hero a:hover { text-decoration-color: currentColor; }
+  .lede {
+    max-width: 62ch;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--body-ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero {
+      --headline: #fff4e4;
+      --body-ink: #eadfce;
+      --link-ink: #b7caff;
+    }
+    .hero::before {
+      filter: contrast(1.08) brightness(1.12) invert(1) hue-rotate(180deg) saturate(0.8);
+      mix-blend-mode: screen;
+    }
+  }
+  @media (max-width: 54rem) {
+    .hero {
+      gap: 0.875rem;
+      padding: calc(var(--nav-clearance) + 2.5rem) max(var(--page-gutter), 4vw) clamp(1rem, 3vw, 2rem);
+    }
+    .hero::before {
+      inset: 0 0 auto;
+      height: calc(var(--nav-clearance) + 5.5rem);
+      background-position: center 44%;
+      mask-image: linear-gradient(black calc(var(--nav-clearance) + 0.5rem), transparent calc(var(--nav-clearance) + 3rem));
+    }
+    .hero h1 {
+      max-width: 22ch;
+      font-size: clamp(1.65rem, 7vw, 2.75rem);
+      line-height: 1.1;
+    }
+    .lede { max-width: 50ch; }
+    .lede a { white-space: nowrap; }
+  }
+  .top {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 960px) {
+    .top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

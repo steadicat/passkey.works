@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema.json",
+  "name": "The Ohio State University",
+  "slug": "the-ohio-state-university",
+  "url": "https://osu.edu",
+  "domains": [
+    "osu.edu"
+  ],
+  "categories": [
+    "universities"
+  ],
+  "regions": [
+    "us"
+  ],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://buckeyepass.osu.edu"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/o/osu.edu.json",
+        "name": "The Ohio State University",
+        "mfa": "allowed",
+        "documentation": "https://buckeyepass.osu.edu",
+        "regions": [
+          "us"
+        ],
+        "categories": "universities"
+      }
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "$schema": "../schema.json",
+  "name": "eBay",
+  "slug": "ebay",
+  "url": "https://ebay.com",
+  "domains": [
+    "ebay.com",
+    "ebay.com.au",
+    "ebay.at",
+    "ebay.be",
+    "ebay.ca",
+    "ebay.cn",
+    "ebay.fr",
+    "ebay.de",
+    "ebay.com.hk",
+    "ebay.in",
+    "ebay.ie",
+    "ebay.it",
+    "ebay.co.jp",
+    "gmarket.co.kr",
+    "ebay.com.my",
+    "ebay.nl",
+    "ebay.ph",
+    "ebay.pl",
+    "ebay.com.sg",
+    "ebay.es",
+    "ebay.ch",
+    "ebay.com.tw",
+    "ebay.co.uk"
+  ],
+  "categories": [
+    "retail"
+  ],
+  "regions": [
+    "-cu",
+    "-kp",
+    "-ir",
+    "-sy",
+    "-ve",
+    "-ru",
+    "-tr"
+  ],
+  "summary": "A physical key can sign in on the web, but only one hardware key has been reported to work per account. A password remains available.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-26",
+  "docs": {
+    "passkeys": "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "A registered passkey signed in to eBay in desktop Safari without a password.",
+      "sources": [
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay",
+        "https://www.ebay.com/help/account/signing-account/signing-account?id=4189"
+      ],
+      "checked": "2026-11"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Token2’s hardware-key sign-in completes after the key prompt without a separate second step.",
+      "sources": [
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay"
+      ],
+      "checked": "2026-11"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Token2 demonstrates hardware-key enrollment and sign-in on the eBay website.",
+      "sources": [
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay"
+      ],
+      "checked": "2026-11"
+    },
+    "three-plus-keys": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Token2 and eBay Community users report that enrolling multiple hardware keys is unsupported.",
+      "detail": "One hardware key reported",
+      "sources": [
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay",
+        "https://community.ebay.com/forum/report-ebay-technical-issues-57911/topic/using-multiple-fido2-security-keys-on-ebay-not-allowed-442535/"
+      ],
+      "checked": "2026-11"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Token2 shows a dedicated security-key sign-in option that opens the key prompt.",
+      "sources": [
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay"
+      ],
+      "checked": "2026-11"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "eBay prompts for username and password when the passkey fails.",
+      "sources": [
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
+      ],
+      "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Password fallback and alternative SMS, push or authenticator second steps remain available in the documented setup.",
+      "sources": [
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872",
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The demonstrated key sign-in finishes without a TOTP code. Authenticator-app setup is optional.",
+      "sources": [
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay",
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Token2’s key sign-in needs no text. SMS verification is separately enabled in account settings.",
+      "sources": [
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay",
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
+      ],
+      "checked": "2026-11"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "eBay allows switching off authenticator-app verification or changing to another method.",
+      "sources": [
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
+      ],
+      "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "unknown",
+      "evidence": "documented",
+      "note": "Sign-in settings let you disable SMS as a second step. Whether that also disables SMS as a standalone sign-in method remains unverified.",
+      "sources": [
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Changes to email or phone can trigger mandatory checks such as entering a password or code.",
+      "sources": [
+        "https://www.ebay.com/help/account/protecting-account/multifactor-authentication?id=5475"
+      ],
+      "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "eBay’s settings allow disabling two-step verification, including app notifications.",
+      "sources": [
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
+      ],
+      "checked": "2026-11"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The sign-in screen on new devices omitted the passkey option even with a key already registered.",
+      "sources": [],
+      "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The option appeared in desktop Safari, but was missing on new devices with a key already registered.",
+      "sources": [],
+      "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The sign-in screen offered an SMS code in place of either the password or passkey.",
+      "sources": [],
+      "checked": "2026-11"
+    },
+    "name-each-key": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "Every passkey had the same name. The settings offered no rename option.",
+      "sources": [],
+      "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "note": "Passwordless sign-in was inconsistent on mobile. Support for a physical key in a mobile browser remains unverified.",
+      "sources": [],
+      "checked": "2026-11"
+    },
+    "ios-app": {
+      "value": "unknown",
+      "evidence": "documented",
+      "note": "eBay confirms device passkeys in the native iOS app. Its description does not establish whether the app offers an external security key.",
+      "sources": [
+        "https://www.kuppingercole.com/watch/scaling-passkeys-at-ebay-eic26"
+      ],
+      "checked": "2026-11"
+    },
+    "automatic-key-name": {
+      "value": "unknown",
+      "note": "Every passkey displayed the same name. Whether eBay uses the key model as the default name remains unverified.",
+      "sources": [],
+      "checked": "2026-11"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "synced": {
+        "outcome": "works",
+        "evidence": "documented",
+        "note": "eBay describes passwordless sign-in with device passkeys in its native iOS app.",
+        "sources": [
+          "https://www.kuppingercole.com/watch/scaling-passkeys-at-ebay-eic26"
+        ],
+        "checked": "2026-11"
+      },
+      "hardware": {
+        "outcome": "untested",
+        "evidence": "documented",
+        "note": "External USB or NFC key support in the iOS app remains unverified.",
+        "sources": [
+          "https://www.kuppingercole.com/watch/scaling-passkeys-at-ebay-eic26"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
+  "notes": "Token2 reports a one-key limit. eBay also says passkeys must be set up separately for different marketplaces.",
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/e/ebay.com.json",
+        "name": "eBay",
+        "additional-domains": [
+          "ebay.com.au",
+          "ebay.at",
+          "ebay.be",
+          "ebay.ca",
+          "ebay.cn",
+          "ebay.fr",
+          "ebay.de",
+          "ebay.com.hk",
+          "ebay.in",
+          "ebay.ie",
+          "ebay.it",
+          "ebay.co.jp",
+          "gmarket.co.kr",
+          "ebay.com.my",
+          "ebay.nl",
+          "ebay.ph",
+          "ebay.pl",
+          "ebay.com.sg",
+          "ebay.es",
+          "ebay.ch",
+          "ebay.com.tw",
+          "ebay.co.uk"
+        ],
+        "img": "ebay.svg",
+        "passwordless": "allowed",
+        "notes": "Cannot register multiple passkeys.",
+        "documentation": "https://www.ebay.com/help/account/signing-account/signing-account?id=4189#section2",
+        "categories": "retail",
+        "regions": [
+          "-cu",
+          "-kp",
+          "-ir",
+          "-sy",
+          "-ve",
+          "-ru",
+          "-tr"
+        ]
+      }
+    }
+  ]
+}

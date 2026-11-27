@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema.json",
+  "name": "Nulab",
+  "slug": "nulab",
+  "url": "https://nulab.com",
+  "domains": [
+    "nulab.com"
+  ],
+  "categories": [
+    "communication"
+  ],
+  "regions": [],
+  "passkeyMode": "mfa",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://support.nulab.com/hc/en-us/articles/7732936736537"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/n/nulab.com.json",
+        "name": "Nulab",
+        "mfa": "allowed",
+        "documentation": "https://support.nulab.com/hc/en-us/articles/7732936736537",
+        "categories": "communication"
+      }
+    }
+  ]
+}

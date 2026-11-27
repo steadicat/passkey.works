@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema.json",
+  "name": "Wealthsimple",
+  "slug": "wealthsimple",
+  "url": "https://wealthsimple.com",
+  "domains": [
+    "wealthsimple.com"
+  ],
+  "categories": [
+    "banking",
+    "investing"
+  ],
+  "regions": [
+    "ca"
+  ],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {
+    "passkeys": "https://help.wealthsimple.com/hc/articles/45953732950939"
+  },
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "2fa-directory",
+      "at": "2026-11-26",
+      "raw": {
+        "file": "entries/w/wealthsimple.com.json",
+        "name": "Wealthsimple",
+        "passwordless": "allowed",
+        "categories": [
+          "banking",
+          "investing"
+        ],
+        "documentation": "https://help.wealthsimple.com/hc/articles/45953732950939",
+        "regions": [
+          "ca"
+        ]
+      }
+    }
+  ]
+}

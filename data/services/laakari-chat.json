@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema.json",
+  "name": "Laakari.chat",
+  "slug": "laakari-chat",
+  "url": "https://laakari.chat",
+  "domains": [
+    "laakari.chat"
+  ],
+  "categories": [],
+  "regions": [],
+  "passkeyMode": "passwordless",
+  "reviewed": false,
+  "docs": {},
+  "criteria": {},
+  "signIn": {},
+  "imported": [
+    {
+      "from": "passkeyindex",
+      "at": "2026-11-26",
+      "raw": {
+        "site_company_name": "Laakari.chat",
+        "site_url": "https://laakari.chat",
+        "features": {
+          "login": true,
+          "mfa": false
+        }
+      }
+    }
+  ]
+}
