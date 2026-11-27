@@ -4,7 +4,7 @@
   src: url('../assets/fonts/Geomanist-Regular.woff2?inline') format('woff2');
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: block;
 }
 
 @font-face {
