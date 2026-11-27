@@ -1,7 +1,7 @@
 ---
 import Monogram from './Monogram.astro';
 import MeteorIcon from './MeteorIcon.astro';
-import { MODE_LABEL, type Entry } from '../lib/data.ts';
+import type { Entry } from '../lib/data.ts';
 import { DIRECTORY_GROUPS, earnsGold } from '../lib/directory.ts';
 import { scoreCriteria } from '../lib/score.ts';
 
@@ -21,14 +21,11 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
 
 <div class:list={['card', { detail }]}>
   {earnsGold(entry) && <p class="award">
-    <MeteorIcon name="badge-check" size="1.15em" />Gold
+    <MeteorIcon name="badge-check" size="1.15em" /><span class="cap-centered">Gold</span>
   </p>}
   <div class="identity">
     <span class="icon"><Monogram name={entry.name} icon={entry.icon} size={26} /></span>
-    <div>
-      {detail ? <h1 id="service-detail-title">{entry.name}</h1> : <h3><a href={`/services/${entry.slug}`}>{entry.name}</a></h3>}
-      {detail && <p class="setup">{MODE_LABEL[entry.passkeyMode]}</p>}
-    </div>
+    {detail ? <h1 class="cap-centered" id="service-detail-title">{entry.name}</h1> : <h3 class="cap-centered"><a href={`/services/${entry.slug}`}>{entry.name}</a></h3>}
     {percent === null ? <span class="setup">Unscored</span> : <span class="ring score" style={{
       '--earned-end': `${100 * points / possible}%`,
       '--partial-end': `${100 * (known - failed) / possible}%`,
@@ -49,15 +46,13 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
   .card {
     position: relative;
     padding: 1.2rem;
-    border: 1px solid #404e67;
     border-radius: 0.85rem;
     background: linear-gradient(115deg, #1a1c20, #161617 75%);
     color: #b5c1d6;
   }
-  .card:not(.detail) { height: 100%; }
+  .card:not(.detail) { height: 100%; box-shadow: var(--card-shadow); }
   .card:not(.detail):hover {
-    background: var(--hover-surface);
-    border-color: var(--hover-border);
+    background: color-mix(in srgb, var(--surface) 96%, #71a7ff);
   }
   .detail { padding: clamp(1rem, 3vw, 1.65rem); }
   .detail h1 { font-size: clamp(1.5rem, 4vw, 2rem); overflow-wrap: anywhere; }
@@ -71,6 +66,7 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
     color: #d3a34f;
     display: flex;
     align-items: center;
+    min-height: 1lh;
     gap: 0.55rem;
     font-size: 0.875rem;
     font-weight: 700;
@@ -142,9 +138,6 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
     .card {
       background: var(--surface);
       color: var(--ink);
-      border-color: var(--line);
-
-      &:not(.detail) { box-shadow: var(--shadow); }
       .award { color: #805910; }
       .setup, dt { color: var(--ink-2); }
       .icon { background: var(--surface); border-color: var(--line); }

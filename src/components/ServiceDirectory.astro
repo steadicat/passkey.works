@@ -187,6 +187,7 @@ const columns = groups.flatMap((group) => group.columns);
   .service:focus-visible { outline: none; }
   .service strong {
     font-size: 1rem;
+    font-weight: 500;
     overflow-wrap: anywhere;
   }
   .service-icon {
@@ -217,10 +218,6 @@ const columns = groups.flatMap((group) => group.columns);
   td :global(.sym) {
     display: grid;
     margin-inline: auto;
-    width: 1.6rem;
-    height: 1.6rem;
-    border-radius: 0.4rem;
-    font-size: 0.95rem;
   }
   @media (max-width: 560px) {
     table { --service-width: 10rem; }

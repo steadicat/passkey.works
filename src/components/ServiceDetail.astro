@@ -17,11 +17,11 @@ const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
 <article data-service-detail={e.slug}>
   <RankedServiceCard entry={e} detail />
   <div class="actions">
-    <a class="btn" href={e.url} rel="noopener">Website <MeteorIcon name="arrow-up-right" /></a>
-    {e.docs.passkeys && <a class="btn" href={e.docs.passkeys} rel="noopener">Passkey help <MeteorIcon name="arrow-up-right" /></a>}
-    {e.docs.recovery && <a class="btn" href={e.docs.recovery} rel="noopener">Recovery help <MeteorIcon name="arrow-up-right" /></a>}
-    <a class="btn" href={suggestUrl(e.slug, e.name)} rel="noopener">Suggest an update <MeteorIcon name="arrow-up-right" /></a>
-    <a class="btn" href={editUrl(e.slug)} rel="noopener">Edit on GitHub <MeteorIcon name="arrow-up-right" /></a>
+    <a class="btn" href={e.url} rel="noopener"><span class="cap-centered">Website</span><MeteorIcon name="arrow-up-right" /></a>
+    {e.docs.passkeys && <a class="btn" href={e.docs.passkeys} rel="noopener"><span class="cap-centered">Passkey help</span><MeteorIcon name="arrow-up-right" /></a>}
+    {e.docs.recovery && <a class="btn" href={e.docs.recovery} rel="noopener"><span class="cap-centered">Recovery help</span><MeteorIcon name="arrow-up-right" /></a>}
+    <a class="btn" href={suggestUrl(e.slug, e.name)} rel="noopener"><span class="cap-centered">Suggest an update</span><MeteorIcon name="arrow-up-right" /></a>
+    <a class="btn" href={editUrl(e.slug)} rel="noopener"><span class="cap-centered">Edit on GitHub</span><MeteorIcon name="arrow-up-right" /></a>
   </div>
   {e.lastChecked && <p class="tiny muted checked">Last checked {formatDate(e.lastChecked)}</p>}
 
@@ -34,7 +34,7 @@ const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
           <EvidenceBadge evidence={e.docsConflict.evidence} />
           {e.docsConflict.sources.map((url) => {
             const number = sources.get(url);
-            return <a href={url} rel="noopener" aria-label={`Source ${number} on ${hostOf(url)}`}>[{number}]</a>;
+            return <a class="source-ref" href={url} rel="noopener" aria-label={`Source ${number} on ${hostOf(url)}`}>[{number}]</a>;
           })}
         </p>
       </section>
@@ -164,9 +164,6 @@ const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
     flex-wrap: wrap;
     gap: 0.25rem 0.6rem;
     align-items: baseline;
-  }
-  .conflict-evidence a {
-    color: var(--ink-2);
   }
   .sources {
     margin: 0;

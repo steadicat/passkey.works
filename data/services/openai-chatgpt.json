@@ -14,7 +14,7 @@
   "summary": "Eligible personal ChatGPT accounts can sign in with a physical passkey. Advanced Account Security can require hardware keys and disable password, SMS and email sign-in.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-27",
   "docs": {
     "passkeys": "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
     "recovery": "https://help.openai.com/en/articles/20001221-advanced-account-security"
@@ -40,13 +40,13 @@
       "checked": "2026-11"
     },
     "no-extra-step": {
-      "value": "yes",
-      "evidence": "documented",
-      "note": "A primary passkey satisfies sign-in without an additional MFA code.",
+      "value": "unknown",
+      "note": "OpenAI says a primary passkey completes sign-in without a password or MFA code. Its separate risk-based verification guide does not specify whether an unusual login can still trigger a challenge after a physical passkey.",
       "sources": [
-        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
+        "https://help.openai.com/en/articles/9889414-why-am-i-being-asked-to-verify-my-login"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "web": {
       "value": "yes",
@@ -88,12 +88,13 @@
     },
     "remove-one-key": {
       "value": "yes",
-      "evidence": "inferred",
-      "note": "Settings allow adding and removing individual passkeys from an account with multiple credentials.",
+      "evidence": "reported",
+      "note": "The key list shows a delete control on the individual YubiKey entry. OpenAI’s passkey guide also describes removing registered passkeys.",
       "sources": [
+        "https://www.yubico.com/blog/building-a-safer-ai-journey-how-to-add-your-yubikey-to-chatgpt-accounts/",
         "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "key-option-easy": {
       "value": "yes",
@@ -199,11 +200,105 @@
     "session-review": {
       "value": "yes",
       "evidence": "documented",
-      "note": "The Active sessions panel allows signing out individual sessions.",
+      "note": "The Active sessions list lets you inspect and sign out individual browser or app sessions. Logging out a trusted device can also remove its trusted status.",
       "sources": [
+        "https://help.openai.com/en/articles/20001257-managing-active-sessions-in-chatgpt"
+      ],
+      "checked": "2026-11-27"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Yubico’s walkthrough shows that the enrollment dialog identifies hardware keys as sign-in methods. Authenticator codes appear separately under MFA. OpenAI also documents when a passkey can serve as a second factor.",
+      "sources": [
+        "https://www.yubico.com/blog/building-a-safer-ai-journey-how-to-add-your-yubikey-to-chatgpt-accounts/",
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11-27"
+    },
+    "automatic-key-name": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "At 0:53 in Yubico’s walkthrough, ChatGPT lists the newly registered key as “YubiKey 5 Series with NFC.” The registration shown did not ask the user to name it.",
+      "sources": [
+        "https://www.yubico.com/blog/building-a-safer-ai-journey-how-to-add-your-yubikey-to-chatgpt-accounts/"
+      ],
+      "checked": "2026-11-27"
+    },
+    "name-each-key": {
+      "value": "unknown",
+      "note": "Yubico’s walkthrough shows a model name and a delete control. It does not demonstrate entering or editing a custom name.",
+      "sources": [
+        "https://www.yubico.com/blog/building-a-safer-ai-journey-how-to-add-your-yubikey-to-chatgpt-accounts/"
+      ],
+      "checked": "2026-11-27"
+    },
+    "usernameless": {
+      "value": "unknown",
+      "note": "The web sign-in form asks for an email address. OpenAI says the passkey prompt follows that step. Starting directly from a physical key is unverified.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
+        "https://auth.openai.com/log-in"
+      ],
+      "checked": "2026-11-27"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "In Security and login, select the authenticator-app method under MFA and use its removal instructions.",
+      "sources": [
+        "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa"
+      ],
+      "checked": "2026-11-27"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Standard MFA offers authenticator codes only after you set up an authenticator app. Adding a hardware passkey alone does not enable that fallback.",
+      "sources": [
+        "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
+        "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account"
+      ],
+      "checked": "2026-11-27"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Text-message MFA requires separate enrollment with a phone number. Advanced Account Security disables SMS sign-in codes altogether.",
+      "sources": [
+        "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
         "https://help.openai.com/en/articles/20001221-advanced-account-security"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "With Advanced Account Security, a saved recovery key starts a 48-hour wait. On standard MFA accounts, one-time email recovery after losing all factors requires Support to verify ownership first.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001221-advanced-account-security",
+        "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa"
+      ],
+      "checked": "2026-11-27"
+    },
+    "trusted-contacts": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "ChatGPT’s Trusted Contact feature sends safety notifications. For lost MFA, the documented recovery routes use another enrolled method or Support verification. Advanced Account Security requires a saved recovery key if every sign-in method is lost. None of these routes gives a nominated person a recovery role.",
+      "sources": [
+        "https://help.openai.com/en/articles/20001105-trusted-contacts-in-chatgpt",
+        "https://help.openai.com/en/articles/7967234-managing-multi-factor-authentication-mfa",
+        "https://help.openai.com/en/articles/20001221-advanced-account-security"
+      ],
+      "checked": "2026-11-27"
+    },
+    "no-password-security-changes": {
+      "value": "unknown",
+      "note": "OpenAI verifies the new email address with a code. Its guide mentions a separate sign-in check without saying which methods it accepts. People who signed up through Google, Apple, or Microsoft must first add an OpenAI password. Whether a physical key can authorize security changes is unverified.",
+      "sources": [
+        "https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address"
+      ],
+      "checked": "2026-11-27"
     }
   },
   "signIn": {
@@ -226,7 +321,7 @@
       }
     }
   },
-  "notes": "This review covers eligible personal ChatGPT accounts. Protections that require switching on Advanced Account Security are identified individually. Enterprise SSO uses different sign-in rules.",
+  "notes": "This review covers eligible personal ChatGPT accounts. Password, email and SMS sign-in can be disabled with Advanced Account Security. Enterprise SSO uses different sign-in rules.",
   "imported": [
     {
       "from": "2fa-directory",

@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Symbol from '../components/Symbol.astro';
 import MeteorIcon from '../components/MeteorIcon.astro';
+import ScenarioRequirements from '../components/ScenarioRequirements.astro';
 import { EVIDENCE, GROUPS, SCORED_CRITERIA, VALUES, criteriaInGroup } from '../lib/criteria.ts';
-import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
+import { SCENARIOS } from '../lib/scenarios.ts';
 ---
 
 <Base
@@ -36,7 +37,7 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
           <h2>{g.label}</h2>
           {!g.scored && <span class="small muted">Not counted in score</span>}
         </div>
-        <div class="panel">
+        <div class="panel table-card">
           <table class="defs">
             <tbody>
               {criteriaInGroup(g.id).map((c) => (
@@ -56,7 +57,7 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
   }
 
   <section id="gold-eligibility" class="gold-card" aria-labelledby="gold-title">
-    <h2 id="gold-title"><MeteorIcon name="badge-check" size="1.15em" />Gold eligibility</h2>
+    <h2 id="gold-title"><MeteorIcon name="badge-check" size="1.15em" /><span class="cap-centered">Gold eligibility</span></h2>
     <div class="prose">
       <p>
         A reviewed site earns Gold if doesn’t have a known failure on any criteria, with one exception: <a href="#password-off">Password sign-in off</a>. While disabling passwords is a nice option to have, few sites do this, and there's an easy workaround: set a long, randomly generated, unique password keep the only copy offline.
@@ -67,7 +68,7 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
   <section id="scenarios">
     <h2>What-if scenarios</h2>
     <p class="muted small sub">Each scenario is derived from the criteria. It passes only when every part it needs passes.</p>
-    <div class="panel">
+    <div class="panel table-card">
       <table class="defs">
         <tbody>
           {
@@ -77,7 +78,7 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
                   {s.title}
                   <span class="block small muted">Desired: {s.desired}</span>
                 </th>
-                <td>Passes when: {describeRule(s.rule)}</td>
+                <td><ScenarioRequirements rule={s.rule} /></td>
               </tr>
             ))
           }
@@ -101,7 +102,7 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
 
   <section id="evidence">
     <h2>Evidence</h2>
-    <div class="panel">
+    <div class="panel table-card">
       <table>
         <tbody>
           {
@@ -153,7 +154,7 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
   .gold-card {
     --gold-ink: #745013;
     padding: clamp(1rem, 3vw, 1.65rem);
-    border: 1px solid #d9be78;
+    box-shadow: var(--card-shadow);
     border-radius: var(--radius);
     background: linear-gradient(115deg, #fff0bd, #fbf6e8);
   }
@@ -167,7 +168,6 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
   @media (prefers-color-scheme: dark) {
     .gold-card {
       --gold-ink: #f1cd7c;
-      border-color: #6c572f;
       background: linear-gradient(115deg, #392e19, #231f17);
     }
   }
@@ -176,6 +176,7 @@ import { SCENARIOS, describeRule } from '../lib/scenarios.ts';
     font-weight: 400;
     margin-top: 2px;
   }
+  tr[id] { scroll-margin-top: calc(var(--nav-clearance) + 1rem); }
   tr:last-child th,
   tr:last-child td {
     border-bottom: none;

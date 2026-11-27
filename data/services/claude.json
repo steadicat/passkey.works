@@ -1,6 +1,6 @@
 {
   "$schema": "../schema.json",
-  "name": "Claude",
+  "name": "Anthropic (Claude)",
   "slug": "claude",
   "url": "https://claude.ai",
   "domains": [

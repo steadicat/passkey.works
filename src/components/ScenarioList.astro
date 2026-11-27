@@ -79,10 +79,10 @@ const valueLabel = (v: string) => VALUES.find((x) => x.id === v)!.label;
   details[open] .disclosure {
     transform: rotate(180deg);
   }
-  summary:focus-visible, .reasons a:focus-visible {
+  summary:focus-visible {
     outline: none;
   }
-  summary:focus-visible .title, .reasons a:focus-visible .reason-name {
+  summary:focus-visible .title {
     text-decoration: underline 2px;
     text-underline-offset: 0.2em;
   }
@@ -112,10 +112,8 @@ const valueLabel = (v: string) => VALUES.find((x) => x.id === v)!.label;
     text-decoration: none;
   }
   .reasons a:hover, .reasons a:focus-visible { background: var(--surface-2); }
+  .reasons a:focus-visible { outline-offset: -4px; }
   .reason-name {
-    text-decoration: underline;
-    text-decoration-color: var(--ink-3);
-    text-underline-offset: 0.2em;
     overflow-wrap: anywhere;
   }
   .result {

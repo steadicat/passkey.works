@@ -45,7 +45,7 @@ const vulnerabilities = [
 
     <section aria-labelledby="password-manager-vulnerabilities" class="vulnerabilities">
       <h2 id="password-manager-vulnerabilities">Recent password manager vulnerabilities</h2>
-      <div class="panel">
+      <div class="panel table-card">
         <table class="defs" aria-labelledby="password-manager-vulnerabilities">
           <tbody>
             {vulnerabilities.map(({ title, description, source }) => (
@@ -53,7 +53,7 @@ const vulnerabilities = [
                 <th scope="row">{title}</th>
                 <td>
                   {description}
-                  <a class="source small" href={source.url}>{source.label}</a>
+                  <a class="source standalone-link small" href={source.url}>{source.label}</a>
                 </td>
               </tr>
             ))}
@@ -90,8 +90,8 @@ const vulnerabilities = [
               <h3>{key.name}</h3>
               <p>{key.description}</p>
               <div class="key-links">
-                {key.specs && <a href={key.specs.url}>{key.specs.label}</a>}
-                <a href={key.shop.url}>{key.shop.label}</a>
+                {key.specs && <a class="standalone-link" href={key.specs.url}>{key.specs.label}</a>}
+                <a class="standalone-link buy-link" href={key.shop.url}><span class="cap-centered">{key.shop.label}</span></a>
               </div>
             </div>
           </li>
@@ -189,9 +189,11 @@ const vulnerabilities = [
     display: grid;
     gap: 8px;
   }
-  .source {
+  .source, .key-links a {
     display: block;
     width: fit-content;
+  }
+  .source {
     margin-top: 4px;
   }
   .key-tiles {
@@ -204,7 +206,7 @@ const vulnerabilities = [
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid var(--line-2);
+    box-shadow: var(--card-shadow);
     border-radius: 12px;
     background: var(--surface);
   }
@@ -236,7 +238,7 @@ const vulnerabilities = [
   }
   .help-cards li {
     padding: 1rem;
-    border: 1px solid var(--line-2);
+    box-shadow: var(--card-shadow);
     border-radius: var(--radius);
     background: var(--surface);
   }
@@ -265,6 +267,13 @@ const vulnerabilities = [
     gap: 4px;
     margin-top: auto;
     padding-top: 8px;
+  }
+  .key-links .buy-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-inline-start: 0;
+    padding: 0.5rem 1rem;
   }
   @media (max-width: 700px) {
     .key-tiles { grid-template-columns: minmax(0, 1fr); }

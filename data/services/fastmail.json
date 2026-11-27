@@ -13,7 +13,7 @@
   "summary": "A physical key alone works on familiar and new devices. A passkey can also verify security changes. Password sign-in stays enabled. Fastmail offers a printable recovery code.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-27",
   "docs": {
     "passkeys": "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
     "recovery": "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
@@ -39,13 +39,13 @@
     },
     "three-plus-keys": {
       "value": "yes",
-      "evidence": "reported",
-      "note": "Three YubiKeys can be registered for two-step verification on one account.",
+      "evidence": "inferred",
+      "note": "Fastmail allows any number of passkeys and accepts each one for sign-in. Combined with the physical-key sign-in test, this supports registering three separate hardware passkeys.",
       "sources": [
-        "https://www.reddit.com/r/fastmail/comments/1qavnym/testing_disaster_recovery_of_my_fastmail_account/",
-        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+        "https://www.fastmail.com/blog/introducing-passkeys/",
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-27"
     },
     "name-each-key": {
       "value": "yes",
@@ -202,6 +202,80 @@
         "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
       ],
       "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Passkeys section creates a credential for passwordless sign-in. To use a key after the password, add it separately under two-step verification.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11-27"
+    },
+    "username-first": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Fastmail accepts older U2F keys as the second step after the username and password. These keys can verify the account without storing a discoverable passkey.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11-27"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Registering a passkey does not set up authenticator codes. A code becomes a fallback for password sign-in if you separately enroll an authenticator app.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11-27"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Review sessions lists the signed-in devices and lets you log out an individual session.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360060590553-Compromised-accounts"
+      ],
+      "checked": "2026-11-27"
+    },
+    "trusted-contacts": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Fastmail lets you verify a trusted person’s email address as a recovery address. Their address can receive a recovery code. Accounts with two-step verification still need two independent factors.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360060590613-Passwords",
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-11-27"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "If automated recovery fails, senior security staff can review ownership evidence. With two-step verification, recovery still requires two independent factors.",
+      "sources": [
+        "https://www.fastmail.com/blog/security-account-recovery/",
+        "https://www.fastmail.help/hc/en-us/articles/360060590553-Compromised-accounts"
+      ],
+      "checked": "2026-11-27"
+    },
+    "automatic-key-name": {
+      "value": "unknown",
+      "note": "Fastmail shows how to enter a custom name. Its example does not establish whether it identifies the model of a newly enrolled physical key.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
+      ],
+      "checked": "2026-11-27"
+    },
+    "usernameless": {
+      "value": "unknown",
+      "note": "The sign-in form shows the passkey button after you enter a username with an enrolled passkey. The username field also supports passkey autofill. Fastmail documents skipping the username with some password managers. This is unverified with a physical key.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys"
+      ],
+      "checked": "2026-11-27"
     }
   },
   "signIn": {},

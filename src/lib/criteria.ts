@@ -289,7 +289,7 @@ export const CRITERIA = [
     scored: true,
     label: 'No password for security changes',
     definition:
-      'Adding or removing keys, or changing email, phone, or recovery settings, asks you to confirm with the key, and the key alone is enough. No password or code is demanded.',
+      'You can use the physical key to authorize adding or removing keys and changing email, phone, or recovery settings without an account password or another sign-in factor. A site can still verify a new email address or phone number.',
   }),
   c({
     id: 'session-review',
