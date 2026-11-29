@@ -48,7 +48,7 @@ export function resolveCriteria({ criteria, signIn }: Observations): CriteriaMap
     'no-password-new-device': {
       value: 'no',
       evidence: 'inferred',
-      note: 'The physical key alone could not sign in on a familiar device. We expect the same on a new device.',
+      note: 'The key alone cannot sign in on a familiar device. No separate fresh-device result is recorded.',
       sources: [...new Set([...familiar.sources, ...(fresh?.sources ?? [])])],
       checked: familiar.checked,
     },

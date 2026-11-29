@@ -12,7 +12,7 @@
   "regions": [
     "us"
   ],
-  "summary": "The web login form offers passkey sign-in. You create the passkey in the iOS app, where setup offers software passkeys only.",
+  "summary": "The web login offers passkey sign-in. Enrollment is limited to software passkeys in the iOS app.",
   "passkeyMode": "passwordless",
   "reviewed": true,
   "lastChecked": "2026-11-28",
@@ -24,7 +24,7 @@
     "no-password-familiar": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The only supported setup is in the iOS app, where the contributor could save a software passkey only. This leaves no registered physical key to sign in on a familiar device.",
+      "note": "Software-only enrollment leaves no physical key available for passwordless sign-in on a familiar device.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -33,7 +33,7 @@
     "no-extra-step": {
       "value": "no",
       "evidence": "inferred",
-      "note": "A physical key cannot complete a passwordless sign-in because it cannot be enrolled through the available setup.",
+      "note": "Key-only sign-in requires an enrolled physical key. The iOS setup supports software passkeys only.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -42,7 +42,7 @@
     "web": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The contributor saw a passkey button on the web login. The website cannot enroll a key, and the iOS app only offered software passkeys, leaving no registered physical key to use with that button.",
+      "note": "The web form offers passkey sign-in. Web enrollment is unavailable, and iOS enrollment supports only software passkeys.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -51,7 +51,7 @@
     "mobile-web": {
       "value": "no",
       "evidence": "inferred",
-      "note": "A mobile browser also needs an enrolled credential. Robinhood’s supported setup in the iOS app offers no way to register a physical key.",
+      "note": "Software-only enrollment leaves no physical key available for mobile browser sign-in.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -60,7 +60,7 @@
     "ios-app": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The contributor found only software passkeys during iOS enrollment. Robinhood documents signing in with an iCloud Keychain passkey and offers no enrollment route for an external key.",
+      "note": "iOS enrollment offers software passkeys only. The app supports sign-in with iCloud Keychain.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -78,7 +78,7 @@
     "three-plus-keys": {
       "value": "no",
       "evidence": "inferred",
-      "note": "Web enrollment is unavailable and the iOS setup offers only software passkeys, so these routes cannot register spare physical keys.",
+      "note": "Software-only enrollment prevents registration of spare physical keys.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -87,7 +87,7 @@
     "key-option-easy": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The web form clearly offers passkey sign-in, but the available enrollment flow leaves the user without a registered physical key to select.",
+      "note": "The web login has a passkey button. Software-only enrollment leaves no registered physical key to select.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -96,7 +96,7 @@
     "usernameless": {
       "value": "no",
       "evidence": "inferred",
-      "note": "Starting sign-in from a physical key requires an enrolled credential. The iOS setup offers only software passkeys.",
+      "note": "Software-only enrollment prevents starting sign-in from a physical key.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -105,7 +105,7 @@
     "username-first": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The documented setup cannot register a physical key to use after entering a username, including a key with a non-discoverable credential.",
+      "note": "Software-only enrollment rules out a registered non-discoverable physical key for username-first sign-in.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -114,7 +114,7 @@
     "require-physical-key": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The documented enrollment flow is for an Apple passkey. The contributor found no way to register a physical key on the web or in the iOS app.",
+      "note": "The iOS app can enroll only software passkeys. A physical key cannot be required for new-device sign-in.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -123,7 +123,7 @@
     "no-password-security-changes": {
       "value": "no",
       "evidence": "inferred",
-      "note": "Authorizing account changes with a physical key would require registering one first. The only supported enrollment route offered the contributor software passkeys.",
+      "note": "Software-only enrollment leaves no physical key available to authorize account changes.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
@@ -132,7 +132,7 @@
     "session-review": {
       "value": "yes",
       "evidence": "documented",
-      "note": "Under Security and privacy, choose a device to see its details or sign it out.",
+      "note": "Security and privacy lists individual devices and can sign out a selected device.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/360030597252/"
       ],
@@ -141,7 +141,7 @@
     "recovery-all-keys-lost": {
       "value": "yes",
       "evidence": "documented",
-      "note": "Robinhood offers password sign-in and alternative identity verification when you lose access to your old device.",
+      "note": "Password sign-in and alternative identity verification are available after loss of the old device.",
       "sources": [
         "https://robinhood.com/us/en/support/articles/how-to-sign-in-to-robinhood-from-a-new-device/"
       ],

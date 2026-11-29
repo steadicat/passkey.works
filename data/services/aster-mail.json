@@ -10,7 +10,7 @@
     "email"
   ],
   "regions": [],
-  "summary": "Aster’s web settings let you add a physical key as a second factor after your password. An offline recovery code can restore your encrypted mail as well as your account.",
+  "summary": "Physical keys can serve as a second factor on the web. Offline account recovery codes restore the encrypted mailbox.",
   "passkeyMode": "both",
   "reviewed": true,
   "lastChecked": "2026-11-28",
@@ -21,7 +21,7 @@
   "criteria": {
     "no-password-familiar": {
       "value": "unknown",
-      "note": "Keys enrolled with Add security key follow the password. The separate passkey flow can offer an external authenticator on a desktop without a built-in one. Passwordless sign-in with a physical key there is unverified.",
+      "note": "Security-key enrollment requires a password at sign-in. Separate passkey enrollment can offer an external key on desktops without a built-in authenticator. Passwordless use of that option is unverified.",
       "sources": [
         "https://help.astermail.org/articles/security-encryption/password-and-passkeys",
         "https://github.com/Aster-Privacy/Aster-Mail/blob/b44dfc0c7d073e4ecd694709963d0dffaea5cfee/src/services/api/passkeys.ts"
@@ -31,7 +31,7 @@
     "no-password-new-device": {
       "value": "no",
       "evidence": "documented",
-      "note": "Aster instructs users to enter the password to unlock the vault on first passkey use on a device. A key enrolled as a second factor also follows the password.",
+      "note": "First passkey use on a new device requires the password to decrypt the vault. Physical keys enrolled as second factors also require the password.",
       "sources": [
         "https://help.astermail.org/articles/security-encryption/password-and-passkeys"
       ],
@@ -86,7 +86,7 @@
     "username-first": {
       "value": "yes",
       "evidence": "inferred",
-      "note": "The security-key flow discourages storing a discoverable credential and supplies the enrolled credential IDs to the browser after account identification. A non-discoverable key can serve as the second factor.",
+      "note": "After account identification, the web app sends the registered credential IDs to the browser. This supports non-discoverable keys as a second factor.",
       "sources": [
         "https://github.com/Aster-Privacy/Aster-Mail/blob/b44dfc0c7d073e4ecd694709963d0dffaea5cfee/src/services/api/passkeys.ts",
         "https://github.com/Aster-Privacy/Aster-Mail/blob/b44dfc0c7d073e4ecd694709963d0dffaea5cfee/src/services/api/webauthn.ts",
@@ -152,7 +152,7 @@
     "no-security-questions": {
       "value": "yes",
       "evidence": "inferred",
-      "note": "Registration, sign-in and recovery instructions use credentials and recovery codes or email. None of those steps requires a secret answer.",
+      "note": "The documented account setup, sign-in, and recovery methods require no reusable secret answers.",
       "sources": [
         "https://help.astermail.org/articles/getting-started/create-account",
         "https://help.astermail.org/articles/getting-started/sign-in",

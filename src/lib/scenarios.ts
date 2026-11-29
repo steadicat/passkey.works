@@ -69,7 +69,16 @@ export const SCENARIOS = [
     title: 'You lose your main key',
     desired: 'Your backup key works, and you can revoke the lost one',
     rule: {
-      all: [{ criterion: 'three-plus-keys', accept: ['yes', 'partial'] }, { criterion: 'remove-one-key' }],
+      all: [
+        { criterion: 'three-plus-keys', accept: ['yes', 'partial'] },
+        { criterion: 'remove-one-key' },
+        { any: [
+          { criterion: 'web', accept: ['yes', 'partial'] },
+          { criterion: 'mobile-web', accept: ['yes', 'partial'] },
+          { criterion: 'ios-app', accept: ['yes', 'partial'] },
+          { criterion: 'android-app', accept: ['yes', 'partial'] },
+        ] },
+      ],
     },
   },
   {

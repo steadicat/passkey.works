@@ -47,7 +47,7 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
     position: relative;
     padding: 1.2rem;
     border-radius: 0.85rem;
-    background: linear-gradient(115deg, #1a1c20, #161617 75%);
+    background: var(--surface);
     color: #b5c1d6;
   }
   .card:not(.detail) { height: 100%; box-shadow: var(--card-shadow); }
@@ -136,7 +136,6 @@ const breakdown = DIRECTORY_GROUPS.filter((group) => group.scored).map((group) =
 
   @media (prefers-color-scheme: light) {
     .card {
-      background: var(--surface);
       color: var(--ink);
       .award { color: #805910; }
       .setup, dt { color: var(--ink-2); }

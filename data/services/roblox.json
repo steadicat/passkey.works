@@ -10,7 +10,7 @@
     "gaming"
   ],
   "regions": [],
-  "summary": "A FIDO2 key can sign in to Roblox on desktop. Enhanced Protection can require a key even after you enter a password or email code. Players have reported trouble using the same key on mobile.",
+  "summary": "FIDO2 sign-in works in desktop Chrome. Enhanced Protection can require a key after password or email-code entry. Mobile sign-in failures are reported.",
   "passkeyMode": "both",
   "reviewed": true,
   "lastChecked": "2026-11-28",
@@ -31,24 +31,25 @@
     "web": {
       "value": "yes",
       "evidence": "reported",
-      "note": "A player signed in with a YubiKey on desktop Chrome. Safari on the same Mac could not find the credential.",
+      "note": "The YubiKey worked in desktop Chrome. Safari on the same Mac could not find its credential.",
       "sources": [
         "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
       ],
       "checked": "2026-11-28"
     },
     "mobile-web": {
-      "value": "unknown",
-      "note": "One player reported that the iPhone browser prompted for a YubiKey, then failed to find the credential that worked on desktop.",
+      "value": "no",
+      "note": "The iPhone browser prompted for the YubiKey but could not find its credential. The same key worked on desktop.",
       "sources": [
         "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
       ],
-      "checked": "2026-11-28"
+      "checked": "2026-11-28",
+      "evidence": "reported"
     },
     "ios-app": {
       "value": "partial",
       "evidence": "inferred",
-      "note": "Roblox supports physical keys as a second factor in its iOS app. With Enhanced Protection on, players reported seeing only a QR code, including on iOS 26.3.1.",
+      "note": "The iOS app supports physical keys for two-step verification. With Enhanced Protection on, iOS 26.3.1 offered only a QR code.",
       "sources": [
         "https://devforum.roblox.com/t/2fa-via-security-key-now-available-on-the-roblox-ios-app/2185016",
         "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
@@ -58,7 +59,7 @@
     "android-app": {
       "value": "partial",
       "evidence": "inferred",
-      "note": "Roblox supports USB-C and NFC keys for Android two-step verification. A player reported the same mobile sign-in problem on Android as on iOS with Enhanced Protection.",
+      "note": "Android supports USB-C and NFC security keys for two-step verification. Enhanced Protection also has a reported hardware-key sign-in failure on Android.",
       "sources": [
         "https://devforum.roblox.com/t/2fa-via-hardware-security-keys-available-on-android/4260011",
         "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
@@ -78,7 +79,7 @@
     "three-plus-keys": {
       "value": "yes",
       "evidence": "reported",
-      "note": "For ordinary security-key two-step verification, a player reports a five-key limit. Roblox documents registering additional keys and selecting one at sign-in. The passwordless passkey limit is unverified.",
+      "note": "Standard security-key two-step verification has a reported five-key limit. Each registered key can complete verification. The passwordless passkey limit is unverified.",
       "sources": [
         "https://devforum.roblox.com/t/2fa-via-security-keys-now-available-on-web-browsers/2006801/48",
         "https://devforum.roblox.com/t/2fa-via-security-keys-now-available-on-web-browsers/2006801"
@@ -107,7 +108,7 @@
     "key-option-always-shown": {
       "value": "no",
       "evidence": "reported",
-      "note": "Multiple players with Enhanced Protection saw only the QR-code option in the iOS app, even though their physical keys were enrolled.",
+      "note": "With physical keys enrolled and Enhanced Protection on, the iOS app offered only a QR code.",
       "sources": [
         "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
       ],
@@ -218,7 +219,7 @@
     }
   },
   "signIn": {},
-  "notes": "Enhanced Protection is optional. Users who enroll a physical key only for ordinary two-step verification must keep an authenticator app as a backup.",
+  "notes": "Enhanced Protection is optional. Standard security-key two-step verification requires an authenticator app as a backup.",
   "imported": [
     {
       "from": "2fa-directory",

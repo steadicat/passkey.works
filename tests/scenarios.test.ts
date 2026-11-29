@@ -51,9 +51,13 @@ describe('scenarios', () => {
     expect(run('new-computer', { 'no-password-new-device': 'yes', 'no-extra-step': 'yes', web: 'na' })).toBe('fail');
   });
 
-  it('primary key lost accepts two keys', () => {
-    expect(run('primary-key-lost', { 'three-plus-keys': 'partial', 'remove-one-key': 'yes' })).toBe('pass');
-    expect(run('primary-key-lost', { 'three-plus-keys': 'no', 'remove-one-key': 'yes' })).toBe('fail');
+  it('primary key lost needs a spare, individual removal, and a working sign-in path', () => {
+    const spare = { 'three-plus-keys': 'partial', 'remove-one-key': 'yes' } as const;
+    expect(run('primary-key-lost', spare)).toBe('unknown');
+    expect(run('primary-key-lost', { ...spare, web: 'yes' })).toBe('pass');
+    expect(run('primary-key-lost', { ...spare, 'ios-app': 'partial' })).toBe('pass');
+    expect(run('primary-key-lost', { ...spare, 'three-plus-keys': 'no', web: 'yes' })).toBe('fail');
+    expect(run('primary-key-lost', { ...spare, web: 'no', 'mobile-web': 'no', 'ios-app': 'no', 'android-app': 'no' })).toBe('fail');
   });
 
   it('all keys destroyed needs recovery that is both possible and safe', () => {

@@ -121,8 +121,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #14161b;
-    --surface: #1d2027;
-    --surface-2: #282c35;
+    --surface: #22262e;
+    --surface-2: #2c313b;
     --ink: #edf0f5;
     --ink-2: #bdc3ce;
     --ink-3: #959dab;

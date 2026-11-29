@@ -155,7 +155,7 @@
         },
         "three-plus-keys": {
           "$ref": "#/$defs/criterionValue",
-          "description": "Spare hardware key: At least three physical keys can be enrolled at the same time, and any one of them can sign in. Two keys earns partial credit."
+          "description": "Spare hardware key: At least three distinct physical keys can be enrolled on the same account at the same time. Two keys earn partial credit."
         },
         "name-each-key": {
           "$ref": "#/$defs/criterionValue",
@@ -239,7 +239,7 @@
         },
         "no-password-security-changes": {
           "$ref": "#/$defs/criterionValue",
-          "description": "No password for security changes: Adding or removing keys, or changing email, phone, or recovery settings, asks you to confirm with the key, and the key alone is enough. No password or code is demanded."
+          "description": "No password for security changes: You can use the physical key to authorize adding or removing keys and changing email, phone, or recovery settings without an account password or another sign-in factor. A site can still verify a new email address or phone number."
         },
         "session-review": {
           "$ref": "#/$defs/criterionValue",

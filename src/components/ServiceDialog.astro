@@ -70,6 +70,9 @@ const { entry } = Astro.props;
   }
   .close:hover { background: var(--surface-2); }
   .loading { padding: 1rem 3.5rem 1rem 0; }
+  @media (prefers-color-scheme: dark) {
+    .service-dialog { background: color-mix(in srgb, var(--bg) 55%, var(--surface)); }
+  }
   @media (max-width: 520px) {
     .service-dialog { width: calc(100% - 1rem); }
     .scroll :global(.card.detail) { padding: 3.5rem var(--inset) var(--inset); }

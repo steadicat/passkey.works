@@ -17,7 +17,7 @@ Each service has a record in `data/services/`. Use the criterion definitions on 
 
 Use **Unknown** when the available evidence doesn’t settle a criterion. Add source URLs to the findings they support and update `lastChecked` when you review an entry. The site calculates percentages and Gold eligibility from the recorded results.
 
-Check each observation against the related criteria. For example, if a returning user can enroll a physical key but cannot select it at login, record both the enrollment result and the failed passwordless sign-in. Label conclusions about untested devices or dependent criteria as **Inferred** and explain which observation supports them.
+Check each observation against the related criteria. Record enrollment and sign-in outcomes separately. Write the platform, key type, and result directly. Label deductions about untested devices or related criteria as **Inferred** and give the supporting fact.
 
 ## Running the site locally
 

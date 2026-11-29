@@ -12,7 +12,7 @@
   "regions": [
     "us"
   ],
-  "summary": "A desktop user enrolled and named three or more USB-C keys. On returning to the web login, they could not select a key to sign in without their password.",
+  "summary": "Desktop enrollment supports at least three USB-C keys and custom names. Desktop web sign-in offered no physical-key prompt.",
   "passkeyMode": "passwordless",
   "reviewed": true,
   "lastChecked": "2026-11-28",
@@ -24,7 +24,7 @@
     "no-password-familiar": {
       "value": "no",
       "evidence": "tested",
-      "note": "After enrolling USB-C keys on desktop, the contributor returned to the Amex web login. It never offered their key, so they could not sign in with it.",
+      "note": "The familiar desktop browser offered no USB-C key option at sign-in.",
       "sources": [
         "https://www.americanexpress.com/en-us/account/login"
       ],
@@ -33,7 +33,7 @@
     "no-extra-step": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The desktop login never reached a USB-C key prompt. The key therefore could not complete sign-in on its own. No challenge after a key was observed.",
+      "note": "Desktop sign-in required the password. No physical-key prompt appeared.",
       "sources": [
         "https://www.americanexpress.com/en-us/account/login"
       ],
@@ -42,7 +42,7 @@
     "web": {
       "value": "no",
       "evidence": "tested",
-      "note": "The tested desktop browser enrolled USB-C keys but did not offer one at login, even after the contributor entered their User ID and password. Other browsers remain untested.",
+      "note": "Desktop USB-C enrollment succeeded. Web sign-in offered no key prompt before or after password entry.",
       "sources": [
         "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
       ],
@@ -67,9 +67,9 @@
       "checked": "2026-11-28"
     },
     "three-plus-keys": {
-      "value": "unknown",
+      "value": "yes",
       "evidence": "tested",
-      "note": "The contributor enrolled at least three USB-C keys on desktop. The login form did not offer a way to try them.",
+      "note": "At least three distinct USB-C keys enrolled on the same account.",
       "sources": [],
       "checked": "2026-11-28",
       "detail": "3+ physical keys enrolled"
@@ -77,7 +77,7 @@
     "name-each-key": {
       "value": "yes",
       "evidence": "tested",
-      "note": "The contributor could name the USB-C keys during desktop setup. Amex also documents renaming saved passkeys.",
+      "note": "Desktop setup accepts a custom name for each USB-C key. Account settings support renaming.",
       "sources": [
         "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
       ],
@@ -86,7 +86,7 @@
     "automatic-key-name": {
       "value": "no",
       "evidence": "tested",
-      "note": "During desktop enrollment, Amex did not supply names for the contributor’s USB-C keys.",
+      "note": "Desktop setup supplied no automatic name for the USB-C keys.",
       "sources": [],
       "checked": "2026-11-28"
     },
@@ -102,7 +102,7 @@
     "key-option-easy": {
       "value": "no",
       "evidence": "tested",
-      "note": "The public U.S. Cards and Banking login showed no dedicated passkey button. The User ID field has the browser’s passkey-autofill hint, but the contributor could not find a way to select their USB-C key.",
+      "note": "The User ID field supports passkey autofill. The tested desktop form had no visible passkey button or USB-C key option.",
       "sources": [
         "https://www.americanexpress.com/en-us/account/login"
       ],
@@ -111,14 +111,14 @@
     "key-option-always-shown": {
       "value": "no",
       "evidence": "tested",
-      "note": "After enrolling USB-C keys, the contributor saw no key option during desktop web login, even after entering their User ID and password.",
+      "note": "No USB-C key option appeared on the desktop login form, including after password entry.",
       "sources": [],
       "checked": "2026-11-28"
     },
     "usernameless": {
       "value": "no",
       "evidence": "tested",
-      "note": "On the tested desktop login, the contributor could not start sign-in with an enrolled USB-C key before entering their User ID.",
+      "note": "The desktop login offered no physical-key option before User ID entry.",
       "sources": [
         "https://www.americanexpress.com/en-us/account/login"
       ],
@@ -126,7 +126,7 @@
     },
     "password-off": {
       "value": "unknown",
-      "note": "Enrolling a passkey leaves password sign-in available. Amex does not say whether a separate setting can disable it.",
+      "note": "Password sign-in stays available after passkey enrollment. A setting to disable it is undocumented.",
       "sources": [
         "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
       ],
@@ -135,7 +135,7 @@
     "recovery-all-keys-lost": {
       "value": "yes",
       "evidence": "inferred",
-      "note": "Amex keeps password access available after enrollment and provides a credential-recovery flow. These give a cardmember a way back after losing the keys.",
+      "note": "Password sign-in and online credential recovery remain available after passkey enrollment.",
       "sources": [
         "https://www.americanexpress.com/us/customer-service/faq.passkeys.html",
         "https://www.americanexpress.com/us/customer-service/faq.online-mobile-user-id-password.html"
@@ -148,7 +148,7 @@
       "hardware": {
         "outcome": "not-offered",
         "evidence": "tested",
-        "note": "The contributor returned to the web login after enrolling USB-C keys. Entering the User ID and password also produced no physical-key prompt.",
+        "note": "No USB-C key prompt appeared before or after User ID and password entry.",
         "sources": [
           "https://www.americanexpress.com/en-us/account/login"
         ],
@@ -156,6 +156,6 @@
       }
     }
   },
-  "notes": "This review covers U.S. cardmember account sign-in. Amex SafeKey at checkout is a separate feature.",
+  "notes": "U.S. cardmember accounts. Amex SafeKey applies to checkout.",
   "imported": []
 }

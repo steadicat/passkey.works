@@ -114,7 +114,7 @@ export const CRITERIA = [
     scored: true,
     label: 'Spare hardware key',
     definition:
-      'At least three physical keys can be enrolled at the same time, and any one of them can sign in. Two keys earns partial credit.',
+      'At least three distinct physical keys can be enrolled on the same account at the same time. Two keys earn partial credit.',
     detailHint: 'The maximum number of keys, e.g. "Up to 5 keys".',
   }),
   c({

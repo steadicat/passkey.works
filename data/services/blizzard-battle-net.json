@@ -11,7 +11,7 @@
     "gaming"
   ],
   "regions": [],
-  "summary": "Battle.net offers passwordless sign-in. One player registered two YubiKeys, both displayed as “Unknown”, and found no way to name them.",
+  "summary": "Two YubiKeys enrolled on one account. Both had the label “Unknown” and no rename option.",
   "passkeyMode": "passwordless",
   "reviewed": true,
   "lastChecked": "2026-11-28",
@@ -22,7 +22,7 @@
   "criteria": {
     "no-password-familiar": {
       "value": "unknown",
-      "note": "Blizzard documents passwordless sign-in. Players confirm enrolling YubiKeys, but these reports do not describe signing in with one on a familiar device.",
+      "note": "Blizzard documents passwordless sign-in. Familiar-device sign-in with an enrolled YubiKey is unverified.",
       "sources": [
         "https://news.blizzard.com/en-us/article/24240392/passkeys-and-one-time-passcodesfaster-and-safer-ways-to-log-in",
         "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891"
@@ -31,7 +31,7 @@
     },
     "web": {
       "value": "unknown",
-      "note": "Blizzard supports passkeys on its websites. The hardware-key reports describe registration in account settings and leave browser sign-in unverified.",
+      "note": "Web enrollment supports YubiKeys. Completed web sign-in with a physical key is unverified.",
       "sources": [
         "https://news.blizzard.com/en-us/article/24240392/passkeys-and-one-time-passcodesfaster-and-safer-ways-to-log-in",
         "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891",
@@ -40,8 +40,9 @@
       "checked": "2026-11-28"
     },
     "three-plus-keys": {
-      "value": "unknown",
-      "note": "A player registered a YubiKey 5C NFC and a 5C Nano. A third distinct key and sign-in with each remain unverified.",
+      "value": "partial",
+      "evidence": "reported",
+      "note": "A YubiKey 5C NFC and a 5C Nano enrolled on the same account. A third key and sign-in with each are unverified.",
       "sources": [
         "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891",
         "https://us.forums.blizzard.com/en/blizzard/t/fido2-passkey-overwritten-without-warning-on-usb-key-more/56345"
@@ -52,7 +53,7 @@
     "name-each-key": {
       "value": "no",
       "evidence": "reported",
-      "note": "Players could not give their YubiKeys distinct names in Battle.net account settings.",
+      "note": "Account settings offered no custom names for the enrolled YubiKeys.",
       "sources": [
         "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891",
         "https://us.forums.blizzard.com/en/blizzard/t/fido2-passkey-overwritten-without-warning-on-usb-key-more/56345"
@@ -71,7 +72,7 @@
     "password-off": {
       "value": "no",
       "evidence": "reported",
-      "note": "A player with two registered YubiKeys reported that the account password could not be removed.",
+      "note": "Account settings offered no password removal option with two YubiKeys enrolled.",
       "sources": [
         "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891"
       ],
@@ -106,7 +107,7 @@
     }
   },
   "signIn": {},
-  "notes": "One player enrolled the same USB key twice. The second registration replaced the credential on the key, while both entries remained in account settings.",
+  "notes": "Registering the same USB key twice replaced its stored credential and left two entries in account settings.",
   "imported": [
     {
       "from": "2fa-directory",
