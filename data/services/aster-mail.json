@@ -1,0 +1,175 @@
+{
+  "$schema": "../schema.json",
+  "name": "Aster Mail",
+  "slug": "aster-mail",
+  "url": "https://astermail.org",
+  "domains": [
+    "astermail.org"
+  ],
+  "categories": [
+    "email"
+  ],
+  "regions": [],
+  "summary": "Aster’s web settings let you add a physical key as a second factor after your password. An offline recovery code can restore your encrypted mail as well as your account.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-11-28",
+  "docs": {
+    "passkeys": "https://help.astermail.org/articles/security-encryption/password-and-passkeys",
+    "recovery": "https://help.astermail.org/articles/security-encryption/recover-your-account"
+  },
+  "criteria": {
+    "no-password-familiar": {
+      "value": "unknown",
+      "note": "Keys enrolled with Add security key follow the password. The separate passkey flow can offer an external authenticator on a desktop without a built-in one. Passwordless sign-in with a physical key there is unverified.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/password-and-passkeys",
+        "https://github.com/Aster-Privacy/Aster-Mail/blob/b44dfc0c7d073e4ecd694709963d0dffaea5cfee/src/services/api/passkeys.ts"
+      ],
+      "checked": "2026-11-28"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Aster instructs users to enter the password to unlock the vault on first passkey use on a device. A key enrolled as a second factor also follows the password.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/password-and-passkeys"
+      ],
+      "checked": "2026-11-28"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The web app accepts an enrolled hardware security key as the second sign-in factor.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/password-and-passkeys",
+        "https://help.astermail.org/articles/settings/security-settings"
+      ],
+      "checked": "2026-11-28"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Add passkey enrolls a sign-in credential. Add security key enrolls a second factor for password sign-in.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/password-and-passkeys"
+      ],
+      "checked": "2026-11-28"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Rename is available for individual entries in security settings.",
+      "sources": [
+        "https://help.astermail.org/articles/settings/security-settings"
+      ],
+      "checked": "2026-11-28"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "For a physical second factor, the web client supplies a generic security-key label when no name is entered.",
+      "sources": [
+        "https://github.com/Aster-Privacy/Aster-Mail/blob/b44dfc0c7d073e4ecd694709963d0dffaea5cfee/src/services/api/passkeys.ts"
+      ],
+      "checked": "2026-11-28"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each credential has its own Delete action.",
+      "sources": [
+        "https://help.astermail.org/articles/settings/security-settings"
+      ],
+      "checked": "2026-11-28"
+    },
+    "username-first": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The security-key flow discourages storing a discoverable credential and supplies the enrolled credential IDs to the browser after account identification. A non-discoverable key can serve as the second factor.",
+      "sources": [
+        "https://github.com/Aster-Privacy/Aster-Mail/blob/b44dfc0c7d073e4ecd694709963d0dffaea5cfee/src/services/api/passkeys.ts",
+        "https://github.com/Aster-Privacy/Aster-Mail/blob/b44dfc0c7d073e4ecd694709963d0dffaea5cfee/src/services/api/webauthn.ts",
+        "https://help.astermail.org/articles/getting-started/sign-in"
+      ],
+      "checked": "2026-11-28"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The authenticator-app setting can be switched off using the password and a current app or backup code.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/two-factor-authentication"
+      ],
+      "checked": "2026-11-28"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Deleting the last second factor requires the password.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/password-and-passkeys"
+      ],
+      "checked": "2026-11-28"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Browsers and Devices lists active sessions and can sign out an individual browser or app.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/manage-devices-and-sessions"
+      ],
+      "checked": "2026-11-28"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "An offline recovery code or a legacy recovery phrase restores access to the account and encrypted mailbox.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/recover-your-account"
+      ],
+      "checked": "2026-11-28"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Six single-use account recovery codes can be printed. The ten backup codes issued for authenticator 2FA each replace one sign-in code.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/recover-your-account",
+        "https://help.astermail.org/articles/security-encryption/two-factor-authentication"
+      ],
+      "checked": "2026-11-28"
+    },
+    "human-recovery": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Support can release an address for a new account. It cannot reset the password or restore the existing encrypted mailbox.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/recover-your-account"
+      ],
+      "checked": "2026-11-28"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Registration, sign-in and recovery instructions use credentials and recovery codes or email. None of those steps requires a secret answer.",
+      "sources": [
+        "https://help.astermail.org/articles/getting-started/create-account",
+        "https://help.astermail.org/articles/getting-started/sign-in",
+        "https://help.astermail.org/articles/security-encryption/recover-your-account"
+      ],
+      "checked": "2026-11-28"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "With a recovery email configured, its reset link restores control of the address without a waiting period. Previously encrypted mail stays locked.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/recover-your-account"
+      ],
+      "checked": "2026-11-28"
+    }
+  },
+  "signIn": {},
+  "imported": []
+}

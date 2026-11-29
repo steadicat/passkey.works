@@ -10,14 +10,215 @@
     "gaming"
   ],
   "regions": [],
+  "summary": "A FIDO2 key can sign in to Roblox on desktop. Enhanced Protection can require a key even after you enter a password or email code. Players have reported trouble using the same key on mobile.",
   "passkeyMode": "both",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-11-28",
   "docs": {
-    "passkeys": "https://en.help.roblox.com/hc/articles/20669991483156"
+    "passkeys": "https://en.help.roblox.com/hc/en-us/articles/20669991483156-Logging-in-with-a-Passkey",
+    "recovery": "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security"
   },
-  "criteria": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Roblox lists FIDO2 keys as supported passkeys. Signing in with a passkey replaces the password and satisfies ordinary two-step verification.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/20669991483156-Logging-in-with-a-Passkey"
+      ],
+      "checked": "2026-11-28"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "A player signed in with a YubiKey on desktop Chrome. Safari on the same Mac could not find the credential.",
+      "sources": [
+        "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
+      ],
+      "checked": "2026-11-28"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "note": "One player reported that the iPhone browser prompted for a YubiKey, then failed to find the credential that worked on desktop.",
+      "sources": [
+        "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
+      ],
+      "checked": "2026-11-28"
+    },
+    "ios-app": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "Roblox supports physical keys as a second factor in its iOS app. With Enhanced Protection on, players reported seeing only a QR code, including on iOS 26.3.1.",
+      "sources": [
+        "https://devforum.roblox.com/t/2fa-via-security-key-now-available-on-the-roblox-ios-app/2185016",
+        "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
+      ],
+      "checked": "2026-11-28"
+    },
+    "android-app": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "Roblox supports USB-C and NFC keys for Android two-step verification. A player reported the same mobile sign-in problem on Android as on iOS with Enhanced Protection.",
+      "sources": [
+        "https://devforum.roblox.com/t/2fa-via-hardware-security-keys-available-on-android/4260011",
+        "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
+      ],
+      "checked": "2026-11-28"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Account Info offers passkeys for sign-in. Security settings offer keys as a second step after a password.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/20669991483156-Logging-in-with-a-Passkey",
+        "https://devforum.roblox.com/t/2fa-via-security-keys-now-available-on-web-browsers/2006801"
+      ],
+      "checked": "2026-11-28"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "For ordinary security-key two-step verification, a player reports a five-key limit. Roblox documents registering additional keys and selecting one at sign-in. The passwordless passkey limit is unverified.",
+      "sources": [
+        "https://devforum.roblox.com/t/2fa-via-security-keys-now-available-on-web-browsers/2006801/48",
+        "https://devforum.roblox.com/t/2fa-via-security-keys-now-available-on-web-browsers/2006801"
+      ],
+      "checked": "2026-11-28",
+      "detail": "Up to 5 keys for 2FA"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Roblox prompts for a nickname when adding each physical key for two-step verification. Custom naming for passwordless passkeys is unverified.",
+      "sources": [
+        "https://devforum.roblox.com/t/2fa-via-security-keys-now-available-on-web-browsers/2006801"
+      ],
+      "checked": "2026-11-28"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The passkey manager in Account Info has a delete action for each saved passkey.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/20669991483156-Logging-in-with-a-Passkey"
+      ],
+      "checked": "2026-11-28"
+    },
+    "key-option-always-shown": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Multiple players with Enhanced Protection saw only the QR-code option in the iOS app, even though their physical keys were enrolled.",
+      "sources": [
+        "https://devforum.roblox.com/t/no-option-for-hardware-keys-during-login-for-mobile/4602463"
+      ],
+      "checked": "2026-11-28"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Enhanced Protection requires a key challenge even after a password or email code. Keeping only physical keys registered makes one necessary on a new device.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security"
+      ],
+      "checked": "2026-11-28"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A successful passkey sign-in satisfies ordinary two-step verification. Enhanced Protection also disables authenticator-app challenges.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/20669991483156-Logging-in-with-a-Passkey",
+        "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security"
+      ],
+      "checked": "2026-11-28"
+    },
+    "totp-no-fallback": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "Ordinary security-key two-step verification keeps the authenticator app as a fallback. Passwordless passkeys can be enrolled without setting up an authenticator app.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/212459863-Add-2-Step-Verification-to-Your-Account",
+        "https://en.help.roblox.com/hc/en-us/articles/20669991483156-Logging-in-with-a-Passkey"
+      ],
+      "checked": "2026-11-28"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Enhanced Protection disables authenticator-app codes for sign-in challenges.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security"
+      ],
+      "checked": "2026-11-28"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Enhanced Protection accepts saved backup codes in place of a recovery phone. An account can meet the recovery requirements without a phone number.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security"
+      ],
+      "checked": "2026-11-28"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Under Enhanced Protection, entering a sign-in code from email still triggers a key challenge.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security"
+      ],
+      "checked": "2026-11-28"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Roblox can ask for a password or an emailed code when adding or deleting a passkey.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/20669991483156-Logging-in-with-a-Passkey"
+      ],
+      "checked": "2026-11-28"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The session list shows logged-in devices and lets you sign out a selected session.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/14482664311060-Session-Management"
+      ],
+      "checked": "2026-11-28"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Enhanced Protection has a recovery process if every passkey is lost. It requires two separate proofs of account ownership.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security",
+        "https://en.help.roblox.com/hc/en-us/articles/212459863-Add-2-Step-Verification-to-Your-Account"
+      ],
+      "checked": "2026-11-28"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Roblox issues single-use backup codes that can be saved offline and used for recovery.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/212459863-Add-2-Step-Verification-to-Your-Account"
+      ],
+      "checked": "2026-11-28"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Enhanced Protection requires two recovery challenges. Control of an email address or phone number alone is insufficient.",
+      "sources": [
+        "https://en.help.roblox.com/hc/en-us/articles/46893852740500-Enhanced-Protection-Phishing-Resistant-Account-Security",
+        "https://en.help.roblox.com/hc/en-us/articles/212459863-Add-2-Step-Verification-to-Your-Account"
+      ],
+      "checked": "2026-11-28"
+    }
+  },
   "signIn": {},
-  "notes": "Security keys are currently only supported in web browsers and requires TOTP 2FA to be setup.",
+  "notes": "Enhanced Protection is optional. Users who enroll a physical key only for ordinary two-step verification must keep an authenticator app as a backup.",
   "imported": [
     {
       "from": "2fa-directory",

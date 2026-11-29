@@ -1,8 +1,8 @@
 {
   "$schema": "../schema.json",
-  "name": "Blizzard/Battle.net",
+  "name": "Battle.net",
   "slug": "blizzard-battle-net",
-  "url": "https://blizzard.com",
+  "url": "https://account.battle.net/overview",
   "domains": [
     "blizzard.com",
     "battle.net"
@@ -11,13 +11,102 @@
     "gaming"
   ],
   "regions": [],
+  "summary": "Battle.net offers passwordless sign-in. One player registered two YubiKeys, both displayed as “Unknown”, and found no way to name them.",
   "passkeyMode": "passwordless",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-11-28",
   "docs": {
-    "passkeys": "https://support.blizzard.com/help/article/380922"
+    "passkeys": "https://news.blizzard.com/en-us/article/24240392/passkeys-and-one-time-passcodesfaster-and-safer-ways-to-log-in",
+    "recovery": "https://account.battle.net/recovery/en/"
   },
-  "criteria": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "unknown",
+      "note": "Blizzard documents passwordless sign-in. Players confirm enrolling YubiKeys, but these reports do not describe signing in with one on a familiar device.",
+      "sources": [
+        "https://news.blizzard.com/en-us/article/24240392/passkeys-and-one-time-passcodesfaster-and-safer-ways-to-log-in",
+        "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891"
+      ],
+      "checked": "2026-11-28"
+    },
+    "web": {
+      "value": "unknown",
+      "note": "Blizzard supports passkeys on its websites. The hardware-key reports describe registration in account settings and leave browser sign-in unverified.",
+      "sources": [
+        "https://news.blizzard.com/en-us/article/24240392/passkeys-and-one-time-passcodesfaster-and-safer-ways-to-log-in",
+        "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891",
+        "https://us.forums.blizzard.com/en/blizzard/t/fido2-passkey-overwritten-without-warning-on-usb-key-more/56345"
+      ],
+      "checked": "2026-11-28"
+    },
+    "three-plus-keys": {
+      "value": "unknown",
+      "note": "A player registered a YubiKey 5C NFC and a 5C Nano. A third distinct key and sign-in with each remain unverified.",
+      "sources": [
+        "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891",
+        "https://us.forums.blizzard.com/en/blizzard/t/fido2-passkey-overwritten-without-warning-on-usb-key-more/56345"
+      ],
+      "checked": "2026-11-28",
+      "detail": "2 physical keys enrolled"
+    },
+    "name-each-key": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Players could not give their YubiKeys distinct names in Battle.net account settings.",
+      "sources": [
+        "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891",
+        "https://us.forums.blizzard.com/en/blizzard/t/fido2-passkey-overwritten-without-warning-on-usb-key-more/56345"
+      ],
+      "checked": "2026-11-28"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "The 5C NFC and 5C Nano both appeared as “Unknown”.",
+      "sources": [
+        "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891"
+      ],
+      "checked": "2026-11-28"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "A player with two registered YubiKeys reported that the account password could not be removed.",
+      "sources": [
+        "https://us.forums.blizzard.com/en/blizzard/t/improve-support-for-passkeys-and-allow-us-to-remove-password/59891"
+      ],
+      "checked": "2026-11-28"
+    },
+    "email-not-shortcut": {
+      "value": "unknown",
+      "note": "Blizzard offers an email code when the passkey is unavailable. Its instructions do not say whether the code can be disabled.",
+      "sources": [
+        "https://news.blizzard.com/en-us/article/24240392/passkeys-and-one-time-passcodesfaster-and-safer-ways-to-log-in"
+      ],
+      "checked": "2026-11-28"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Battle.net provides an account recovery option to remove the Battle.net Authenticator.",
+      "sources": [
+        "https://account.battle.net/recovery/en/"
+      ],
+      "checked": "2026-11-28"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Blizzard offers a sign-in code sent to the account email when a passkey is unavailable on a different device. An enrolled Authenticator may still be needed.",
+      "sources": [
+        "https://news.blizzard.com/en-us/article/24240392/passkeys-and-one-time-passcodesfaster-and-safer-ways-to-log-in",
+        "https://account.battle.net/recovery/en/"
+      ],
+      "checked": "2026-11-28"
+    }
+  },
   "signIn": {},
+  "notes": "One player enrolled the same USB key twice. The second registration replaced the credential on the key, while both entries remained in account settings.",
   "imported": [
     {
       "from": "2fa-directory",

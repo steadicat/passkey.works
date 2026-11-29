@@ -12,13 +12,92 @@
   "regions": [
     "us"
   ],
+  "summary": "The web login form offers passkey sign-in. You create the passkey in the iOS app, where setup offers software passkeys only.",
   "passkeyMode": "passwordless",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-11-28",
   "docs": {
-    "passkeys": "https://robinhood.com/us/en/support/articles/passkeys/"
+    "passkeys": "https://robinhood.com/us/en/support/articles/passkeys/",
+    "recovery": "https://robinhood.com/us/en/support/articles/how-to-sign-in-to-robinhood-from-a-new-device/"
   },
-  "criteria": {},
-  "signIn": {},
+  "criteria": {
+    "web": {
+      "value": "unknown",
+      "evidence": "tested",
+      "note": "The contributor saw a passkey button on the web login form. Web account settings did not offer enrollment, and sign-in with a physical key is unverified.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-11-28"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The contributor found only software passkeys during iOS enrollment. Robinhood documents signing in with an iCloud Keychain passkey and offers no enrollment route for an external key.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-11-28"
+    },
+    "android-app": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Robinhood limits app passkey support to iOS.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-11-28"
+    },
+    "three-plus-keys": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Web enrollment is unavailable and the iOS setup offers only software passkeys, so these routes cannot register spare physical keys.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-11-28"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The documented enrollment flow is for an Apple passkey. The contributor found no way to register a physical key on the web or in the iOS app.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-11-28"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Under Security and privacy, choose a device to see its details or sign it out.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/360030597252/"
+      ],
+      "checked": "2026-11-28"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Robinhood offers password sign-in and alternative identity verification when you lose access to your old device.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/how-to-sign-in-to-robinhood-from-a-new-device/"
+      ],
+      "checked": "2026-11-28"
+    }
+  },
+  "signIn": {
+    "ios-app": {
+      "synced": {
+        "outcome": "works",
+        "evidence": "documented",
+        "note": "The Robinhood app prompts for an existing iCloud Keychain passkey when opened. Face ID or Touch ID approves sign-in.",
+        "sources": [
+          "https://robinhood.com/us/en/support/articles/passkeys/"
+        ],
+        "checked": "2026-11-28"
+      }
+    }
+  },
   "imported": [
     {
       "from": "2fa-directory",

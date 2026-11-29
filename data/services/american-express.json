@@ -1,0 +1,122 @@
+{
+  "$schema": "../schema.json",
+  "name": "American Express",
+  "slug": "american-express",
+  "url": "https://www.americanexpress.com",
+  "domains": [
+    "americanexpress.com"
+  ],
+  "categories": [
+    "banking"
+  ],
+  "regions": [
+    "us"
+  ],
+  "summary": "A desktop user enrolled and named three or more USB-C keys. The web login showed no passkey option, and sign-in with those keys remains unverified.",
+  "passkeyMode": "passwordless",
+  "reviewed": true,
+  "lastChecked": "2026-11-28",
+  "docs": {
+    "passkeys": "https://www.americanexpress.com/us/customer-service/faq.passkeys.html",
+    "recovery": "https://www.americanexpress.com/us/customer-service/faq.online-mobile-user-id-password.html"
+  },
+  "criteria": {
+    "web": {
+      "value": "unknown",
+      "evidence": "tested",
+      "note": "Desktop enrollment with USB-C keys succeeded. The contributor saw no passkey prompt at login, including after entering their User ID and password. A successful hardware-key sign-in remains unverified.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
+      ],
+      "checked": "2026-11-28"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Amex limits account passkeys to web browsers. The iOS app offers device biometrics.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
+      ],
+      "checked": "2026-11-28"
+    },
+    "android-app": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The U.S. Amex app does not support passkey sign-in on Android.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
+      ],
+      "checked": "2026-11-28"
+    },
+    "three-plus-keys": {
+      "value": "unknown",
+      "evidence": "tested",
+      "note": "The contributor enrolled at least three USB-C keys on desktop. The login form did not offer a way to try them.",
+      "sources": [],
+      "checked": "2026-11-28",
+      "detail": "3+ physical keys enrolled"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The contributor could name the USB-C keys during desktop setup. Amex also documents renaming saved passkeys.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
+      ],
+      "checked": "2026-11-28"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "During desktop enrollment, Amex did not supply names for the contributor’s USB-C keys.",
+      "sources": [],
+      "checked": "2026-11-28"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Account settings let you remove a selected passkey.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
+      ],
+      "checked": "2026-11-28"
+    },
+    "key-option-easy": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "The public U.S. Cards and Banking login showed no dedicated passkey button. The User ID field has the browser’s passkey-autofill hint, but the contributor could not find a way to select their USB-C key.",
+      "sources": [
+        "https://www.americanexpress.com/en-us/account/login"
+      ],
+      "checked": "2026-11-28"
+    },
+    "key-option-always-shown": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "After enrolling USB-C keys, the contributor saw no key option during desktop web login, even after entering their User ID and password.",
+      "sources": [],
+      "checked": "2026-11-28"
+    },
+    "password-off": {
+      "value": "unknown",
+      "note": "Enrolling a passkey leaves password sign-in available. Amex does not say whether a separate setting can disable it.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
+      ],
+      "checked": "2026-11-28"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Amex keeps password access available after enrollment and provides a credential-recovery flow. These give a cardmember a way back after losing the keys.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html",
+        "https://www.americanexpress.com/us/customer-service/faq.online-mobile-user-id-password.html"
+      ],
+      "checked": "2026-11-28"
+    }
+  },
+  "signIn": {},
+  "notes": "This review covers U.S. cardmember account sign-in. Amex SafeKey at checkout is a separate feature.",
+  "imported": []
+}
