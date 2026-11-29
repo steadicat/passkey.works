@@ -40,9 +40,9 @@
       "checked": "2026-11-28"
     },
     "web": {
-      "value": "unknown",
+      "value": "no",
       "evidence": "tested",
-      "note": "Desktop enrollment with USB-C keys succeeded. The contributor saw no passkey prompt at login, including after entering their User ID and password. A successful hardware-key sign-in remains unverified.",
+      "note": "The tested desktop browser enrolled USB-C keys but did not offer one at login, even after the contributor entered their User ID and password. Other browsers remain untested.",
       "sources": [
         "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
       ],
@@ -115,6 +115,15 @@
       "sources": [],
       "checked": "2026-11-28"
     },
+    "usernameless": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "On the tested desktop login, the contributor could not start sign-in with an enrolled USB-C key before entering their User ID.",
+      "sources": [
+        "https://www.americanexpress.com/en-us/account/login"
+      ],
+      "checked": "2026-11-28"
+    },
     "password-off": {
       "value": "unknown",
       "note": "Enrolling a passkey leaves password sign-in available. Amex does not say whether a separate setting can disable it.",
@@ -134,7 +143,19 @@
       "checked": "2026-11-28"
     }
   },
-  "signIn": {},
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "not-offered",
+        "evidence": "tested",
+        "note": "The contributor returned to the web login after enrolling USB-C keys. Entering the User ID and password also produced no physical-key prompt.",
+        "sources": [
+          "https://www.americanexpress.com/en-us/account/login"
+        ],
+        "checked": "2026-11-28"
+      }
+    }
+  },
   "notes": "This review covers U.S. cardmember account sign-in. Amex SafeKey at checkout is a separate feature.",
   "imported": []
 }
