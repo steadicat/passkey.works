@@ -181,10 +181,13 @@ describe('validation', () => {
     expect(validateFiles([file('a', json)])).toEqual([]);
   });
 
-  it('accepts a sourced docsConflict warning and rejects an unsourced one', () => {
-    const conflict = { note: 'The FAQ says passwordless; the portal asks for a password.', evidence: 'documented' };
-    expect(validateFiles([file('a', { ...base, docsConflict: { ...conflict, sources: ['https://a.com/faq'] } })])).toEqual([]);
-    expect(validateFiles([file('a', { ...base, docsConflict: conflict })])[0]!.message).toMatch(/source/);
+  it('accepts conflicting sources in a criterion and rejects the old service-wide field', () => {
+    const finding = {
+      value: 'no', evidence: 'tested', note: 'Desktop login required a password. The FAQ describes passwordless sign-in.',
+      sources: ['https://a.com/faq', 'https://a.com/guide'],
+    };
+    expect(validateFiles([file('a', { ...base, criteria: { 'no-password-familiar': finding } })])).toEqual([]);
+    expect(validateFiles([file('a', { ...base, docsConflict: finding })])[0]!.message).toMatch(/docsConflict/);
   });
 
   it('serializes stably', () => {

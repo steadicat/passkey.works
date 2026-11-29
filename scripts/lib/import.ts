@@ -317,7 +317,6 @@ const KEY_ORDER = [
   'docs',
   'criteria',
   'signIn',
-  'docsConflict',
   'migration',
   'notes',
   'imported',

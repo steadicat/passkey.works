@@ -75,20 +75,6 @@ export const MatrixCell = z
   .strict()
   .superRefine((x, ctx) => claimRules(x.outcome !== 'untested', x, ctx));
 
-/**
- * A warning, not a criterion: evidence that the service's own pages contradict each other,
- * or contradict what a test showed. Shown on the site's page; never scored.
- */
-export const DocsConflict = z
-  .object({
-    note: z.string().min(1),
-    evidence: Evidence,
-    sources: z.array(httpUrl).default([]),
-    checked: checkedDate.optional(),
-  })
-  .strict()
-  .superRefine((x, ctx) => claimRules(true, x, ctx));
-
 export const MatrixRow = z
   .object({ hardware: MatrixCell.optional(), synced: MatrixCell.optional() })
   .strict();
@@ -130,7 +116,6 @@ export const ServiceBase = z
       .default({}),
     criteria: z.partialRecord(z.enum(CRITERION_IDS), CriterionValue).default({}),
     signIn: z.partialRecord(z.enum(ENVIRONMENT_IDS), MatrixRow).default({}),
-    docsConflict: DocsConflict.optional(),
     /** Markdown: the safe order of steps, waiting periods, limits, lockout risks. */
     migration: z.string().optional(),
     notes: z.string().optional(),

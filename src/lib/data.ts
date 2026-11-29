@@ -71,7 +71,6 @@ export function sourceIndex(e: ServiceData): Map<string, number> {
   for (const c of CRITERIA) for (const u of e.criteria[c.id]?.sources ?? []) add(u);
   for (const row of Object.values(e.signIn))
     for (const cell of [row?.hardware, row?.synced]) for (const u of cell?.sources ?? []) add(u);
-  for (const u of e.docsConflict?.sources ?? []) add(u);
   return new Map(urls.map((u, i) => [u, i + 1]));
 }
 

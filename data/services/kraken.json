@@ -22,9 +22,10 @@
     "no-password-familiar": {
       "value": "yes",
       "evidence": "documented",
-      "note": "With Passwordless sign-in on, Sign in with passkey needs no username or password; a security key works if it has its own PIN set.",
+      "note": "With passwordless sign-in enabled, a PIN-protected security key replaces the username and password. The August 2025 two-factor guide still lists a password as required.",
       "sources": [
-        "https://support.kraken.com/articles/passwordless-sign-in"
+        "https://support.kraken.com/articles/passwordless-sign-in",
+        "https://support.kraken.com/articles/360000426923-secure-your-account-with-two-factor-authentication-2fa-"
       ],
       "checked": "2026-11"
     },
@@ -125,9 +126,10 @@
     "remove-one-key": {
       "value": "yes",
       "evidence": "documented",
-      "note": "Any 2FA method can be removed from its three-dot menu, as long as one cross-device method stays enabled.",
+      "note": "Security settings allow individual key removal. One troubleshooting section requires keeping a cross-device passkey. Another also accepts an authenticator app as the remaining method.",
       "sources": [
-        "https://support.kraken.com/articles/how-to-enable-multiple-2fa"
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/passkey-troubleshooting-guide"
       ],
       "checked": "2026-11"
     },
@@ -282,7 +284,7 @@
     "safe-migration": {
       "value": "yes",
       "evidence": "documented",
-      "note": "Docs say to add the new method before removing the old; Kraken blocks removing the last cross-device method and states the Global Settings Lock delay.",
+      "note": "Register the replacement before removing the old method. A second cross-device passkey satisfies both documented removal rules. The Global Settings Lock can delay changes.",
       "sources": [
         "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
         "https://support.kraken.com/articles/passkey-troubleshooting-guide",
@@ -348,17 +350,7 @@
     }
   },
   "signIn": {},
-  "docsConflict": {
-    "note": "The Aug 2025 2FA page says sign-in needs a password plus 2FA, contradicting the passwordless page. Troubleshooting gives two rules for the method you must keep.",
-    "evidence": "documented",
-    "sources": [
-      "https://support.kraken.com/articles/360000426923-secure-your-account-with-two-factor-authentication-2fa-",
-      "https://support.kraken.com/articles/passwordless-sign-in",
-      "https://support.kraken.com/articles/passkey-troubleshooting-guide"
-    ],
-    "checked": "2026-11"
-  },
-  "migration": "- Turn on Passwordless sign-in (Settings > Security) *before* registering keys; passkeys created earlier stay 2FA-only.\n- Set a PIN on each security key; keys without a PIN can only be used as 2FA.\n- Register up to five passkeys. To re-register an existing key as passwordless, add another 2FA method first, because you can't delete the only one.\n- Set up a Master Key on a separate hardware key; it backs up Sign-in 2FA and is required to reset the password.\n- Remove the authenticator app last. Kraken requires at least one cross-device passkey or authenticator app to stay enabled.\n- The password can't be removed; it remains a way in that still requires 2FA.",
+  "migration": "- Turn on Passwordless sign-in (Settings > Security) *before* registering keys; passkeys created earlier stay 2FA-only.\n- Set a PIN on each security key; keys without a PIN can only be used as 2FA.\n- Register up to five passkeys. To re-register an existing key as passwordless, add another 2FA method first, because you can't delete the only one.\n- Set up a Master Key on a separate hardware key; it backs up Sign-in 2FA and is required to reset the password.\n- Keep a cross-device passkey enrolled before removing the authenticator app.\n- The password can't be removed; it remains a way in that still requires 2FA.",
   "imported": [
     {
       "from": "2fa-directory",

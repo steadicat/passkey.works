@@ -19,6 +19,8 @@ Use **Unknown** when the available evidence doesn’t settle a criterion. Add so
 
 Check each observation against the related criteria. Record enrollment and sign-in outcomes separately. Write the platform, key type, and result directly. Label deductions about untested devices or related criteria as **Inferred** and give the supporting fact.
 
+When sources disagree, describe the discrepancy in the affected criterion and cite both sources there.
+
 ## Running the site locally
 
 Use Node.js 22.12 or later. Run `npm ci`, then `npm run dev`. Check your changes with these commands before opening a pull request.

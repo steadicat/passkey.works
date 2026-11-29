@@ -3,9 +3,8 @@ import MeteorIcon from './MeteorIcon.astro';
 import CriteriaTable from './CriteriaTable.astro';
 import RankedServiceCard from './RankedServiceCard.astro';
 import ScenarioList from './ScenarioList.astro';
-import EvidenceBadge from './EvidenceBadge.astro';
 import { DIRECTORY_GROUPS } from '../lib/directory.ts';
-import { MODE_LABEL, formatDate, hostOf, miniMarkdown, sourceIndex, type Entry } from '../lib/data.ts';
+import { MODE_LABEL, formatDate, miniMarkdown, sourceIndex, type Entry } from '../lib/data.ts';
 import { PASSKEYINDEX, TWOFA, editUrl, contributingUrl } from '../lib/site.ts';
 
 interface Props { entry: Entry }
@@ -25,22 +24,6 @@ const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
     <a class="btn" href={editUrl(e.slug)} rel="noopener"><span class="cap-centered">Edit on GitHub</span><MeteorIcon name="arrow-up-right" /></a>
   </div>
   {e.lastChecked && <p class="tiny muted checked">Last checked {formatDate(e.lastChecked)}</p>}
-
-  {
-    e.docsConflict && (
-      <section class="conflict" role="note" aria-labelledby={`conflict-${e.slug}`}>
-        <h2 id={`conflict-${e.slug}`}>Conflicting documentation</h2>
-        <p>{e.docsConflict.note}</p>
-        <p class="small conflict-evidence">
-          <EvidenceBadge evidence={e.docsConflict.evidence} />
-          {e.docsConflict.sources.map((url) => {
-            const number = sources.get(url);
-            return <a class="source-ref" href={url} rel="noopener" aria-label={`Source ${number} on ${hostOf(url)}`}>[{number}]</a>;
-          })}
-        </p>
-      </section>
-    )
-  }
 
   {
     !e.reviewed && (
@@ -146,25 +129,6 @@ const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
   }
   .pad {
     padding: 14px 16px;
-  }
-  .conflict {
-    margin-top: 20px;
-    padding: 14px 16px;
-    display: grid;
-    gap: 6px;
-    border-radius: var(--radius);
-    background: var(--partial-bg);
-    border-left: 3px solid var(--partial);
-  }
-  .conflict h2 {
-    font-size: 15px;
-    color: var(--partial);
-  }
-  .conflict-evidence {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.6rem;
-    align-items: baseline;
   }
   .sources {
     margin: 0;

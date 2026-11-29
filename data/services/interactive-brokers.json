@@ -10,7 +10,7 @@
     "investing"
   ],
   "regions": [],
-  "summary": "IBKR Client Portal requires your username and password at every sign-in. A physical security key completes the second step.",
+  "summary": "Individual Client Portal sign-in requires a username and password. A physical security key completes the second step.",
   "passkeyMode": "mfa",
   "reviewed": true,
   "lastChecked": "2026-11-26",
@@ -22,9 +22,10 @@
     "no-password-familiar": {
       "value": "no",
       "evidence": "tested",
-      "note": "Client Portal requires your username and password before it offers the physical security key.",
+      "note": "The tested Client Portal requires a username and password before the physical-key prompt. The passkey FAQ describes passwordless sign-in.",
       "sources": [
-        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm",
+        "https://www.interactivebrokers.com/support/faq/content/activate-use-passkey-1529809028"
       ],
       "checked": "2026-11"
     },
@@ -202,15 +203,5 @@
       }
     }
   },
-  "docsConflict": {
-    "note": "The FAQ advertises passwordless sign-in. In Client Portal, the username and password are required before the physical key, just as the sign-in guide describes.",
-    "evidence": "tested",
-    "sources": [
-      "https://www.interactivebrokers.com/support/faq/content/activate-use-passkey-1529809028",
-      "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
-    ],
-    "checked": "2026-11"
-  },
-  "notes": "This review covers the individual Client Portal. The physical key is a second factor. IBKR’s FAQ describes passwordless sign-in, while its Client Portal guide shows the username and password prompt that appears before the key.",
   "imported": []
 }
