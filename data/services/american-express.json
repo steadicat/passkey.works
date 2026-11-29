@@ -12,7 +12,7 @@
   "regions": [
     "us"
   ],
-  "summary": "A desktop user enrolled and named three or more USB-C keys. The web login showed no passkey option, and sign-in with those keys remains unverified.",
+  "summary": "A desktop user enrolled and named three or more USB-C keys. On returning to the web login, they could not select a key to sign in without their password.",
   "passkeyMode": "passwordless",
   "reviewed": true,
   "lastChecked": "2026-11-28",
@@ -21,6 +21,24 @@
     "recovery": "https://www.americanexpress.com/us/customer-service/faq.online-mobile-user-id-password.html"
   },
   "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "tested",
+      "note": "After enrolling USB-C keys on desktop, the contributor returned to the Amex web login. It never offered their key, so they could not sign in with it.",
+      "sources": [
+        "https://www.americanexpress.com/en-us/account/login"
+      ],
+      "checked": "2026-11-28"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The desktop login never reached a USB-C key prompt. The key therefore could not complete sign-in on its own. No challenge after a key was observed.",
+      "sources": [
+        "https://www.americanexpress.com/en-us/account/login"
+      ],
+      "checked": "2026-11-28"
+    },
     "web": {
       "value": "unknown",
       "evidence": "tested",
