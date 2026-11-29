@@ -23,7 +23,15 @@ npm run build
 
 ## Contribute a finding
 
-Each service has a record in [data/services](data/services). If you find a missing or outdated result, use **Suggest an update** on its scorecard. Include the security key you used, the device or browser, and what happened. [Contributor guide](CONTRIBUTING.md)
+Each service has a record in [data/services](data/services). [Submit a site](https://passkey.works/submit) to suggest a new listing, or choose **Submit an edit** on a scorecard to correct it. The site posts your report as a public GitHub issue. Anyone can submit without signing in. [Contributor guide](CONTRIBUTING.md)
+
+### Configure the submission forms
+
+The Cloudflare Pages Function at `/api/submissions` uses a server-side `GITHUB_ISSUES_TOKEN`. Use a fine-grained token scoped to `steadicat/passkey.works` with **Issues** read and write access. Issues appear under the token owner’s account.
+
+In the `passkey-works` Pages project, add `GITHUB_ISSUES_TOKEN` as an encrypted production secret before deploying. Wrangler includes the Function when uploading `dist/` from the repository root. A Cloudflare rate limiting rule for POST requests to `/api/submissions` can limit repeated anonymous submissions.
+
+To run the forms locally, build the site and run `npx wrangler@4.168.0 pages dev dist` from the repository root. Wrangler reads local secrets from the gitignored `.dev.vars` file. A configured token creates real issues. Run `npm test` to exercise the handoff with a simulated GitHub response.
 
 ## License and credits
 

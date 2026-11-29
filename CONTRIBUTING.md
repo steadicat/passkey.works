@@ -1,6 +1,6 @@
 # Contributing to passkey.works
 
-We welcome corrections and new entries. On a service’s scorecard, choose **Suggest an update** to report a finding or **Edit on GitHub** to change the record directly. You can also [open an issue](https://github.com/steadicat/passkey.works/issues/new?template=update.yml).
+Use [Submit site](https://passkey.works/submit) to suggest a new entry or choose **Submit an edit** on a service’s scorecard. Share whatever details you have. The site opens a public GitHub issue for you, and you can submit without an account. You can also [open an issue directly](https://github.com/steadicat/passkey.works/issues/new?template=update.yml) or choose **Edit on GitHub** to change the record yourself.
 
 ## Reporting a finding
 

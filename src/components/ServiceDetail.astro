@@ -6,10 +6,11 @@ import ScenarioList from './ScenarioList.astro';
 import EvidenceBadge from './EvidenceBadge.astro';
 import { DIRECTORY_GROUPS } from '../lib/directory.ts';
 import { MODE_LABEL, formatDate, hostOf, miniMarkdown, sourceIndex, type Entry } from '../lib/data.ts';
-import { PASSKEYINDEX, TWOFA, editUrl, suggestUrl, contributingUrl } from '../lib/site.ts';
+import { PASSKEYINDEX, TWOFA, editUrl, contributingUrl } from '../lib/site.ts';
 
 interface Props { entry: Entry }
 const { entry: e } = Astro.props;
+const submitEditUrl = `/submit/${e.slug}`;
 const sources = sourceIndex(e);
 const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
 ---
@@ -20,7 +21,7 @@ const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
     <a class="btn" href={e.url} rel="noopener"><span class="cap-centered">Website</span><MeteorIcon name="arrow-up-right" /></a>
     {e.docs.passkeys && <a class="btn" href={e.docs.passkeys} rel="noopener"><span class="cap-centered">Passkey help</span><MeteorIcon name="arrow-up-right" /></a>}
     {e.docs.recovery && <a class="btn" href={e.docs.recovery} rel="noopener"><span class="cap-centered">Recovery help</span><MeteorIcon name="arrow-up-right" /></a>}
-    <a class="btn" href={suggestUrl(e.slug, e.name)} rel="noopener"><span class="cap-centered">Suggest an update</span><MeteorIcon name="arrow-up-right" /></a>
+    <a class="btn" href={submitEditUrl}><MeteorIcon name="pencil" /><span class="cap-centered">Submit an edit</span></a>
     <a class="btn" href={editUrl(e.slug)} rel="noopener"><span class="cap-centered">Edit on GitHub</span><MeteorIcon name="arrow-up-right" /></a>
   </div>
   {e.lastChecked && <p class="tiny muted checked">Last checked {formatDate(e.lastChecked)}</p>}
@@ -51,7 +52,7 @@ const scoredGroups = DIRECTORY_GROUPS.filter((g) => g.scored);
           lists this service under “{MODE_LABEL[e.passkeyMode]}.” That listing
           doesn’t show whether a <em>physical</em> key works, so none of the{' '}
           <a href="/criteria">{e.score.total} criteria</a> has been checked yet. Know how it behaves?{' '}
-          <a href={suggestUrl(e.slug, e.name)}>Tell us</a>, or read the{' '}
+          <a href={submitEditUrl}>Tell us</a>, or read the{' '}
           <a href={contributingUrl}>contribution guide</a>.
         </p>
       </section>
