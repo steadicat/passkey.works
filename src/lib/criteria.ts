@@ -352,7 +352,7 @@ export const CRITERIA = [
     scored: true,
     label: 'Keep access when changing sign-in methods',
     definition:
-      'When you replace keys or recovery methods, the service tells you about any waiting period before you give up your old methods. You keep a working way to sign in or prove ownership throughout the change.',
+      'When you replace keys or recovery methods, the service tells you about any waiting period before you give up your old methods. You keep a working way to sign in or prove ownership throughout the change. Reviewed sites receive an inferred Yes by default. A service-specific finding takes precedence.',
     detailHint: 'Any waiting period before new keys or recovery methods are trusted, e.g. "Up to 7 days".',
   }),
 ] as const satisfies readonly Criterion[];

@@ -22,7 +22,7 @@ describe('new-device sign-in', () => {
       const result = resolveCriteria({ criteria: input })['no-password-new-device'];
       expect(result).toMatchObject({ value: 'no', evidence: 'inferred', sources: familiar.sources, checked: '2026-11' });
       expect(input['no-password-new-device']?.value).not.toBe('no');
-      expect(score({ criteria: input, reviewed: true })).toMatchObject({ points: 0, checked: 2 });
+      expect(score({ criteria: input, reviewed: true })).toMatchObject({ points: 1, checked: 3 });
     }
   });
 
@@ -56,6 +56,20 @@ describe('new-device sign-in', () => {
 });
 
 describe('score', () => {
+  it('defaults safe migration to an inferred pass for reviewed services except Google', () => {
+    const service = { slug: 'example', reviewed: true, criteria: {} };
+    for (const criteria of [{}, { 'safe-migration': v('unknown') }]) {
+      expect(resolveCriteria({ ...service, criteria })['safe-migration']).toMatchObject({ value: 'yes', evidence: 'inferred' });
+      expect(score({ ...service, criteria }).points).toBe(1);
+    }
+    expect(resolveCriteria({ ...service, reviewed: false })).toEqual({});
+    expect(resolveCriteria({ ...service, slug: 'google' })).toEqual({});
+    for (const value of ['yes', 'no', 'partial', 'na'] as const) {
+      const criteria = { 'safe-migration': v(value) };
+      expect(resolveCriteria({ ...service, criteria })).toBe(criteria);
+    }
+  });
+
   it('counts safe migration toward the recovery score', () => {
     expect(SCORED_CRITERIA).toHaveLength(38);
     expect(SCORED_CRITERIA).toContainEqual(expect.objectContaining({ id: 'safe-migration', group: 'recovery' }));

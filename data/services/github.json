@@ -13,7 +13,7 @@
   "summary": "A physical passkey signs in to GitHub without a password or a separate code. GitHub accepts multiple named keys. Accounts with two-factor authentication must keep an authenticator app or SMS configured.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
     "recovery": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/recovering-your-account-if-you-lose-your-2fa-credentials"
@@ -122,7 +122,16 @@
       "sources": [
         "https://docs.github.com/en/authentication/authenticating-with-a-passkey/signing-in-with-a-passkey"
       ],
-      "checked": "2026-11-27"
+      "checked": "2026-11-29"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "GitHub offers “Sign in with a passkey” on its web login screen and “Continue with passkey” on the Add an account screen. Both appear before username entry.",
+      "sources": [
+        "https://github.com/login"
+      ],
+      "checked": "2026-11-29"
     },
     "require-physical-key": {
       "value": "no",

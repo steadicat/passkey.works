@@ -17,7 +17,7 @@
   "summary": "Security keys are a second step after the password on Apple devices and the web; once on, they replace SMS and device codes, but a trusted Apple device can still approve sign-ins.",
   "passkeyMode": "mfa",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://support.apple.com/en-us/102637",
     "recovery": "https://support.apple.com/en-us/118574"
@@ -109,6 +109,16 @@
         "https://support.apple.com/en-ie/guide/iphone/use-security-keys-iph5acc5b28c/ios"
       ],
       "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The Apple Account web sign-in form shows “Sign in with Passkey” below the email or phone number field. Apple uses physical security keys as a second factor.",
+      "sources": [
+        "https://account.apple.com/sign-in",
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-11-29"
     },
     "require-physical-key": {
       "value": "partial",

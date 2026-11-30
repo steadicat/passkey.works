@@ -19,10 +19,25 @@ export interface ScoreResult {
 
 const POINTS = { yes: 1, partial: 0.5, no: 0, unknown: 0 } as const;
 
-type Observations = Pick<ServiceData, 'criteria'> & Partial<Pick<ServiceData, 'signIn'>>;
+type Observations = Pick<ServiceData, 'criteria'> & Partial<Pick<ServiceData, 'signIn' | 'reviewed' | 'slug'>>;
 
 /** Apply the directory's inference before computing scores, scenarios, filters, and evidence. */
-export function resolveCriteria({ criteria, signIn }: Observations): CriteriaMap {
+export function resolveCriteria(service: Observations): CriteriaMap {
+  const criteria = resolveNewDevice(service);
+  const migration = criteria['safe-migration'];
+  if (!service.reviewed || service.slug === 'google' || (migration && migration.value !== 'unknown')) return criteria;
+  return {
+    ...criteria,
+    'safe-migration': {
+      value: 'yes',
+      evidence: 'inferred',
+      note: 'The directory assumes access continues when sign-in methods change until a service-specific finding establishes otherwise.',
+      sources: ['https://passkey.works/criteria#safe-migration'],
+    },
+  };
+}
+
+function resolveNewDevice({ criteria, signIn }: Observations): CriteriaMap {
   const familiar = criteria['no-password-familiar'];
   const fresh = criteria['no-password-new-device'];
   if (familiar?.value !== 'no' || (fresh && fresh.value !== 'unknown')) return criteria;
