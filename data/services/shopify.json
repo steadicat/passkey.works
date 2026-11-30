@@ -13,7 +13,7 @@
   "summary": "Passkeys replace the password and security keys work as two-step after it, with 10 recovery codes; password and email-code logins stay available alongside passkeys.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://help.shopify.com/en/manual/your-account/logging-in/passkeys",
     "recovery": "https://help.shopify.com/en/manual/your-account/logging-in/troubleshooting-login"
@@ -117,6 +117,15 @@
         "https://help.shopify.com/en/manual/your-account/logging-in/secure-sign-in/two-step-deactivate"
       ],
       "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The Shopify store login screen offers “Sign in with passkey” directly below “Continue with email”, before email entry.",
+      "sources": [
+        "https://accounts.shopify.com/"
+      ],
+      "checked": "2026-11-29"
     },
     "require-physical-key": {
       "value": "yes",

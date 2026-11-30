@@ -15,7 +15,7 @@
   "summary": "The web login offers passkey sign-in. Enrollment is limited to software passkeys in the iOS app.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-28",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://robinhood.com/us/en/support/articles/passkeys/",
     "recovery": "https://robinhood.com/us/en/support/articles/how-to-sign-in-to-robinhood-from-a-new-device/"
@@ -92,6 +92,15 @@
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
       "checked": "2026-11-28"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The web login form shows “Log in with passkeys” alongside Google and Apple. The tested account offered software-only passkey enrollment.",
+      "sources": [
+        "https://robinhood.com/login"
+      ],
+      "checked": "2026-11-29"
     },
     "usernameless": {
       "value": "no",

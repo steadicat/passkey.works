@@ -13,7 +13,7 @@
   "summary": "Opt-in passwordless passkey sign-in on web and in the app, including PIN-protected security keys; up to five passkeys and no SMS, but the password stays as a fallback that still needs 2FA.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://support.kraken.com/articles/passwordless-sign-in",
     "recovery": "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-"
@@ -142,6 +142,15 @@
         "https://support.kraken.com/articles/passkey-troubleshooting-guide"
       ],
       "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The web sign-in form offers “Sign in with passkey” alongside Google and Apple before an email or username is entered.",
+      "sources": [
+        "https://id.kraken.com/sign-in"
+      ],
+      "checked": "2026-11-29"
     },
     "require-physical-key": {
       "value": "yes",

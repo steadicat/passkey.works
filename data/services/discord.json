@@ -14,7 +14,7 @@
   "summary": "Synced passkeys sign in without a password, but physical keys generally work only as MFA after it; up to 16 keys, and support can't help without backup codes.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord",
     "recovery": "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
@@ -127,6 +127,15 @@
         "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
       ],
       "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The web login screen offers “Or sign in with a passkey” below the mobile QR code, before an email address or password is entered.",
+      "sources": [
+        "https://discord.com/login"
+      ],
+      "checked": "2026-11-29"
     },
     "require-physical-key": {
       "value": "partial",

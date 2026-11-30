@@ -13,7 +13,7 @@
   "summary": "OpenRouter advertises passwordless passkeys. Sign-in with a physical key still required the account password.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/"
   },
@@ -53,6 +53,15 @@
         "https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/"
       ],
       "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The web sign-in form shows “Use passkey instead” below the email field and Continue button.",
+      "sources": [
+        "https://openrouter.ai/sign-in"
+      ],
+      "checked": "2026-11-29"
     }
   },
   "signIn": {},

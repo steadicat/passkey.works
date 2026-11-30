@@ -13,7 +13,7 @@
   "summary": "Passkeys, including on FIDO2 security keys, replace the password; keys can be the only 2FA method, but security changes ask for the password.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-11-29",
   "docs": {
     "passkeys": "https://docs.gitlab.com/auth/passkeys/",
     "recovery": "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
@@ -137,6 +137,15 @@
         "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/passkeys/"
       ],
       "checked": "2026-11"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "The web sign-in form shows a “Passkey” button directly below “Sign in” before username entry.",
+      "sources": [
+        "https://gitlab.com/users/sign_in"
+      ],
+      "checked": "2026-11-29"
     },
     "require-physical-key": {
       "value": "yes",
