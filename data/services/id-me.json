@@ -12,13 +12,335 @@
   "regions": [
     "us"
   ],
+  "summary": "A USB security key completes sign-in after the account password. A wallet can hold multiple physical keys.",
   "passkeyMode": "mfa",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-12-03",
   "docs": {
-    "passkeys": "https://help.id.me/hc/en-us/articles/360018113053"
+    "passkeys": "https://help.id.me/hc/en-us/articles/10295798300951-Set-up-passkey-MFA-on-your-IDMe-Wallet",
+    "recovery": "https://help.id.me/hc/en-us/articles/360017927633-IDMe-MFA-recovery-steps-if-you-lost-access-or-can-t-sign-in"
   },
-  "criteria": {},
-  "signIn": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Wallet sign-in requires the account email and password before the physical key can complete MFA.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe",
+        "https://github.com/steadicat/passkey.works/issues/4"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The key is a second factor. A fresh browser still needs the account password to reach the key prompt.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe",
+        "https://github.com/steadicat/passkey.works/issues/4"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The USB key completes the second step of a password-based sign-in. ID.me offers no passwordless key sign-in.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "USB",
+      "note": "Desktop Chrome and Opera accept a USB security key after the account password.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "note": "ID.me Authenticator handles the YubiKey 5 NFC tap for mobile sign-in. Direct use of a physical passkey in a mobile browser is unverified.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360035624074-Set-up-NFC-enabled-security-key-MFA-on-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "ID.me lists both Passkey and Security Key as MFA methods. Both follow the account password.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/10295798300951-Set-up-passkey-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe",
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "three-plus-keys": {
+      "value": "partial",
+      "evidence": "reported",
+      "detail": "At least 2 physical keys",
+      "note": "One wallet can hold at least two physical keys. Enrollment of a third is unconfirmed.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/4"
+      ],
+      "checked": "2026-12-03"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "ID.me showed a Rename option for the VeriMark Guard USB key enrolled on Windows in 2020.",
+      "sources": [
+        "https://www.kensington.com/siteassets/software-support/verimark/2021-update/verimark-guard/pdf-windows/k20-3461-verimark-guard-idme-setup-v2.pdf"
+      ],
+      "checked": "2026-12-03"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "ID.me gave a VeriMark Guard USB key the default name “Security key” on Windows in 2020.",
+      "sources": [
+        "https://www.kensington.com/siteassets/software-support/verimark/2021-update/verimark-guard/pdf-windows/k20-3461-verimark-guard-idme-setup-v2.pdf"
+      ],
+      "checked": "2026-12-03"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each MFA entry has a delete control. At least one method must stay active.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/4404659083671-Remove-or-delete-an-MFA-method-from-your-IDMe-Wallet",
+        "https://www.kensington.com/siteassets/software-support/verimark/2021-update/verimark-guard/pdf-windows/k20-3461-verimark-guard-idme-setup-v2.pdf"
+      ],
+      "checked": "2026-12-03"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Selecting Security Key at the desktop MFA prompt opens the USB key prompt.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The wallet asks for an email address and password before offering the security key.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "username-first": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "ID.me accepts FIDO U2F keys after the email and password. U2F credentials are non-discoverable.",
+      "sources": [
+        "https://www.id.me/business/multi-factor-authentication",
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "require-physical-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A wallet can keep a USB key as its only MFA method by removing the other enrolled methods. Account recovery is separate.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/4404659083671-Remove-or-delete-an-MFA-method-from-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/360017969334-Get-and-use-your-IDMe-recovery-code"
+      ],
+      "checked": "2026-12-03"
+    },
+    "user-verification": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The USB option accepts touch-only FIDO U2F keys, so it can complete sign-in without a key PIN or fingerprint.",
+      "sources": [
+        "https://www.id.me/business/multi-factor-authentication",
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "ID.me requires a wallet password, including for accounts originally created with a social login.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/6482724739607-I-can-t-sign-in-to-my-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A USB key completes wallet MFA without an authenticator-app code.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "If Code Generator is enrolled alongside the key, its six-digit code is another sign-in option.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113073-Set-up-code-generator-MFA-on-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Code Generator can be removed from the wallet while the security key stays enrolled.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113073-Set-up-code-generator-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/4404659083671-Remove-or-delete-an-MFA-method-from-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A USB key completes wallet MFA without a text message.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "A wallet with text-message MFA and a key enrolled can use a text code at sign-in. Medical prescribing accounts exclude this method.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113093-Set-up-text-message-or-phone-call-MFA-on-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Text Message or Phone Call can be removed while the security key stays enrolled.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113093-Set-up-text-message-or-phone-call-MFA-on-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/4404659083671-Remove-or-delete-an-MFA-method-from-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "An emailed password reset returns the user to sign-in, where the new password and MFA are still required.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/202087724-Reset-your-IDMe-password-if-you-can-t-sign-in",
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Push Notification is a separate MFA method that can be removed while a USB key stays enrolled.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe",
+        "https://help.id.me/hc/en-us/articles/4404659083671-Remove-or-delete-an-MFA-method-from-your-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "federated-can-disconnect": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "ID.me retired social sign-in, including Google, Apple and Facebook.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/6482724739607-I-can-t-sign-in-to-my-IDMe-Wallet"
+      ],
+      "checked": "2026-12-03"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After losing all physical keys, a wallet holder can confirm ownership through MFA recovery and enroll a replacement.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017927633-IDMe-MFA-recovery-steps-if-you-lost-access-or-can-t-sign-in"
+      ],
+      "checked": "2026-12-03"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "ID.me offers 12 printable, single-use backup codes. A separate recovery code is available at initial MFA setup where the partner organization allows it.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/4410257714327-Setting-up-your-backup-codes-for-multi-factor-authentication-MFA",
+        "https://help.id.me/hc/en-us/articles/360017969334-Get-and-use-your-IDMe-recovery-code"
+      ],
+      "checked": "2026-12-03"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A video call can confirm ownership during MFA recovery. An ID.me agent can also help recover a wallet when its email is inaccessible.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/360017927633-IDMe-MFA-recovery-steps-if-you-lost-access-or-can-t-sign-in"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Wallet setup uses email, a password and MFA. Recovery can use a saved code or an identity check without a preselected secret answer.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/202673924-Create-your-IDMe-Wallet",
+        "https://help.id.me/hc/en-us/articles/360017969334-Get-and-use-your-IDMe-recovery-code",
+        "https://help.id.me/hc/en-us/articles/360017927633-IDMe-MFA-recovery-steps-if-you-lost-access-or-can-t-sign-in"
+      ],
+      "checked": "2026-12-03"
+    },
+    "safe-migration": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "ID.me requires one MFA method to stay active and allows a second key to be added while the first still works.",
+      "sources": [
+        "https://help.id.me/hc/en-us/articles/4404659083671-Remove-or-delete-an-MFA-method-from-your-IDMe-Wallet",
+        "https://github.com/steadicat/passkey.works/issues/4"
+      ],
+      "checked": "2026-12-03"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "documented",
+        "note": "Chrome and Opera accept a USB key at the MFA prompt after the wallet password.",
+        "sources": [
+          "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet",
+          "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+        ],
+        "checked": "2026-12-03"
+      }
+    },
+    "desktop-fresh": {
+      "hardware": {
+        "outcome": "password",
+        "evidence": "inferred",
+        "note": "ID.me uses the USB key only as MFA, so a fresh browser must supply the wallet password first.",
+        "sources": [
+          "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet",
+          "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe"
+        ],
+        "checked": "2026-12-03"
+      }
+    }
+  },
+  "migration": "Enroll and try the replacement key before removing the old one. The wallet requires at least one active MFA method. If all methods are lost, ID.me gives you 30 minutes after confirming wallet ownership to set up a new method.",
   "imported": [
     {
       "from": "2fa-directory",

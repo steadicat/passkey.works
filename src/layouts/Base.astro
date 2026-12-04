@@ -88,7 +88,7 @@ const nav = [
             <h2 id="footer-devices">FIDO security keys</h2>
             <ul>
               {securityKeys.map((key) => (
-                <li><a href={key.shop.url}>
+                <li><a class="standalone-link" href={key.shop.url}>
                   <img class="device-photo" src={key.photo.src} width="24" height="24" alt="" loading="lazy" />
                   {key.name}
                 </a></li>
@@ -211,7 +211,6 @@ const nav = [
   .site-footer ul { display: grid; gap: 0.45rem; list-style: none; margin: 0.8rem 0 0; padding: 0; }
   .site-footer li a { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; text-decoration: none; }
   .site-footer li a:is(:hover, :focus-visible) { color: var(--ink); }
-  .site-footer li a:not(.standalone-link):is(:hover, :focus-visible) { text-decoration: underline; }
   .device-photo { flex: none; object-fit: contain; border-radius: 4px; background: white; }
   .footer-credit {
     text-align: end;

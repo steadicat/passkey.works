@@ -12,13 +12,272 @@
   "regions": [
     "us"
   ],
-  "passkeyMode": "passwordless",
-  "reviewed": false,
+  "summary": "A physical key can sign you in to Fidelity.com or verify a password login. Password sign-in stays enabled. The Fidelity Investments mobile apps do not offer passkey sign-in.",
+  "passkeyMode": "both",
+  "reviewed": true,
+  "lastChecked": "2026-12-03",
   "docs": {
-    "passkeys": "https://www.fidelity.com/security/extra-security-login"
+    "passkeys": "https://www.fidelity.com/security/extra-security-login",
+    "recovery": "https://www.fidelity.com/security/extra-security-login"
   },
-  "criteria": {},
-  "signIn": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Fidelity.com accepts a passkey stored on a physical key in place of the account username and password.",
+      "sources": [
+        "https://www.fidelity.com/security/extra-security-login",
+        "https://github.com/steadicat/passkey.works/issues/2"
+      ],
+      "checked": "2026-12-03"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The web login accepts hardware security keys. A YubiKey 5C NFC connected by USB prompted for its PIN and touch on return sign-in.",
+      "sources": [
+        "https://www.fidelity.com/security/extra-security-login",
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x17s8y/comment/pf2tdu7/",
+        "https://github.com/steadicat/passkey.works/issues/2"
+      ],
+      "checked": "2026-12-03"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "evidence": "documented",
+      "note": "Fidelity supports passkeys on its mobile website. Its instructions do not identify a mobile browser and physical key used together over NFC or USB.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x27uvd/finally_fidelity_now_supports_passkeys/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The Fidelity Investments iOS app does not offer passkey sign-in.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "android-app": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "The Fidelity Investments Android app does not offer passkey sign-in.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "One Fidelity.com account enrolled four YubiKeys using Firefox.",
+      "detail": "At least four physical keys",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x16ot3/comment/per4slb/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "name-each-key": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "A November 29 report says physical keys could be named on Fidelity.com. In October, three enrolled YubiKeys shared a label and had no custom naming option.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/2",
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x9uxke/passkey_naming/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "automatic-key-name": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Fidelity.com labeled a YubiKey with its series name. Keys from the same series can share that label.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x17s8y/comment/pexjk7v/",
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x9uxke/passkey_naming/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "“Log in with a passkey” on the web login page opens the authenticator chooser, which includes Security Key.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/",
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xi1m1g/two_account_on_one_yubikey/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "documented",
+      "note": "Fidelity.com shows a passkey button on the login page. The mobile apps offer no passkey option.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A YubiKey registered to two Fidelity logins opens an account chooser after PIN and touch. Neither username has to be typed.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xi1m1g/two_account_on_one_yubikey/",
+        "https://www.fidelity.com/security/extra-security-login"
+      ],
+      "checked": "2026-12-03"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Fidelity’s YubiKey login requires the key’s PIN and a touch.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xi1m1g/two_account_on_one_yubikey/",
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x17s8y/comment/pf2tdu7/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Fidelity keeps the password login method enabled after a physical key is enrolled.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/",
+        "https://github.com/steadicat/passkey.works/issues/2"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A YubiKey can complete web sign-in with its PIN and touch. An authenticator app is optional.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xi1m1g/two_account_on_one_yubikey/",
+        "https://www.fidelity.com/security/extra-security-login"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "An authenticator app connected before passkey enrollment stays available as a backup for password sign-in.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xlyiqu/passkey_questions/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security settings let you disconnect the authenticator app.",
+      "sources": [
+        "https://www.fidelity.com/security/extra-security-login"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The direct passkey login on Fidelity.com completes without a text code.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1x17s8y/passkeys_are_now_available_for_your_fidelity/",
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xi1m1g/two_account_on_one_yubikey/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-no-fallback": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Fidelity says a passkey replaces text codes for web login. One mobile login still offered SMS with a passkey set as primary and app approval as backup. The report does not identify the app or browser.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xlyiqu/passkey_questions/",
+        "https://www.reddit.com/r/fidelityinvestments/comments/1y0hv23/sms_code_backup_with_passkey/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Fidelity.com security settings allowed removal of mobile app approval as an authentication method.",
+      "sources": [
+        "https://www.reddit.com/r/fidelityinvestments/comments/1xajveu/security_issue_since_the_new_mfa_change_one_login/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A previously connected authenticator app or push approval can restore access. Fidelity directs customers who lose all login methods to phone support.",
+      "sources": [
+        "https://www.fidelity.com/security/extra-security-login"
+      ],
+      "checked": "2026-12-03"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Fidelity phone support helps restore access after loss of a passkey or authenticator.",
+      "sources": [
+        "https://www.fidelity.com/security/extra-security-login"
+      ],
+      "checked": "2026-12-03"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "documented",
+        "note": "On Fidelity.com, the passkey button accepts a YubiKey with its PIN and touch in place of the account password.",
+        "sources": [
+          "https://www.reddit.com/r/fidelityinvestments/comments/1x27uvd/finally_fidelity_now_supports_passkeys/",
+          "https://www.reddit.com/r/fidelityinvestments/comments/1xi1m1g/two_account_on_one_yubikey/"
+        ],
+        "checked": "2026-12-03"
+      }
+    },
+    "ios-app": {
+      "hardware": {
+        "outcome": "not-offered",
+        "evidence": "documented",
+        "note": "The Fidelity Investments iOS app does not offer sign-in with a physical key.",
+        "sources": [
+          "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/"
+        ],
+        "checked": "2026-12-03"
+      },
+      "synced": {
+        "outcome": "not-offered",
+        "evidence": "documented",
+        "note": "The Fidelity Investments iOS app does not offer sign-in with a synced passkey.",
+        "sources": [
+          "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/"
+        ],
+        "checked": "2026-12-03"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "not-offered",
+        "evidence": "documented",
+        "note": "The Fidelity Investments Android app does not offer sign-in with a physical key.",
+        "sources": [
+          "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/"
+        ],
+        "checked": "2026-12-03"
+      },
+      "synced": {
+        "outcome": "not-offered",
+        "evidence": "documented",
+        "note": "The Fidelity Investments Android app does not offer sign-in with a synced passkey.",
+        "sources": [
+          "https://www.reddit.com/r/fidelityinvestments/comments/1yb1pjl/passkey/"
+        ],
+        "checked": "2026-12-03"
+      }
+    }
+  },
   "imported": [
     {
       "from": "2fa-directory",

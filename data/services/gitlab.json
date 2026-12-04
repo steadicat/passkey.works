@@ -10,7 +10,7 @@
     "developer"
   ],
   "regions": [],
-  "summary": "Passkeys, including on FIDO2 security keys, replace the password; keys can be the only 2FA method, but security changes ask for the password.",
+  "summary": "A passkey on a FIDO2 security key can sign in without a password. Using passkeys as a second factor after a password requires a separately registered 2FA method. Security changes ask for the account password.",
   "passkeyMode": "both",
   "reviewed": true,
   "lastChecked": "2026-11-29",
@@ -32,24 +32,24 @@
     "no-password-new-device": {
       "value": "yes",
       "evidence": "inferred",
-      "note": "Hardware keys are listed passkey authenticators. GitLab's source signs the user in right after a valid passkey; email checks for new IPs run only on password sign-in.",
+      "note": "A passkey signed in from a fresh browser without a password or code. GitLab supports passkeys on physical security keys and completes sign-in after accepting the passkey.",
       "sources": [
         "https://docs.gitlab.com/auth/passkeys/",
         "https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/controllers/concerns/authenticates_with_two_factor.rb",
         "https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/controllers/concerns/verifies_with_email.rb"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-29"
     },
     "no-extra-step": {
       "value": "yes",
       "evidence": "inferred",
-      "note": "The documented passkey sign-in ends at the device prompt, and GitLab's source signs the user in straight after a valid passkey with no 2FA or email step.",
+      "note": "In a fresh browser, approving the passkey completed sign-in in one step. GitLab's sign-in code also completes authentication after accepting a valid passkey.",
       "sources": [
         "https://docs.gitlab.com/auth/passkeys/",
         "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/passkeys/",
         "https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/controllers/concerns/authenticates_with_two_factor.rb"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-29"
     },
     "web": {
       "value": "yes",
@@ -89,14 +89,14 @@
       "checked": "2026-11"
     },
     "labels-sign-in-vs-2fa": {
-      "value": "yes",
-      "evidence": "documented",
-      "note": "Settings separate \"Passkey sign-in\" from \"WebAuthn devices\" used as a second factor; once 2FA is on, passkeys also become the default 2FA option.",
+      "value": "partial",
+      "evidence": "tested",
+      "note": "The web settings confirm that the passkeys are ready for sign-in. With two passkeys registered, 2FA still showed “Inactive” and “Use passkey as 2FA” was disabled. The tooltip says to register another 2FA method first. Passkeys then become the default second step after a password.",
       "sources": [
         "https://docs.gitlab.com/auth/passkeys/",
         "https://docs.gitlab.com/user/profile/account/two_factor_authentication/"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-29"
     },
     "three-plus-keys": {
       "value": "yes",
@@ -130,13 +130,13 @@
     },
     "key-option-easy": {
       "value": "yes",
-      "evidence": "documented",
-      "note": "The sign-in page offers a Passkey option among the additional sign-in options, which goes to the device prompt.",
+      "evidence": "tested",
+      "note": "The sign-in page has a visible “Passkey” button. In a fresh browser, choosing it and approving the passkey completed sign-in.",
       "sources": [
         "https://docs.gitlab.com/auth/passkeys/",
         "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/passkeys/"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-29"
     },
     "key-option-always-shown": {
       "value": "yes",
@@ -148,14 +148,14 @@
       "checked": "2026-11-29"
     },
     "require-physical-key": {
-      "value": "yes",
-      "evidence": "documented",
-      "note": "Since GitLab 17.6 WebAuthn devices can be the only 2FA method, and email OTP can be disabled once a WebAuthn device or OTP app is registered.",
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "GitLab documents using a WebAuthn device as the only second factor. On an account with two sign-in passkeys, physical-key enrollment stalled when the setup prompt asked for the key again. Enrollment also failed in Safari with a YubiKey running firmware 5.4.3.",
       "sources": [
         "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
         "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
       ],
-      "checked": "2026-11"
+      "checked": "2026-11-29"
     },
     "totp-never-required": {
       "value": "yes",

@@ -9,3 +9,27 @@ This Astro site ranks support for passkeys stored on physical security keys. The
 - Score calculation and inference live in `src/lib/score.ts`, Gold eligibility in `src/lib/directory.ts`, and recovery scenarios in `src/lib/scenarios.ts`.
 - The data model lives in `src/lib/schema.ts`. When it or the criterion IDs change, run `npm run schema` and include the updated editor schema.
 - Use `npm ci` to install dependencies and `npm run dev` to start the site. Run `npm run validate`, `npm test`, and `npm run build` before publishing.
+
+## Production deployment
+
+[passkey.works](https://passkey.works/) is hosted on Cloudflare Pages. The project is `passkey-works`, the production branch is `main`, and the upload directory is `dist/`. Pushing to GitHub runs CI. Publishing requires a separate Wrangler Pages upload.
+
+After pushing the release commit to `origin/main`, run this from the repository. It builds the pushed commit in a temporary directory so unrelated local edits stay out of production. If Wrangler needs authentication, run `npx wrangler@4.168.0 login` first.
+
+```sh
+(
+  set -eu
+  release_commit=$(git rev-parse origin/main)
+  release_dir=$(mktemp -d)
+  git archive "$release_commit" | tar -x -C "$release_dir"
+  cd "$release_dir"
+  npm ci
+  npm run validate
+  npm test
+  npm run build
+  npx wrangler@4.168.0 pages deploy dist \
+    --project-name passkey-works --branch main --commit-hash "$release_commit"
+)
+```
+
+After Wrangler reports success, open the changed page on [passkey.works](https://passkey.works/) and verify the published content.

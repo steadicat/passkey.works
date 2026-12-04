@@ -13,13 +13,245 @@
   "regions": [
     "us"
   ],
+  "summary": "A YubiKey signs in to Schwab.com in Safari on macOS and Firefox on Android. Three YubiKeys worked on one account. Password sign-in remains available.",
   "passkeyMode": "passwordless",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-12-03",
   "docs": {
-    "passkeys": "https://www.schwab.com/schwabsafe/keepingsafe"
+    "passkeys": "https://www.schwab.com/schwabsafe/keepingsafe",
+    "recovery": "https://www.schwab.com/help/two-factor-authentication"
   },
-  "criteria": {},
-  "signIn": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Safari on macOS accepted a YubiKey and its PIN without the Schwab password.",
+      "sources": [
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196",
+        "https://www.schwab.com/schwabsafe/keepingsafe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "A YubiKey enrolled on macOS worked in Firefox on Android. The report does not say whether that browser had signed in before. Fresh-browser reports give different results for extra verification and do not identify a physical key.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/",
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-extra-step": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "A YubiKey and its PIN completed sign-in in Safari on macOS. Schwab says passkeys usually skip extra verification. A new-device sign-in prompted for a second factor, though the passkey type was unspecified.",
+      "sources": [
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196",
+        "https://www.schwab.com/schwabsafe/keepingsafe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Safari on macOS accepted a YubiKey at sign-in. Firefox on macOS could enroll a YubiKey. Firefox 161 on Debian offered no security key at enrollment or sign-in.",
+      "sources": [
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196",
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Firefox on Android signed in with the same YubiKey enrolled in Firefox on macOS. The connection type was unspecified.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "The November 2026 Schwab Mobile app on iOS offered no passkey option. Passkey setup was available in Safari on the same platform.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/",
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196"
+      ],
+      "checked": "2026-12-03"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "reported",
+      "detail": "At least 3 physical keys",
+      "note": "Three distinct YubiKeys worked on one Schwab account.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "name-each-key": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Schwab documents custom names, and enrollment accepted labels for a YubiKey and Windows Hello. A separate Schwab.com report found no naming option and did not identify the browser or key.",
+      "sources": [
+        "https://www.schwab.com/schwabsafe/keepingsafe",
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196",
+        "https://github.com/steadicat/passkey.works/issues/3",
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "“Use a passkey” on the Schwab.com login screen opens the device’s passkey prompt.",
+      "sources": [
+        "https://www.schwab.com/schwabsafe/keepingsafe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Safari on macOS offered the enrolled YubiKey. Firefox 161 on Debian offered no security-key option after enrollment in Vivaldi.",
+      "sources": [
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196",
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "A YubiKey signed in without a login ID in Safari on macOS and Firefox on Android.",
+      "sources": [
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196",
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Password sign-in with a Symantec VIP app code remains available after enrolling a YubiKey, so the physical key is optional.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1xtp76h/2fa_and_passkeys/",
+        "https://www.schwab.com/schwabsafe/keepingsafe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Safari on macOS prompted for the YubiKey PIN at sign-in.",
+      "sources": [
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196"
+      ],
+      "checked": "2026-12-03"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Schwab.com keeps password sign-in available after passkey enrollment. The password and VIP code option could not be disabled.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1xtp76h/2fa_and_passkeys/",
+        "https://www.schwab.com/schwabsafe/keepingsafe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "With a passkey and Symantec VIP enrolled, the password and an app-generated code still sign in.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1xtp76h/2fa_and_passkeys/",
+        "https://www.schwab.com/help/two-factor-authentication"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-no-fallback": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Password sign-in still offered SMS after YubiKey enrollment on one account. Another account with hardware passkeys showed no SMS option at sign-in.",
+      "sources": [
+        "https://www.bogleheads.org/forum/viewtopic.php?t=476196",
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-recovery-off": {
+      "value": "unknown",
+      "note": "The password-reset flow offered SMS verification with both passkeys and Symantec VIP enrolled. The report does not establish whether a setting can disable SMS recovery.",
+      "sources": [
+        "https://www.reddit.com/r/Schwab/comments/1y0ktul/standard_totp_authenticator_apps_now_supported/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Schwab Mobile’s Device Management settings let you turn off login approvals for each enrolled phone.",
+      "sources": [
+        "https://www.schwab.com/content/how-to-secure-my-account-using-schwab-mobile",
+        "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-password-security-changes": {
+      "value": "unknown",
+      "note": "Passkey setup from the login page requires the account password. Schwab does not specify what authorizes adding a spare from a session opened with a physical key.",
+      "sources": [
+        "https://www.schwab.com/schwabsafe/keepingsafe"
+      ],
+      "checked": "2026-12-03"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "If a key is lost, another trusted sign-in method can restore access and let you enroll a replacement. Schwab support can issue a temporary code if the password’s second factor is also lost.",
+      "sources": [
+        "https://www.schwab.com/schwabsafe/keepingsafe",
+        "https://www.schwab.com/help/two-factor-authentication"
+      ],
+      "checked": "2026-12-03"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Schwab support can issue a temporary security code for password sign-in after loss of the device used for two-step verification.",
+      "sources": [
+        "https://www.schwab.com/help/two-factor-authentication",
+        "https://www.schwab.com/content/how-to-set-up-two-factor-authentication"
+      ],
+      "checked": "2026-12-03"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "reported",
+        "note": "Safari on macOS signed in with a YubiKey and its PIN.",
+        "sources": [
+          "https://www.bogleheads.org/forum/viewtopic.php?t=476196"
+        ],
+        "checked": "2026-11"
+      }
+    },
+    "ios-app": {
+      "hardware": {
+        "outcome": "not-offered",
+        "evidence": "reported",
+        "note": "Schwab Mobile on iOS offered no passkey option.",
+        "sources": [
+          "https://www.reddit.com/r/Schwab/comments/1xph2qw/passkeys_implemented_at_schwab/",
+          "https://www.bogleheads.org/forum/viewtopic.php?t=476196"
+        ],
+        "checked": "2026-11"
+      }
+    }
+  },
   "imported": [
     {
       "from": "2fa-directory",

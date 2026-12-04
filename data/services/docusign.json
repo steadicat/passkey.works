@@ -1,6 +1,6 @@
 {
   "$schema": "../schema.json",
-  "name": "DocuSign",
+  "name": "Docusign",
   "slug": "docusign",
   "url": "https://docusign.com",
   "domains": [
@@ -10,12 +10,225 @@
     "legal"
   ],
   "regions": [],
+  "summary": "On accounts that allow passwordless login, Docusign asks for the email address, then accepts a physical security key and its PIN. Multiple keys can be enrolled, and the account password remains available.",
   "passkeyMode": "both",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-12-03",
   "docs": {
-    "passkeys": "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html"
+    "passkeys": "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html",
+    "recovery": "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=itm1578456659072.html"
   },
-  "criteria": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "With Passwordless Login enabled, enter the account email and use the registered FIDO2 key and its PIN to sign in.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-password-new-device": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The registered key works on another compatible computer. Docusign describes its new-browser verification code as part of password login.",
+      "sources": [
+        "https://support.docusign.com/s/articles/FAQs-on-Physical-Security-Keys-and-biometrics-for-Two-Step-Verification?language=en_US",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html",
+        "https://support.docusign.com/s/articles/Why-am-I-being-asked-to-verify-my-identity-when-logging-in-from-a-new-device?language=en_US"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-extra-step": {
+      "value": "unknown",
+      "note": "Normal web sign-in finishes at the key prompt. The guide does not cover a sign-in flagged as unusual.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "documented",
+      "detail": "USB, NFC, or Bluetooth",
+      "note": "The browser accepts a registered FIDO2 security key over USB, NFC, or Bluetooth.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Docusign lists Chrome and Edge on Android as likely to support physical keys and describes sign-in over USB or NFC on compatible devices.",
+      "sources": [
+        "https://support.docusign.com/s/articles/FAQs-on-Physical-Security-Keys-and-biometrics-for-Two-Step-Verification?language=en_US",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "ios-app": {
+      "value": "unknown",
+      "note": "Docusign documents phone-based passkeys. Its mobile guide does not establish whether the iOS app accepts an external security key.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?language=en_US&bundleId=yca1573855023892&topicId=zyl1706284885148.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "android-app": {
+      "value": "unknown",
+      "note": "Docusign documents phone-based passkeys. Its mobile guide does not establish whether the Android app accepts an external security key.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?language=en_US&bundleId=yca1573855023892&topicId=zyl1706284885148.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passwordless Login lets a PIN-protected security key sign in. Two-Step Verification uses the registered key after the account password.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=dzo1651694930392.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=hji1646260776161.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "three-plus-keys": {
+      "value": "partial",
+      "evidence": "reported",
+      "detail": "At least two physical keys",
+      "note": "Multiple physical keys can be enrolled together. Docusign’s limit of ten covers all authentication and recovery methods combined. A third physical key is unconfirmed.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/5",
+        "https://support.docusign.com/s/articles/FAQs-on-Physical-Security-Keys-and-biometrics-for-Two-Step-Verification?language=en_US"
+      ],
+      "checked": "2026-12-03"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each physical key can be given a custom name during registration.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=dzo1651694930392.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Privacy & Security lets you select and delete an individual registered key.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=xog1690218329049.html",
+        "https://support.docusign.com/s/articles/FAQs-on-Physical-Security-Keys-and-biometrics-for-Two-Step-Verification?language=en_US"
+      ],
+      "checked": "2026-12-03"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After email entry, selecting the passkey or security key option opens the browser’s key prompt.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "The physical-key option appears only after the account email is entered.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/5",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "username-first": {
+      "value": "unknown",
+      "note": "The email-first prompt does not establish whether a key with a non-discoverable credential can sign in.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/5",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Password login stays available. Even with two-step verification enabled, a verified secondary email or phone provides another way in.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=qhx1578456656946.html",
+        "https://support.docusign.com/s/articles/FAQs-on-Physical-Security-Keys-and-biometrics-for-Two-Step-Verification?language=en_US"
+      ],
+      "checked": "2026-12-03"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Each passwordless sign-in requires the physical key’s PIN or, on supported keys, a fingerprint.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Enabling Passwordless Login in a Docusign profile leaves the account password available for sign-in.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "An authenticator app is optional. A physical key and its PIN complete passwordless web sign-in.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=qhx1578456656946.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A secondary email satisfies the recovery requirement, so passwordless web sign-in with the key can be set up and used without a phone number.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=dzo1651694930392.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passwordless Login accepts a verified secondary email as the sole backup. With no phone number registered, recovery uses email.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=dzo1651694930392.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After loss of every key, a one-time code sent to a registered recovery email or phone restores account access.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html"
+      ],
+      "checked": "2026-12-03"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Docusign removed security questions and answers from account recovery in January 2026.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=meh1626122393871&language=en_US&topicId=con6c36e0dc-4940-497e-af8f-f65cc634215d.html"
+      ],
+      "checked": "2026-12-03"
+    }
+  },
   "signIn": {},
   "imported": [
     {

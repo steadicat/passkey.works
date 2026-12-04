@@ -10,7 +10,18 @@ const { entry } = Astro.props;
 <dialog class="service-dialog" id="service-dialog" aria-label="Service details">
   <button class="close" type="button" aria-label="Close site details" autofocus><MeteorIcon name="xmark" /></button>
   <div class="scroll">
-    <p class="loading" role="status" hidden>Loading site details…</p>
+    <div class="loading" role="status" hidden>
+      <span class="sr-only">Loading site details…</span>
+      <div class="skeleton" aria-hidden="true">
+        <div class="skeleton-title"><span></span></div>
+        <div class="skeleton-scores">
+          {Array.from({ length: 6 }, () => <span></span>)}
+        </div>
+        <div class="skeleton-rows">
+          {Array.from({ length: 5 }, () => <div><span></span><span></span></div>)}
+        </div>
+      </div>
+    </div>
     <div data-detail-content>{entry && <ServiceDetail entry={entry} />}</div>
   </div>
 </dialog>
@@ -22,9 +33,10 @@ const { entry } = Astro.props;
 
 <style>
   .service-dialog {
+    --dialog-height: calc(100dvh - 2rem);
     width: min(54rem, calc(100% - 2rem));
     max-width: none;
-    max-height: calc(100dvh - 2rem);
+    max-height: var(--dialog-height);
     margin: auto;
     padding: 0;
     overflow: hidden;
@@ -38,7 +50,8 @@ const { entry } = Astro.props;
   :global(html:has(.service-dialog[open])) { overflow: hidden; scrollbar-gutter: stable; }
   .scroll {
     --inset: clamp(1.125rem, 3.75vw, 2rem);
-    max-height: calc(100dvh - 2rem);
+    max-height: var(--dialog-height);
+    scrollbar-gutter: stable;
     overflow: auto;
     overscroll-behavior: contain;
     padding: var(--inset);
@@ -69,7 +82,51 @@ const { entry } = Astro.props;
     cursor: pointer;
   }
   .close:hover { background: var(--surface-2); }
-  .loading { padding: 1rem 3.5rem 1rem 0; }
+  .loading {
+    height: calc(var(--dialog-height) - 2 * var(--inset));
+    overflow: hidden;
+  }
+  .skeleton {
+    color: var(--line-2);
+    mask-image: linear-gradient(105deg, #0006 38%, #000 50%, #0006 62%);
+    mask-size: 250% 100%;
+    animation: loader-appear 160ms ease-out 500ms backwards, loader-shimmer 1.6s linear 500ms infinite;
+  }
+  .skeleton span, .skeleton-title::before, .skeleton-title::after {
+    display: block;
+    border-radius: var(--radius-sm);
+    background: currentColor;
+  }
+  .skeleton-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-right: 3rem;
+  }
+  .skeleton-title::before { content: ''; width: 2.75rem; height: 2.75rem; }
+  .skeleton-title span { width: min(42%, 14rem); height: 1.5rem; }
+  .skeleton-title::after { content: ''; width: 3.5rem; height: 3.5rem; margin-left: auto; border-radius: 50%; }
+  .skeleton-scores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin: 1.75rem 0 3rem;
+  }
+  .skeleton-scores span { width: min(65%, 8rem); height: 0.85rem; }
+  .skeleton-rows > div {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .skeleton-rows span { width: 80%; height: 0.9rem; }
+  .skeleton-rows span + span { width: 95%; }
+  @keyframes loader-appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes loader-shimmer { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton { mask-image: none; animation: loader-appear 0s 500ms backwards; }
+  }
   @media (prefers-color-scheme: dark) {
     .service-dialog { background: color-mix(in srgb, var(--bg) 55%, var(--surface)); }
   }
