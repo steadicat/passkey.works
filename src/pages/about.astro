@@ -6,6 +6,11 @@ import { PASSKEYINDEX, SITE, TWOFA } from '../lib/site.ts';
 
 const vulnerabilities = [
   {
+    title: '2026 pCloud Pass vault breach',
+    description: 'On November 27, 2026, attackers gained access to some pCloud Pass users’ email addresses and encrypted copies of their password vaults. pCloud said the email addresses were readable, while the passwords and notes in each vault remained protected by the user’s master password.',
+    source: { label: 'pCloud’s customer notice, quoted by BleepingComputer', url: 'https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/' },
+  },
+  {
     title: '2026 1Password code and backend systems breach',
     description: 'On November 25, 2026, 1Password disclosed that an attacker had used an employee’s GitHub account to reach its backend systems. The attacker copied names, sign-in email addresses, and other account metadata for some customers. According to 1Password, customer vaults remained secure. But access to source code can be used to find further vulnerabilities, or inject new ones.',
     source: { label: '1Password’s incident report', url: 'https://1password.com/blog/update-on-nov-2026-security-incident' },
