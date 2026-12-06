@@ -140,6 +140,16 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "In the tested x.com setup, the YubiKey could enroll only for two-factor authentication after the account password.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey",
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "documented",

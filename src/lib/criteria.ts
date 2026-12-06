@@ -187,8 +187,9 @@ export const CRITERIA = [
     id: 'user-verification',
     group: 'security',
     scored: true,
-    label: 'PIN or biometric checked',
-    definition: 'Sign-in requires the key’s PIN or biometric, not just a touch.',
+    label: 'PIN or biometric for passwordless sign-in',
+    definition:
+      'When a passkey on a physical key replaces the account password, the key must verify its user with a PIN or biometric. A touch alone on that flow earns No. If there is no such sign-in, mark this Not applicable, including when the key is only a second factor.',
     detailHint: 'Whether user verification is required, preferred, or discouraged.',
   }),
   c({

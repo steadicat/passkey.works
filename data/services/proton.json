@@ -167,6 +167,15 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "Proton Account requests the physical key at the second step, after the username and password.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "documented",

@@ -15,7 +15,7 @@
   "summary": "A USB security key completes sign-in after the account password. A wallet can hold multiple physical keys.",
   "passkeyMode": "mfa",
   "reviewed": true,
-  "lastChecked": "2026-12-03",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://help.id.me/hc/en-us/articles/10295798300951-Set-up-passkey-MFA-on-your-IDMe-Wallet",
     "recovery": "https://help.id.me/hc/en-us/articles/360017927633-IDMe-MFA-recovery-steps-if-you-lost-access-or-can-t-sign-in"
@@ -159,14 +159,16 @@
       "checked": "2026-12-03"
     },
     "user-verification": {
-      "value": "no",
+      "value": "na",
       "evidence": "inferred",
-      "note": "The USB option accepts touch-only FIDO U2F keys, so it can complete sign-in without a key PIN or fingerprint.",
+      "note": "Wallet sign-in uses the USB key as a second factor after the account password.",
       "sources": [
+        "https://help.id.me/hc/en-us/articles/360018113053-Multi-factor-authentication-MFA-options-for-IDMe",
+        "https://github.com/steadicat/passkey.works/issues/4",
         "https://www.id.me/business/multi-factor-authentication",
         "https://help.id.me/hc/en-us/articles/360017969214-Set-up-Security-Key-MFA-on-your-IDMe-Wallet"
       ],
-      "checked": "2026-12-03"
+      "checked": "2026-12-05"
     },
     "password-off": {
       "value": "no",

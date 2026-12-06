@@ -15,7 +15,7 @@
   "summary": "Passkeys and security keys are MFA after the password for root and IAM users, up to 8 devices each; root recovery uses the account email plus a phone call.",
   "passkeyMode": "mfa",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
     "recovery": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_lost-or-broken.html"
@@ -158,6 +158,16 @@
         "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_disable.html"
       ],
       "checked": "2026-11"
+    },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "Root and IAM console sign-ins use the physical key for MFA after the account password.",
+      "sources": [
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_fido.html",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/console_sign-in-mfa.html"
+      ],
+      "checked": "2026-12-05"
     },
     "password-off": {
       "value": "no",

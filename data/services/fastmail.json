@@ -88,11 +88,13 @@
       "checked": "2026-11"
     },
     "user-verification": {
-      "value": "no",
-      "evidence": "inferred",
-      "note": "Fastmail accepts older U2F security keys after the password. A touch-only U2F key can complete that sign-in without a PIN or fingerprint.",
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Fastmail’s web client sets user verification to “required” for passwordless passkey sign-in. On a YubiKey, the key verifies its PIN or a supported fingerprint.",
       "sources": [
-        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://app.fastmail.com/static/jmapui/c250432952-8e8e524cb8338681/app/module/desktop/LoginYubicoOTPView.mod.js",
+        "https://app.fastmail.com/static/jmapui/c250432952-8e8e524cb8338681/app/module/desktop/SecurityKeyInputView.mod.js"
       ],
       "checked": "2026-12-05"
     },

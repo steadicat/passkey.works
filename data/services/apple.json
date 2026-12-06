@@ -139,6 +139,15 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "Apple Account uses the physical security key as a second factor after the account password.",
+      "sources": [
+        "https://support.apple.com/en-us/102637"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "documented",

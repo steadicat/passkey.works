@@ -147,6 +147,15 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "In the documented desktop flow, a physical security key completes MFA after the Discord username and password.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "inferred",

@@ -166,6 +166,15 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "On personal Claude accounts, the physical key confirms sensitive actions after sign-in.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "yes",
       "evidence": "documented",

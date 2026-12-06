@@ -104,6 +104,15 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "Both credentials on the tested physical key served as second factors after the Coinbase account password.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "inferred",

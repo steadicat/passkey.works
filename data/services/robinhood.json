@@ -156,6 +156,15 @@
       ],
       "checked": "2026-11-28"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "The tested iOS enrollment offers only software passkeys, so there is no passwordless physical-key sign-in to evaluate.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-12-05"
+    },
     "no-password-security-changes": {
       "value": "no",
       "evidence": "inferred",

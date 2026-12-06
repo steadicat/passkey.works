@@ -126,13 +126,14 @@
       "checked": "2026-11"
     },
     "user-verification": {
-      "value": "yes",
-      "evidence": "documented",
-      "note": "The physical-key instructions include entering the security key’s PIN and touching the key.",
+      "value": "na",
+      "evidence": "inferred",
+      "note": "In the tested Client Portal flow, the physical key’s PIN authorizes the second step after the account password.",
       "sources": [
-        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
+        "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm",
+        "https://www.interactivebrokers.com/support/faq/content/activate-use-passkey-1529809028"
       ],
-      "checked": "2026-11"
+      "checked": "2026-12-05"
     },
     "human-recovery": {
       "value": "yes",

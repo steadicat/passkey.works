@@ -191,7 +191,7 @@
         },
         "user-verification": {
           "$ref": "#/$defs/criterionValue",
-          "description": "PIN or biometric checked: Sign-in requires the key’s PIN or biometric, not just a touch."
+          "description": "PIN or biometric for passwordless sign-in: When a passkey on a physical key replaces the account password, the key must verify its user with a PIN or biometric. A touch alone on that flow earns No. If there is no such sign-in, mark this Not applicable, including when the key is only a second factor."
         },
         "password-off": {
           "$ref": "#/$defs/criterionValue",
@@ -271,7 +271,7 @@
         },
         "safe-migration": {
           "$ref": "#/$defs/criterionValue",
-          "description": "Keep access when changing sign-in methods: When you replace keys or recovery methods, the service tells you about any waiting period before you give up your old methods. You keep a working way to sign in or prove ownership throughout the change."
+          "description": "Keep access when changing sign-in methods: When you replace keys or recovery methods, the service tells you about any waiting period before you give up your old methods. You keep a working way to sign in or prove ownership throughout the change. Reviewed sites receive an inferred Yes by default. A service-specific finding takes precedence."
         }
       }
     },

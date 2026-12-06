@@ -135,6 +135,16 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "Cloudflare dashboard sign-in uses the physical key as a second factor after the account password.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "inferred",
