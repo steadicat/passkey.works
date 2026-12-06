@@ -17,7 +17,7 @@
   "summary": "Security keys are a second step after the password on Apple devices and the web; once on, they replace SMS and device codes, but a trusted Apple device can still approve sign-ins.",
   "passkeyMode": "mfa",
   "reviewed": true,
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://support.apple.com/en-us/102637",
     "recovery": "https://support.apple.com/en-us/118574"
@@ -119,6 +119,16 @@
         "https://support.apple.com/en-us/102637"
       ],
       "checked": "2026-11-29"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "With Security Keys enabled, the physical key is requested after account identification and the Apple Account password. It cannot start sign-in on its own.",
+      "sources": [
+        "https://support.apple.com/en-us/102637",
+        "https://account.apple.com/sign-in"
+      ],
+      "checked": "2026-12-05"
     },
     "require-physical-key": {
       "value": "partial",

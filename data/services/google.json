@@ -31,7 +31,7 @@
   "summary": "A FIDO2 passkey signs in on a new computer. Advanced Protection can require a key, while standard two-step verification allows backup codes.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://support.google.com/accounts/answer/13548313?hl=en",
     "recovery": "https://support.google.com/accounts/answer/185834?hl=en"
@@ -185,6 +185,17 @@
       ],
       "checked": "2026-11"
     },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A personal account can configure Advanced Protection with only physical keys for new-device sign-in. An authenticator-app code cannot take the place of a key in that configuration.",
+      "sources": [
+        "https://support.google.com/accounts/answer/7519408?hl=en",
+        "https://support.google.com/accounts/answer/185834?hl=en",
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-12-05"
+    },
     "sms-never-required": {
       "value": "yes",
       "evidence": "documented",
@@ -193,6 +204,17 @@
         "https://support.google.com/accounts/answer/6103523?hl=en"
       ],
       "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A personal account can configure Advanced Protection with only physical keys for new-device sign-in, excluding text codes as an alternative sign-in method.",
+      "sources": [
+        "https://support.google.com/accounts/answer/7519408?hl=en",
+        "https://support.google.com/accounts/answer/185834?hl=en",
+        "https://support.google.com/accounts/answer/6103523?hl=en"
+      ],
+      "checked": "2026-12-05"
     },
     "recovery-all-keys-lost": {
       "value": "yes",
@@ -231,6 +253,17 @@
         "https://support.google.com/accounts/answer/183723?hl=en"
       ],
       "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "With only physical keys enrolled under Advanced Protection, a new-device sign-in requires a key. Losing every key leads to account recovery, so email alone cannot substitute at sign-in.",
+      "sources": [
+        "https://support.google.com/accounts/answer/7519408?hl=en",
+        "https://support.google.com/accounts/answer/185834?hl=en",
+        "https://support.google.com/accounts/answer/7539956?hl=en"
+      ],
+      "checked": "2026-12-05"
     },
     "trusted-contacts": {
       "value": "yes",

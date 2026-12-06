@@ -13,7 +13,7 @@
   "summary": "Coinbase supports passwordless sign-in with device passkeys. Both hardware enrollment options required a password.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification",
     "recovery": "https://help.coinbase.com/en/coinbase/managing-my-account/get-back-into-my-account/account-access"
@@ -84,6 +84,16 @@
         "https://login.coinbase.com/signin"
       ],
       "checked": "2026-11-29"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The web form offers passkey sign-in before email entry, but both credentials enrolled on the tested physical key worked only as second factors after the account password. Neither could start a session on its own.",
+      "sources": [
+        "https://help.coinbase.com/en/coinbase/getting-started/getting-started-with-coinbase/2-step-verification",
+        "https://login.coinbase.com/signin"
+      ],
+      "checked": "2026-12-05"
     },
     "require-physical-key": {
       "value": "yes",

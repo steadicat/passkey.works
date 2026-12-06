@@ -14,7 +14,7 @@
   "summary": "Passkeys, including PIN-protected physical keys, sign in without the password and skip 2FA. The password stays on, and a security key as a second step needs text or app codes set up first.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://help.dropbox.com/account-access/passkey-log-in",
     "recovery": "https://help.dropbox.com/account-access/issues-two-step-verification"
@@ -47,6 +47,16 @@
         "https://help.dropbox.com/account-access/passkey-log-in"
       ],
       "checked": "2026-11"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Dropbox enrolls passkeys for passwordless sign-in and security keys separately for two-step verification. A PIN-protected key enrolled as a passkey signs in and skips two-step verification.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-12-05"
     },
     "three-plus-keys": {
       "value": "yes",
@@ -97,6 +107,15 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Dropbox specifies a PIN-protected physical key for passkey sign-in. The key’s PIN supplies user verification on that route.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "documented",
@@ -126,6 +145,16 @@
       ],
       "checked": "2026-11"
     },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Turning off Dropbox two-step verification removes the authenticator-code method while keeping passkey sign-in available. This also permits password-only sign-in.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication"
+      ],
+      "checked": "2026-12-05"
+    },
     "sms-never-required": {
       "value": "yes",
       "evidence": "inferred",
@@ -145,6 +174,17 @@
         "https://help.dropbox.com/account-access/issues-two-step-verification"
       ],
       "checked": "2026-11"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Text codes belong to optional two-step verification. Turning it off removes that sign-in method while keeping passkey sign-in available.",
+      "sources": [
+        "https://help.dropbox.com/account-access/passkey-log-in",
+        "https://help.dropbox.com/account-access/enable-2-factor-authentication",
+        "https://help.dropbox.com/account-access/issues-two-step-verification"
+      ],
+      "checked": "2026-12-05"
     },
     "email-not-shortcut": {
       "value": "no",

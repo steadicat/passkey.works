@@ -43,7 +43,7 @@
   "summary": "A physical key can sign in on the web, but only one hardware key has been reported to work per account. A password remains available.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872"
   },
@@ -125,6 +125,16 @@
       ],
       "checked": "2026-11"
     },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "With an authenticator app enabled, eBay still accepts the password and app code after hardware passkey enrollment.",
+      "sources": [
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872",
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay"
+      ],
+      "checked": "2026-12-05"
+    },
     "sms-never-required": {
       "value": "yes",
       "evidence": "inferred",
@@ -161,6 +171,16 @@
         "https://www.ebay.com/help/account/protecting-account/multifactor-authentication?id=5475"
       ],
       "checked": "2026-11"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "If the registered key is lost, an account with SMS sign-in enabled can still use a text code. Password sign-in with another enrolled second factor is also available.",
+      "sources": [
+        "https://www.ebay.com/help/account/account-safety/protecting-account?id=4872",
+        "https://www.token2.com/pages/using-token2-fido2-security-keys-with-ebay"
+      ],
+      "checked": "2026-12-05"
     },
     "push-can-turn-off": {
       "value": "yes",

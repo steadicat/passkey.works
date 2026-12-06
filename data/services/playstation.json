@@ -14,7 +14,7 @@
   "summary": "Turning on passkey sign-in replaces the password. Sony warns that some hardware security keys may have issues, and Can't Sign In with Passkey falls back to email or a QR code.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://www.playstation.com/en-us/support/account/set-up-passkey/",
     "recovery": "https://www.playstation.com/en-us/support/account/recover-account/"
@@ -85,6 +85,16 @@
       ],
       "checked": "2026-11"
     },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "In passkey mode the passkey replaces the password. The documented fallback offers email or a QR code, while authenticator codes belong to password-based two-step verification.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/",
+        "https://www.playstation.com/en-us/support/account/2sv-login/"
+      ],
+      "checked": "2026-12-05"
+    },
     "totp-can-turn-off": {
       "value": "yes",
       "evidence": "documented",
@@ -103,6 +113,16 @@
         "https://www.playstation.com/en-us/support/account/set-up-passkey/"
       ],
       "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "With passkey sign-in enabled, the documented fallback offers email or a QR code. SMS two-step verification applies to password sign-in.",
+      "sources": [
+        "https://www.playstation.com/en-us/support/account/set-up-passkey/",
+        "https://www.playstation.com/en-us/support/account/2sv-login/"
+      ],
+      "checked": "2026-12-05"
     },
     "sms-can-turn-off": {
       "value": "yes",

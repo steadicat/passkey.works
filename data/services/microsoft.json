@@ -23,7 +23,7 @@
   "summary": "Passkeys can be saved to a security key and the password can be removed, but email codes (and SMS, being phased out) stay as sign-in methods, and removing any method takes 30 days.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://support.microsoft.com/account-billing/signing-in-with-a-passkey-09a49a86-ca47-406c-8acc-ed0e3c852c6d",
     "recovery": "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code"
@@ -98,6 +98,17 @@
         "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method"
       ],
       "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The documented personal-account setup accepts a security-info email code as a passwordless sign-in method even when a physical passkey is registered. That route bypasses the key.",
+      "sources": [
+        "https://support.microsoft.com/en-us/account-billing/how-to-go-passwordless-with-your-microsoft-account-674ce301-3574-4387-a93d-916751764c43",
+        "https://support.microsoft.com/en-us/account-billing/how-to-use-two-step-verification-with-your-microsoft-account-c7910146-672f-01e9-50a0-93b4585e7eb4",
+        "https://support.microsoft.com/en-us/accounts-billing/manage/removing-a-sign-in-verification-method"
+      ],
+      "checked": "2026-12-05"
     },
     "password-off": {
       "value": "yes",
@@ -206,6 +217,16 @@
         "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code"
       ],
       "checked": "2026-11"
+    },
+    "human-recovery": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "For a personal account with two-step verification on, Microsoft says it cannot restore access after all verification methods and the recovery code are lost.",
+      "sources": [
+        "https://support.microsoft.com/en-us/accounts-billing/manage/how-to-get-a-microsoft-account-recovery-code",
+        "https://support.microsoft.com/help/17875"
+      ],
+      "checked": "2026-12-05"
     },
     "no-security-questions": {
       "value": "yes",

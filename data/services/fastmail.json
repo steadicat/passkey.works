@@ -13,7 +13,7 @@
   "summary": "A physical key alone works on familiar and new devices. A passkey can also verify security changes. Password sign-in stays enabled. Fastmail offers a printable recovery code.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
     "recovery": "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
@@ -87,6 +87,15 @@
       ],
       "checked": "2026-11"
     },
+    "user-verification": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Fastmail accepts older U2F security keys after the password. A touch-only U2F key can complete that sign-in without a PIN or fingerprint.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
+      ],
+      "checked": "2026-12-05"
+    },
     "password-off": {
       "value": "no",
       "evidence": "tested",
@@ -150,6 +159,17 @@
         "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA"
       ],
       "checked": "2026-11"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "With only hardware keys configured for sign-in, email belongs to account recovery. Two-step recovery still requires two independent factors, so the emailed code alone cannot sign in.",
+      "sources": [
+        "https://www.fastmail.help/hc/en-us/articles/360058752374-Using-two-step-verification-2FA",
+        "https://www.fastmail.help/hc/en-us/articles/10351615144335-Passkeys",
+        "https://www.fastmail.help/hc/en-us/articles/360060590613-Passwords"
+      ],
+      "checked": "2026-12-05"
     },
     "no-password-security-changes": {
       "value": "yes",

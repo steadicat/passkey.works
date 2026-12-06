@@ -13,7 +13,7 @@
   "summary": "Opt-in passwordless passkey sign-in on web and in the app, including PIN-protected security keys; up to five passkeys and no SMS, but the password stays as a fallback that still needs 2FA.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://support.kraken.com/articles/passwordless-sign-in",
     "recovery": "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-"
@@ -250,6 +250,18 @@
       ],
       "checked": "2026-11"
     },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Kraken lists passkeys, authenticator codes and the Master Key for sign-in verification. Its new-device approval uses email, so this setup has no app push approval.",
+      "sources": [
+        "https://support.kraken.com/articles/how-to-enable-multiple-2fa",
+        "https://support.kraken.com/articles/360000911823-how-does-two-factor-authentication-2fa-for-sign-in-work-",
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/passwordless-sign-in"
+      ],
+      "checked": "2026-12-05"
+    },
     "no-password-security-changes": {
       "value": "partial",
       "evidence": "documented",
@@ -279,6 +291,16 @@
         "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-"
       ],
       "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Kraken’s listed recovery routes use a previously configured Master Key or a support review with ID. Neither gives a nominated contact authority to recover the account.",
+      "sources": [
+        "https://support.kraken.com/articles/201889308-i-can-t-sign-in-to-my-account-",
+        "https://support.kraken.com/articles/360001330283-account-recovery-photo-arp-instructions"
+      ],
+      "checked": "2026-12-05"
     },
     "recovery-no-instant-bypass": {
       "value": "yes",

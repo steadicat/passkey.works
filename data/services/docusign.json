@@ -13,7 +13,7 @@
   "summary": "On accounts that allow passwordless login, Docusign asks for the email address, then accepts a physical security key and its PIN. Multiple keys can be enrolled, and the account password remains available.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-12-03",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html",
     "recovery": "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=itm1578456659072.html"
@@ -190,6 +190,17 @@
       ],
       "checked": "2026-12-03"
     },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passwordless Login can be set up with a hardware key and a secondary email. That configuration has no enrolled authenticator app to offer as a fallback.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=qhx1578456656946.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=dzo1651694930392.html"
+      ],
+      "checked": "2026-12-05"
+    },
     "sms-never-required": {
       "value": "yes",
       "evidence": "inferred",
@@ -199,6 +210,17 @@
         "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html"
       ],
       "checked": "2026-12-03"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A secondary email can be the sole backup for Passwordless Login. With no phone number registered, the account cannot offer a text code at sign-in.",
+      "sources": [
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=dzo1651694930392.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=aur1651695042741.html",
+        "https://support.docusign.com/s/document-item?bundleId=jux1643235969954&topicId=niw1651694673085.html"
+      ],
+      "checked": "2026-12-05"
     },
     "sms-recovery-off": {
       "value": "yes",

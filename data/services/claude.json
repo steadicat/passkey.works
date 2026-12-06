@@ -13,7 +13,7 @@
   "summary": "Personal Claude accounts sign in with email or Google. A single enrolled passkey can confirm sensitive actions after sign-in.",
   "passkeyMode": "step-up",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://platform.claude.com/docs/en/api/http/compliance/activities/list",
     "recovery": "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
@@ -45,6 +45,16 @@
         "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
       ],
       "checked": "2026-11"
+    },
+    "mobile-web": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Personal Claude.ai accounts offer email or Google for sign-in. The physical key verifies actions inside a session, so it cannot sign in through a mobile browser.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account",
+        "https://platform.claude.com/docs/en/api/http/compliance/activities/list"
+      ],
+      "checked": "2026-12-05"
     },
     "ios-app": {
       "value": "no",
@@ -129,6 +139,24 @@
       ],
       "checked": "2026-11"
     },
+    "usernameless": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The enrolled key is available only after email or Google sign-in, so it cannot identify the account and start a session.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-12-05"
+    },
+    "username-first": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Entering the account email starts email-link sign-in. A non-discoverable security key cannot complete that login because Claude uses the key only inside a session.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-12-05"
+    },
     "require-physical-key": {
       "value": "no",
       "evidence": "inferred",
@@ -164,6 +192,15 @@
         "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
       ],
       "checked": "2026-11"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "After losing the enrolled key, opening the emailed sign-in link on the requesting device immediately restores access to the personal account.",
+      "sources": [
+        "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account"
+      ],
+      "checked": "2026-12-05"
     },
     "federated-can-disconnect": {
       "value": "yes",

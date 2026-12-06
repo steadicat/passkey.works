@@ -15,7 +15,7 @@
   "summary": "Security keys work only as a second factor after the password; TOTP and email 2FA are optional and can be left off, with no SMS.",
   "passkeyMode": "mfa",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
     "recovery": "https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/"
@@ -135,6 +135,16 @@
       ],
       "checked": "2026-11"
     },
+    "password-off": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Cloudflare dashboard security keys are second factors. The documented key configuration still requires the account password at every sign-in.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/",
+        "https://developers.cloudflare.com/learning-paths/application-security/account-security/set-up-2fa/"
+      ],
+      "checked": "2026-12-05"
+    },
     "totp-never-required": {
       "value": "yes",
       "evidence": "documented",
@@ -209,6 +219,15 @@
         "https://developers.cloudflare.com/changelog/post/2025-10-30-email-2FA/"
       ],
       "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The dashboard lists security keys, authenticator codes and email as its two-factor methods. A key-only configuration has no app push approval.",
+      "sources": [
+        "https://developers.cloudflare.com/fundamentals/user-profiles/2fa/"
+      ],
+      "checked": "2026-12-05"
     },
     "no-password-security-changes": {
       "value": "no",

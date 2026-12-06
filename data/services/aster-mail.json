@@ -13,7 +13,7 @@
   "summary": "Physical keys can serve as a second factor on the web. Offline account recovery codes restore the encrypted mailbox.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-28",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://help.astermail.org/articles/security-encryption/password-and-passkeys",
     "recovery": "https://help.astermail.org/articles/security-encryption/recover-your-account"
@@ -93,6 +93,17 @@
         "https://help.astermail.org/articles/getting-started/sign-in"
       ],
       "checked": "2026-11-28"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The web account accepts a physical key as its second factor and lets the authenticator-app method be switched off. The key can complete that step without an app code.",
+      "sources": [
+        "https://help.astermail.org/articles/security-encryption/password-and-passkeys",
+        "https://help.astermail.org/articles/settings/security-settings",
+        "https://help.astermail.org/articles/security-encryption/two-factor-authentication"
+      ],
+      "checked": "2026-12-05"
     },
     "totp-can-turn-off": {
       "value": "yes",

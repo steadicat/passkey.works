@@ -14,7 +14,7 @@
   "summary": "Synced passkeys sign in without a password, but physical keys generally work only as MFA after it; up to 16 keys, and support can't help without backup codes.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord",
     "recovery": "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA"
@@ -260,6 +260,17 @@
       ],
       "checked": "2026-11"
     },
+    "trusted-contacts": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Discord requires a backup code or another enrolled MFA method if the key is lost. A nominated person cannot substitute for either in the documented recovery process.",
+      "sources": [
+        "https://support.discord.com/hc/en-us/articles/219576828-Setting-up-Multi-Factor-Authentication",
+        "https://support.discord.com/hc/en-us/articles/115001221072-How-to-Recover-Your-Discord-Account-When-Locked-Out-of-Multi-Factor-Authentication-MFA",
+        "https://support.discord.com/hc/en-us/articles/218410947-How-to-Reset-or-Change-Your-Forgotten-Password-on-Discord"
+      ],
+      "checked": "2026-12-05"
+    },
     "recovery-no-instant-bypass": {
       "value": "yes",
       "evidence": "documented",
@@ -280,13 +291,14 @@
       "checked": "2026-11"
     },
     "usernameless": {
-      "value": "yes",
-      "evidence": "documented",
-      "note": "Sign in with Passkey prompts for a saved passkey without a username.",
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The desktop passkey button can start sign-in with a saved software passkey. In the recorded physical-key flow, Discord requires the username and password before asking for the key.",
       "sources": [
-        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord"
+        "https://support.discord.com/hc/en-us/articles/25966860846231-Security-Keys-Passkeys-and-Passwordless-Login-on-Discord",
+        "https://discord.com/login"
       ],
-      "checked": "2026-11"
+      "checked": "2026-12-05"
     },
     "push-can-turn-off": {
       "value": "unknown",

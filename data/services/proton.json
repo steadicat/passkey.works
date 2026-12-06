@@ -20,7 +20,7 @@
   "summary": "Security keys are 2FA after the password, and up to four can replace authenticator codes; recovery email or SMS can still reset the password or disable 2FA unless you turn them off.",
   "passkeyMode": "mfa",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://proton.me/support/2fa-security-key",
     "recovery": "https://proton.me/support/set-account-recovery-methods"
@@ -138,6 +138,25 @@
       ],
       "checked": "2026-11"
     },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "The Proton Account two-factor prompt offers a Security key tab. An enrolled key is unavailable on protonvpn.com or in Tor Browser.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key",
+        "https://proton.me/support/2fa-authenticator-app"
+      ],
+      "checked": "2026-12-05"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The Proton Account flow starts with the username and password. A security key used at the second step cannot identify the account to start sign-in.",
+      "sources": [
+        "https://proton.me/support/2fa-security-key"
+      ],
+      "checked": "2026-12-05"
+    },
     "require-physical-key": {
       "value": "yes",
       "evidence": "documented",
@@ -232,6 +251,16 @@
         "https://proton.me/support/email-sms-recovery"
       ],
       "checked": "2026-11"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Proton Account lists a security key or an authenticator code as the second factor. The physical-key configuration has no app push approval.",
+      "sources": [
+        "https://proton.me/support/two-factor-authentication-2fa",
+        "https://proton.me/support/email-sms-recovery"
+      ],
+      "checked": "2026-12-05"
     },
     "no-password-security-changes": {
       "value": "no",

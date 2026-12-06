@@ -15,7 +15,7 @@
   "summary": "The web login offers passkey sign-in. Enrollment is limited to software passkeys in the iOS app.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://robinhood.com/us/en/support/articles/passkeys/",
     "recovery": "https://robinhood.com/us/en/support/articles/how-to-sign-in-to-robinhood-from-a-new-device/"
@@ -83,6 +83,33 @@
         "https://robinhood.com/us/en/support/articles/passkeys/"
       ],
       "checked": "2026-11-28"
+    },
+    "name-each-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The tested iOS enrollment offered only software passkeys. There is no enrolled physical key to give a custom name in that setup.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-12-05"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The tested iOS enrollment cannot register a physical key, so it cannot create an entry labeled with that key’s model.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-12-05"
+    },
+    "remove-one-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Software-only enrollment leaves no registered physical key to select and remove individually.",
+      "sources": [
+        "https://robinhood.com/us/en/support/articles/passkeys/"
+      ],
+      "checked": "2026-12-05"
     },
     "key-option-easy": {
       "value": "no",

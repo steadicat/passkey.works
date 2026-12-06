@@ -15,7 +15,7 @@
   "summary": "Desktop enrollment supports at least three USB-C keys and custom names. Desktop web sign-in offered no physical-key prompt.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-28",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://www.americanexpress.com/us/customer-service/faq.passkeys.html",
     "recovery": "https://www.americanexpress.com/us/customer-service/faq.online-mobile-user-id-password.html"
@@ -123,6 +123,16 @@
         "https://www.americanexpress.com/en-us/account/login"
       ],
       "checked": "2026-11-28"
+    },
+    "username-first": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The tested U.S. desktop login offered no physical key after User ID and password entry. A non-discoverable USB-C key therefore had no username-first sign-in route there.",
+      "sources": [
+        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html",
+        "https://www.americanexpress.com/en-us/account/login"
+      ],
+      "checked": "2026-12-05"
     },
     "password-off": {
       "value": "unknown",

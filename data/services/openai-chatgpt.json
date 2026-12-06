@@ -14,7 +14,7 @@
   "summary": "Eligible personal ChatGPT accounts can sign in with a physical passkey. Advanced Account Security can require hardware keys and disable password, SMS and email sign-in.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
     "recovery": "https://help.openai.com/en/articles/20001221-advanced-account-security"
@@ -234,13 +234,14 @@
       "checked": "2026-11-27"
     },
     "usernameless": {
-      "value": "unknown",
-      "note": "The web sign-in form asks for an email address. OpenAI says the passkey prompt follows that step. Starting directly from a physical key is unverified.",
+      "value": "no",
+      "evidence": "inferred",
+      "note": "On the documented personal-account web flow, ChatGPT requests the account email before offering the physical passkey. The key cannot start that sign-in before email entry.",
       "sources": [
         "https://help.openai.com/en/articles/20001039-passkeys-to-secure-your-openai-account",
         "https://auth.openai.com/log-in"
       ],
-      "checked": "2026-11-27"
+      "checked": "2026-12-05"
     },
     "totp-can-turn-off": {
       "value": "yes",
@@ -293,12 +294,13 @@
       "checked": "2026-11-27"
     },
     "no-password-security-changes": {
-      "value": "unknown",
-      "note": "OpenAI verifies the new email address with a code. Its guide mentions a separate sign-in check without saying which methods it accepts. People who signed up through Google, Apple, or Microsoft must first add an OpenAI password. Whether a physical key can authorize security changes is unverified.",
+      "value": "no",
+      "evidence": "inferred",
+      "note": "A personal account created with Google, Apple or Microsoft must add an OpenAI password before changing its email. A physical passkey alone cannot authorize that change on this setup.",
       "sources": [
         "https://help.openai.com/en/articles/4936827-changing-your-openai-account-email-address"
       ],
-      "checked": "2026-11-27"
+      "checked": "2026-12-05"
     }
   },
   "signIn": {

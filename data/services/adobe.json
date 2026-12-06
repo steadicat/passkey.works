@@ -13,7 +13,7 @@
   "summary": "Passkeys, including FIDO2 USB security keys, sign in without the password. Password sign-in stays available, and emailed or texted codes reset the password.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html",
     "recovery": "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-to-adobe-account.html"
@@ -65,6 +65,15 @@
         "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html"
       ],
       "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Adobe’s documented web flow asks for the account email before offering the USB passkey. That flow requires entering an identifier.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/sign-in-methods/use-passkeys-signing-in-to-adobe-account.html"
+      ],
+      "checked": "2026-12-05"
     },
     "require-physical-key": {
       "value": "no",
@@ -162,6 +171,16 @@
         "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-with-two-step-verification.html"
       ],
       "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Adobe lists the account email, phone and Account Access app as recovery methods. None gives a nominated person authority to restore access.",
+      "sources": [
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-to-adobe-account.html",
+        "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/cant-sign-in-with-two-step-verification.html"
+      ],
+      "checked": "2026-12-05"
     },
     "no-security-questions": {
       "value": "yes",

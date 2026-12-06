@@ -11,22 +11,24 @@
     "social"
   ],
   "regions": [],
-  "summary": "Security keys can be the only second step on web, iOS and Android; passkeys are app-only and documented as synced, and the password can't be removed.",
+  "summary": "The tested x.com passkey prompts offered only software storage. A physical key can be the sole second factor on the web, iOS and Android. The account password stays enabled.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://help.x.com/en/managing-your-account/how-to-use-passkey",
     "recovery": "https://help.x.com/en/managing-your-account/issues-with-login-authentication"
   },
   "criteria": {
     "no-password-familiar": {
-      "value": "unknown",
-      "note": "X documents passkeys only in the iOS and Android apps and describes them as iCloud Keychain passkeys; whether one on a physical key works isn't stated.",
+      "value": "no",
+      "evidence": "inferred",
+      "note": "One x.com enrollment prompt offered 1Password. Chrome offered Apple Passwords and the Chrome profile. Neither offered a YubiKey, so this setup could not register one for passwordless sign-in.",
       "sources": [
-        "https://help.x.com/en/managing-your-account/how-to-use-passkey"
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey",
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
       ],
-      "checked": "2026-11"
+      "checked": "2026-12-05"
     },
     "no-password-new-device": {
       "value": "unknown",
@@ -37,12 +39,14 @@
       "checked": "2026-11"
     },
     "no-extra-step": {
-      "value": "unknown",
-      "note": "Docs don't say whether a passkey sign-in still asks for two-factor.",
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The tested x.com enrollment offered only software storage for passkeys. A YubiKey registered for two-factor authentication still follows the account password, so it cannot complete sign-in by itself.",
       "sources": [
-        "https://help.x.com/en/managing-your-account/how-to-use-passkey"
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey",
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
       ],
-      "checked": "2026-11"
+      "checked": "2026-12-05"
     },
     "web": {
       "value": "yes",
@@ -116,6 +120,16 @@
         "https://help.x.com/en/managing-your-account/two-factor-authentication"
       ],
       "checked": "2026-11"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The tested x.com setup could register the YubiKey only as a second factor. It cannot start a session before account identification.",
+      "sources": [
+        "https://help.x.com/en/managing-your-account/how-to-use-passkey",
+        "https://help.x.com/en/managing-your-account/two-factor-authentication"
+      ],
+      "checked": "2026-12-05"
     },
     "require-physical-key": {
       "value": "yes",
@@ -201,22 +215,24 @@
       "checked": "2026-11"
     },
     "email-not-shortcut": {
-      "value": "unknown",
-      "note": "No page says whether an emailed code can stand in for the key at login; email password reset is documented as recovery.",
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "With a security key as the sole two-factor method, email can reset the account password. It is not an alternative to the key at the normal sign-in prompt.",
       "sources": [
+        "https://help.x.com/en/managing-your-account/two-factor-authentication",
         "https://help.x.com/en/managing-your-account/forgotten-or-lost-password-reset"
       ],
-      "checked": "2026-11"
+      "checked": "2026-12-05"
     },
     "no-password-security-changes": {
       "value": "no",
-      "evidence": "documented",
-      "note": "Adding a security key or opening passkey settings asks for your password.",
+      "evidence": "tested",
+      "note": "X requires the account password before adding a YubiKey. X also documents a password prompt when opening passkey settings.",
       "sources": [
         "https://help.x.com/en/managing-your-account/two-factor-authentication",
         "https://help.x.com/en/managing-your-account/how-to-use-passkey"
       ],
-      "checked": "2026-11"
+      "checked": "2026-12-05"
     },
     "recovery-all-keys-lost": {
       "value": "yes",

@@ -13,7 +13,7 @@
   "summary": "A passkey on a FIDO2 security key can sign in without a password. Using passkeys as a second factor after a password requires a separately registered 2FA method. Security changes ask for the account password.",
   "passkeyMode": "both",
   "reviewed": true,
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://docs.gitlab.com/auth/passkeys/",
     "recovery": "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
@@ -262,6 +262,17 @@
         "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/"
       ],
       "checked": "2026-11"
+    },
+    "trusted-contacts": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "GitLab.com lists backup codes, other enrolled factors and, for paid accounts, a Support reset. The listed routes give no recovery role to a nominated contact.",
+      "sources": [
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication/",
+        "https://docs.gitlab.com/user/profile/account/two_factor_authentication_troubleshooting/",
+        "https://docs.gitlab.com/auth/passkeys/"
+      ],
+      "checked": "2026-12-05"
     },
     "no-security-questions": {
       "value": "yes",

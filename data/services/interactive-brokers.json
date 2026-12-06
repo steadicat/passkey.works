@@ -13,7 +13,7 @@
   "summary": "Individual Client Portal sign-in requires a username and password. A physical security key completes the second step.",
   "passkeyMode": "mfa",
   "reviewed": true,
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm",
     "recovery": "https://www.interactivebrokers.com/support/faq/content/1136195828"
@@ -188,6 +188,16 @@
         "https://www.ibkrguides.com/clientportal/sls/using-passkey.htm"
       ],
       "checked": "2026-11"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "On the tested Client Portal account, authenticator codes stayed available alongside the physical keys, and the portal offered no way to remove that method. A password and code could still complete sign-in.",
+      "sources": [
+        "https://www.interactivebrokers.com/support/faq/content/passkey-not-being-accepted-regain-1436625673",
+        "https://www.interactivebrokers.com/support/faq/content/am-still-being-asked-authentication-649485237"
+      ],
+      "checked": "2026-12-05"
     }
   },
   "signIn": {

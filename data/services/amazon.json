@@ -31,7 +31,7 @@
   "summary": "On the web, a physical key replaces the Amazon password. With authenticator-app two-step verification enabled, sign-in also requires a code from the app. Amazon Shopping and Kindle on iOS do not accept physical security keys.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-11-28",
+  "lastChecked": "2026-12-05",
   "docs": {
     "passkeys": "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p",
     "recovery": "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light"
@@ -104,6 +104,17 @@
       ],
       "checked": "2026-11"
     },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "The retail web login offers a passkey button that opens the key chooser. Amazon Shopping and Kindle on iOS offered no physical-key option.",
+      "sources": [
+        "https://www.aboutamazon.com/news/retail/amazon-passwordless-sign-in-passkey",
+        "https://www.token2.com/site/page/using-token2-security-keys-with-amazon-com",
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TsfzMlkp9pNh0GzriE"
+      ],
+      "checked": "2026-12-05"
+    },
     "require-physical-key": {
       "value": "no",
       "evidence": "inferred",
@@ -133,6 +144,27 @@
       ],
       "checked": "2026-11-28"
     },
+    "totp-no-fallback": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "On a retail account with authenticator-app two-step verification, the password and app code remain a sign-in route after adding a passkey.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light",
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p",
+        "https://digprjsurvey.amazon.com/csad/help/node/GAM5QWMWMTFCHEQT"
+      ],
+      "checked": "2026-12-05"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Turning off two-step verification removes the authenticator-code requirement. It also leaves the account password usable on its own.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light",
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p"
+      ],
+      "checked": "2026-12-05"
+    },
     "sms-never-required": {
       "value": "partial",
       "evidence": "inferred",
@@ -142,6 +174,29 @@
         "https://www.aboutamazon.in/news/customer-trust/amazon-shopping-account-security"
       ],
       "checked": "2026-11"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "On a retail account using SMS for two-step verification, the password and text code remain a sign-in route after adding a passkey.",
+      "sources": [
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light",
+        "https://www.aboutamazon.in/news/customer-trust/amazon-shopping-account-security",
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p",
+        "https://digprjsurvey.amazon.com/csad/help/node/GAM5QWMWMTFCHEQT"
+      ],
+      "checked": "2026-12-05"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Turning off two-step verification removes SMS as its second step. The account password can then sign in on its own.",
+      "sources": [
+        "https://digprjsurvey.amazon.co.uk/csad/help/node/TPphmhSWBgcI9Ak87p",
+        "https://digprjsurvey.amazon.com/csad/help/node/GU3SL3GTHLHPDQ2H?theme=light",
+        "https://www.aboutamazon.in/news/customer-trust/amazon-shopping-account-security"
+      ],
+      "checked": "2026-12-05"
     },
     "email-not-shortcut": {
       "value": "no",
