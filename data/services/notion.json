@@ -2,21 +2,438 @@
   "$schema": "../schema.json",
   "name": "Notion",
   "slug": "notion",
-  "url": "https://notion.so",
+  "url": "https://www.notion.com",
   "domains": [
+    "notion.com",
+    "app.notion.com",
     "notion.so"
   ],
   "categories": [
+    "task",
     "communication"
   ],
   "regions": [],
+  "summary": "Notion accepts FIDO2 security keys and synced passkeys without a password. An emailed code can still sign you in if you lose every key.",
   "passkeyMode": "passwordless",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-12-12",
   "docs": {
-    "passkeys": "https://www.notion.com/help/passkeys"
+    "passkeys": "https://www.notion.com/help/passkeys",
+    "recovery": "https://www.notion.com/help/cant-log-in"
   },
-  "criteria": {},
-  "signIn": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A FIDO2 security key such as a YubiKey can sign in on the web without a Notion password.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://github.com/steadicat/passkey.works/issues/12"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-password-new-device": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "After a computer reformat, a USB YubiKey alone signed in on the web. The reformat implies a fresh browser profile. Notion’s new-device email is an alert that needs no response.",
+      "sources": [
+        "https://www.reddit.com/r/Notion/comments/1xba6h4/notion_locked_me_out_of_my_account_over_a_dead/",
+        "https://www.notion.com/help/log-in-and-out"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-extra-step": {
+      "value": "unknown",
+      "note": "A USB YubiKey completed web sign-in without a code. Whether Notion can ask for another check on a sign-in flagged as unusual is unclear.",
+      "sources": [
+        "https://www.reddit.com/r/Notion/comments/1xba6h4/notion_locked_me_out_of_my_account_over_a_dead/",
+        "https://www.notion.com/blog/making-password-login-safer-on-notion",
+        "https://www.notion.com/help/log-in-and-out"
+      ],
+      "checked": "2026-12-12"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "reported",
+      "detail": "USB",
+      "note": "A USB YubiKey enrolled from the mobile app signed in on the web without a password or email code.",
+      "sources": [
+        "https://www.reddit.com/r/Notion/comments/1xba6h4/notion_locked_me_out_of_my_account_over_a_dead/",
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "mobile-web": {
+      "value": "unknown",
+      "note": "Notion documents mobile passkey setup. Sign-in with a physical key over USB or NFC in a mobile browser is unconfirmed.",
+      "sources": [
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "ios-app": {
+      "value": "unknown",
+      "note": "Notion supports passkey setup on mobile. The USB YubiKey report covers web sign-in and does not establish iOS app sign-in.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.reddit.com/r/Notion/comments/1xba6h4/notion_locked_me_out_of_my_account_over_a_dead/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "android-app": {
+      "value": "unknown",
+      "note": "The mobile enrollment report does not identify the phone’s operating system or confirm Android app sign-in with the YubiKey.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.reddit.com/r/Notion/comments/1xba6h4/notion_locked_me_out_of_my_account_over_a_dead/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Passkey settings describe signing in without a password. A separate two-step verification setting offers authenticator or text codes for password login.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/two-step-verification"
+      ],
+      "checked": "2026-12-12"
+    },
+    "three-plus-keys": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "Up to 5 passkeys total",
+      "note": "Notion allows five passkeys per account and includes FIDO2 keys in that limit. With no separate hardware limit listed, three slots can hold distinct physical keys.",
+      "sources": [
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The web enrollment guide shows an editable name for an iCloud passkey. Physical keys use the same passkey list, so the same naming control should apply.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://images.ctfassets.net/spoqsaf9291f/6gYkCcPaf8sDoQKUfduXl7/c4d0692837ac2f019a843577626c3d2f/create_passkey.gif"
+      ],
+      "checked": "2026-12-12"
+    },
+    "automatic-key-name": {
+      "value": "unknown",
+      "note": "Notion’s example shows an iCloud Keychain label. It does not show the default name for a physical key.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://images.ctfassets.net/spoqsaf9291f/6gYkCcPaf8sDoQKUfduXl7/c4d0692837ac2f019a843577626c3d2f/create_passkey.gif"
+      ],
+      "checked": "2026-12-12"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Manage passkeys lets you delete a single registration on web, desktop or mobile.",
+      "sources": [
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "key-option-easy": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The Passkey button on the web login page opens the passkey chooser directly.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://app.notion.com/login"
+      ],
+      "checked": "2026-12-12"
+    },
+    "key-option-always-shown": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The web login page shows Passkey before it knows the account, so the button is available even in a fresh browser.",
+      "sources": [
+        "https://app.notion.com/login",
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Selecting Passkey starts sign-in without entering an email address.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://app.notion.com/login"
+      ],
+      "checked": "2026-12-12"
+    },
+    "username-first": {
+      "value": "unknown",
+      "note": "The Passkey button works before email entry. Notion does not say whether entering an email first enables a non-discoverable key.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/log-in-and-out",
+        "https://www.notion.com/help/two-step-verification"
+      ],
+      "checked": "2026-12-12"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "An emailed code can still sign in after key enrollment. Workspace owners also cannot require passkeys.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/log-in-and-out"
+      ],
+      "checked": "2026-12-12"
+    },
+    "user-verification": {
+      "value": "unknown",
+      "note": "Notion describes biometric confirmation on phones and computers. It does not specify whether a physical key must verify a PIN or fingerprint.",
+      "sources": [
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "password-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "A password is optional at signup. Account settings let you remove an existing password and keep using passkeys.",
+      "sources": [
+        "https://www.notion.com/help/account-settings",
+        "https://www.notion.com/help/passkeys",
+        "https://github.com/steadicat/passkey.works/issues/12"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Authenticator codes are a second step for password login. A physical passkey can sign in without a password or app code.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/blog/making-password-login-safer-on-notion"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "A passwordless account cannot enroll an authenticator app. An app code becomes an alternative only if you set a password and add the app.",
+      "sources": [
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can remove an authenticator if another verification method remains. Some regions allow only authenticators for password login.",
+      "sources": [
+        "https://www.notion.com/help/two-step-verification"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Text codes belong to password login. A physical passkey can sign in without a phone number.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/blog/making-password-login-safer-on-notion"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Passkey enrollment alone leaves no text-code fallback. Text verification requires a password and a separately registered phone number.",
+      "sources": [
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "You can delete the phone number used for two-step verification while keeping an authenticator app.",
+      "sources": [
+        "https://www.notion.com/help/two-step-verification"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-recovery-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "You can remove all verification numbers. Notion sends password resets to email, leaving no text-message recovery route.",
+      "sources": [
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/help/cant-log-in"
+      ],
+      "checked": "2026-12-12"
+    },
+    "email-not-shortcut": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "On a passwordless account, a code sent to the account email can sign in instead of the physical key.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/log-in-and-out"
+      ],
+      "checked": "2026-12-12"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Notion lists app codes and text messages as second steps. Its sign-in methods include no push approval.",
+      "sources": [
+        "https://www.notion.com/help/log-in-and-out",
+        "https://www.notion.com/help/two-step-verification"
+      ],
+      "checked": "2026-12-12"
+    },
+    "federated-can-disconnect": {
+      "value": "partial",
+      "evidence": "inferred",
+      "note": "Apple settings let you unlink Notion. Google and Microsoft sign-in remain available while the account email matches.",
+      "sources": [
+        "https://www.notion.com/help/log-in-and-out",
+        "https://www.notion.com/help/account-settings"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "documented",
+      "note": "Changing two-step methods requires an active second factor. Without a password, changing the account email can still require access to the old inbox.",
+      "sources": [
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/help/cant-log-in"
+      ],
+      "checked": "2026-12-12"
+    },
+    "session-review": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "The device list shows active sessions and lets you sign out any one of them remotely.",
+      "sources": [
+        "https://www.notion.com/help/log-in-and-out"
+      ],
+      "checked": "2026-12-12"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "After losing every passkey, you can sign in with an emailed code or a linked Google or Apple account.",
+      "sources": [
+        "https://www.notion.com/help/passkeys"
+      ],
+      "checked": "2026-12-12"
+    },
+    "offline-recovery-codes": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Setting up two-step verification issues six single-use backup codes. Each can replace a missing second factor after password entry.",
+      "sources": [
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/blog/making-password-login-safer-on-notion"
+      ],
+      "checked": "2026-12-12"
+    },
+    "trusted-contacts": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The recovery options use your email, another login provider, backup codes or support. None lets you nominate a recovery contact.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/two-step-verification",
+        "https://www.notion.com/help/cant-log-in"
+      ],
+      "checked": "2026-12-12"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Notion support restored access to an account after reviewing proof of ownership when the university mailbox was deleted.",
+      "sources": [
+        "https://www.reddit.com/r/Notion/comments/16lqmy9/lost_access_to_email_2fa_codes_not_much_support/",
+        "https://www.notion.com/help/cant-log-in"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-security-questions": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The documented account setup, sign-in and recovery flows use email verification, passkeys or codes without reusable security answers.",
+      "sources": [
+        "https://www.notion.com/help/account-settings",
+        "https://www.notion.com/help/log-in-and-out",
+        "https://www.notion.com/help/cant-log-in"
+      ],
+      "checked": "2026-12-12"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "An emailed login code restores access to a passwordless account immediately after key loss, with no waiting period.",
+      "sources": [
+        "https://www.notion.com/help/passkeys",
+        "https://www.notion.com/help/log-in-and-out"
+      ],
+      "checked": "2026-12-12"
+    },
+    "safe-migration": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "During the move to notion.com, some accounts could add a replacement passkey while signed in. An existing notion.so YubiKey failed, and an account without email access lost its synced passkey login.",
+      "sources": [
+        "https://www.reddit.com/r/passkey/comments/1tup850/notion_requires_new_passkeys/",
+        "https://www.reddit.com/r/Notion/comments/1u2ryit/warning_for_those_with_permanent_passwords_and/"
+      ],
+      "checked": "2026-12-12"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "documented",
+        "note": "The web login page accepts a passkey stored on a FIDO2 security key without the account password.",
+        "sources": [
+          "https://www.notion.com/help/passkeys"
+        ],
+        "checked": "2026-12-12"
+      },
+      "synced": {
+        "outcome": "works",
+        "evidence": "documented",
+        "note": "The web login page also accepts synced passkeys from iCloud Keychain or a password manager.",
+        "sources": [
+          "https://www.notion.com/help/passkeys",
+          "https://github.com/steadicat/passkey.works/issues/12"
+        ],
+        "checked": "2026-12-12"
+      }
+    },
+    "desktop-fresh": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "inferred",
+        "note": "A USB YubiKey alone signed in on the web after a computer reformat, which implies a fresh browser profile.",
+        "sources": [
+          "https://www.reddit.com/r/Notion/comments/1xba6h4/notion_locked_me_out_of_my_account_over_a_dead/",
+          "https://www.notion.com/help/log-in-and-out"
+        ],
+        "checked": "2026-12-12"
+      }
+    }
+  },
+  "migration": "Keep a session open and check that you can receive email at your account address. If you still have a `notion.so` passkey, register a new passkey on `notion.com` and check it in a fresh browser before removing the old one. Removing your password leaves email sign-in available.",
+  "notes": "This review covers accounts without enforced single sign-on. Notion requires two-step verification when you set or change a password and is phasing it in for existing passwords. Passkeys work with or without a password.",
   "imported": [
     {
       "from": "2fa-directory",
