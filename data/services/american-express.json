@@ -12,41 +12,52 @@
   "regions": [
     "us"
   ],
-  "summary": "Desktop enrollment supports at least three USB-C keys and custom names. Desktop web sign-in offered no physical-key prompt.",
+  "summary": "In desktop Chrome, a physical key replaced the password through User ID autofill. Amex then required a code by text or email. The key didn’t work in Safari.",
   "passkeyMode": "passwordless",
   "reviewed": true,
-  "lastChecked": "2026-12-05",
+  "lastChecked": "2026-12-11",
   "docs": {
     "passkeys": "https://www.americanexpress.com/us/customer-service/faq.passkeys.html",
     "recovery": "https://www.americanexpress.com/us/customer-service/faq.online-mobile-user-id-password.html"
   },
   "criteria": {
     "no-password-familiar": {
-      "value": "no",
+      "value": "partial",
       "evidence": "tested",
-      "note": "The familiar desktop browser offered no USB-C key option at sign-in.",
+      "note": "The physical key replaced the Amex password in desktop Chrome. The same sign-in did not work in Safari.",
       "sources": [
         "https://www.americanexpress.com/en-us/account/login"
       ],
-      "checked": "2026-11-28"
+      "checked": "2026-12-11"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "Amex checks saved devices less often. Whether a physical key alone can sign in from a fresh browser profile is unverified.",
+      "sources": [
+        "https://www.americanexpress.com/en-us/security/",
+        "https://www.americanexpress.com/en-us/account/login"
+      ],
+      "checked": "2026-12-11"
     },
     "no-extra-step": {
       "value": "no",
-      "evidence": "inferred",
-      "note": "Desktop sign-in required the password. No physical-key prompt appeared.",
+      "evidence": "tested",
+      "note": "After accepting the physical key in desktop Chrome, Amex required a verification code by text message or email.",
       "sources": [
-        "https://www.americanexpress.com/en-us/account/login"
+        "https://www.americanexpress.com/en-us/account/login",
+        "https://www.americanexpress.com/en-us/security/"
       ],
-      "checked": "2026-11-28"
+      "checked": "2026-12-11"
     },
     "web": {
-      "value": "no",
+      "value": "yes",
       "evidence": "tested",
-      "note": "Desktop USB-C enrollment succeeded. Web sign-in offered no key prompt before or after password entry.",
+      "note": "Desktop Chrome accepted an enrolled physical key through passkey autofill. Physical-key sign-in failed in Safari.",
       "sources": [
+        "https://www.americanexpress.com/en-us/account/login",
         "https://www.americanexpress.com/us/customer-service/faq.passkeys.html"
       ],
-      "checked": "2026-11-28"
+      "checked": "2026-12-11"
     },
     "ios-app": {
       "value": "no",
@@ -102,37 +113,39 @@
     "key-option-easy": {
       "value": "no",
       "evidence": "tested",
-      "note": "The User ID field supports passkey autofill. The tested desktop form had no visible passkey button or USB-C key option.",
+      "note": "Amex has no visible passkey button. In desktop Chrome, the physical key is behind “Use Passkey from Another Device” in the User ID field’s autofill menu.",
       "sources": [
         "https://www.americanexpress.com/en-us/account/login"
       ],
-      "checked": "2026-11-28"
+      "checked": "2026-12-11"
     },
     "key-option-always-shown": {
       "value": "no",
       "evidence": "tested",
-      "note": "No USB-C key option appeared on the desktop login form, including after password entry.",
-      "sources": [],
-      "checked": "2026-11-28"
-    },
-    "usernameless": {
-      "value": "no",
-      "evidence": "tested",
-      "note": "The desktop login offered no physical-key option before User ID entry.",
+      "note": "The desktop form relies on passkey autofill (conditional mediation). Chrome offered a working physical-key option. Safari didn’t.",
       "sources": [
         "https://www.americanexpress.com/en-us/account/login"
       ],
-      "checked": "2026-11-28"
+      "checked": "2026-12-11"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "tested",
+      "note": "Desktop Chrome offered physical-key sign-in with the User ID field empty.",
+      "sources": [
+        "https://www.americanexpress.com/en-us/account/login"
+      ],
+      "checked": "2026-12-11"
     },
     "username-first": {
       "value": "no",
       "evidence": "inferred",
-      "note": "The tested U.S. desktop login offered no physical key after User ID and password entry. A non-discoverable USB-C key therefore had no username-first sign-in route there.",
+      "note": "Passkey autofill requires a discoverable credential. The desktop form offered no separate key prompt after User ID entry, leaving no route for a non-discoverable key.",
       "sources": [
-        "https://www.americanexpress.com/us/customer-service/faq.passkeys.html",
+        "https://github.com/w3c/webauthn/blob/main/explainers/conditional-ui.md",
         "https://www.americanexpress.com/en-us/account/login"
       ],
-      "checked": "2026-12-05"
+      "checked": "2026-12-11"
     },
     "password-off": {
       "value": "unknown",
@@ -156,13 +169,13 @@
   "signIn": {
     "desktop-known": {
       "hardware": {
-        "outcome": "not-offered",
+        "outcome": "extra-step",
         "evidence": "tested",
-        "note": "No USB-C key prompt appeared before or after User ID and password entry.",
+        "note": "Chrome accepted the physical key without a password, then required a code by text or email. Physical-key sign-in failed in Safari.",
         "sources": [
           "https://www.americanexpress.com/en-us/account/login"
         ],
-        "checked": "2026-11-28"
+        "checked": "2026-12-11"
       }
     }
   },

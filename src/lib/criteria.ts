@@ -147,7 +147,7 @@ export const CRITERIA = [
     scored: true,
     label: 'Key option is easy to pick',
     definition:
-      'When several sign-in methods are offered, one is clearly the physical key or passkey, and choosing it goes straight to the key prompt.',
+      'When several sign-in methods are offered, the site clearly labels the physical key or passkey option. Choosing it opens the key prompt directly. If autofill is the only way to start passkey sign-in, the site earns No.',
   }),
   c({
     id: 'key-option-always-shown',

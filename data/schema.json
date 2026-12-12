@@ -171,7 +171,7 @@
         },
         "key-option-easy": {
           "$ref": "#/$defs/criterionValue",
-          "description": "Key option is easy to pick: When several sign-in methods are offered, one is clearly the physical key or passkey, and choosing it goes straight to the key prompt."
+          "description": "Key option is easy to pick: When several sign-in methods are offered, the site clearly labels the physical key or passkey option. Choosing it opens the key prompt directly. If autofill is the only way to start passkey sign-in, the site earns No."
         },
         "key-option-always-shown": {
           "$ref": "#/$defs/criterionValue",
