@@ -2,7 +2,7 @@
   "$schema": "../schema.json",
   "name": "Chase",
   "slug": "chase",
-  "url": "https://chase.com",
+  "url": "https://www.chase.com/",
   "domains": [
     "chase.com"
   ],
@@ -12,14 +12,355 @@
   "regions": [
     "us"
   ],
+  "summary": "Chase.com supports device and synced passkeys. In Chrome on Windows 11, a YubiKey 5C NFC stored the credential, but Chase rejected enrollment.",
   "passkeyMode": "passwordless",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-12-12",
   "docs": {
-    "passkeys": "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect"
+    "passkeys": "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+    "recovery": "https://www.chase.com/personal/convenience-tools/account-security"
   },
-  "criteria": {},
-  "signIn": {},
-  "notes": "Passkeys only work on the web.",
+  "criteria": {
+    "no-password-familiar": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Chase rejected the YubiKey 5C NFC at enrollment, so it cannot replace the password even in the same Chrome profile on Windows 11.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1wbjphc/anyone_get_yubikey_passkey_working_for_chase_bank/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-password-new-device": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "A fresh browser cannot sign in with the YubiKey because Chase never registered its credential.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1wbjphc/anyone_get_yubikey_passkey_working_for_chase_bank/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-extra-step": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The unregistered YubiKey cannot complete sign-in on its own. Chase also checks first-time and unusual sign-ins by app notification or one-time code.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.chase.com/digital/resources/privacy-security"
+      ],
+      "checked": "2026-12-12"
+    },
+    "web": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "In Chrome on Windows 11, Chase set authenticatorAttachment to “platform”. Yubico Authenticator showed the passkey on the YubiKey 5C NFC, but Chase rejected registration with “It looks like something went wrong. Try adding a passkey again.”",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1wbjphc/anyone_get_yubikey_passkey_working_for_chase_bank/"
+      ],
+      "checked": "2026-12-06"
+    },
+    "mobile-web": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Chase limits passkeys to device authenticators and synced password managers, leaving no registered physical key for mobile browsers.",
+      "sources": [
+        "https://www.reddit.com/r/yubikey/comments/1wbjphc/anyone_get_yubikey_passkey_working_for_chase_bank/",
+        "https://github.com/steadicat/passkey.works/issues/10"
+      ],
+      "checked": "2026-12-12"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Chase limits passkeys to the web. The iOS app uses Face ID or Touch ID for biometric sign-in.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security",
+        "https://github.com/2factorauth/passkeys/blob/master/entries/c/chase.com.json"
+      ],
+      "checked": "2026-12-12"
+    },
+    "android-app": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Passkeys work only on the web. The Android app offers fingerprint and face recognition on the phone.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security",
+        "https://github.com/2factorauth/passkeys/blob/master/entries/c/chase.com.json"
+      ],
+      "checked": "2026-12-12"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "unknown",
+      "note": "Chase describes passkeys as password replacements. The enrollment error gave no reason for rejecting the YubiKey, and the setup labels are unverified.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+        "https://github.com/steadicat/passkey.works/issues/10"
+      ],
+      "checked": "2026-12-12"
+    },
+    "three-plus-keys": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "An earlier report of adding multiple YubiKeys found no way to use them at sign-in. In Chrome on Windows 11, even one YubiKey 5C NFC failed to enroll.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1ncr85m/comment/o6ronca/",
+        "https://www.reddit.com/r/yubikey/comments/1wbjphc/anyone_get_yubikey_passkey_working_for_chase_bank/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "name-each-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Failed enrollment leaves no YubiKey entry to name in Chase settings.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1ncr85m/comment/o6ronca/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "automatic-key-name": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Chase cannot label the YubiKey by model because it never adds the credential to the account.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1ncr85m/comment/o6ronca/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "remove-one-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The credential appears on the YubiKey only. Chase has no registered key to remove individually.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1ncr85m/comment/o6ronca/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "key-option-easy": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "“Passwordless sign in” opens a passkey prompt, but the rejected YubiKey cannot be selected as a registered credential.",
+      "sources": [
+        "https://www.chase.com/",
+        "https://www.reddit.com/r/Bitwarden/comments/1rjfuty/chase_passkey_success/",
+        "https://github.com/steadicat/passkey.works/issues/10"
+      ],
+      "checked": "2026-12-12"
+    },
+    "key-option-always-shown": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "The Chase homepage shows a “Passwordless sign in” button. Other web sign-in forms offered passkeys only through autofill or omitted the option entirely.",
+      "sources": [
+        "https://www.chase.com/",
+        "https://www.reddit.com/r/Chase/comments/1rju1tb/passkey_rollout_update/",
+        "https://www.reddit.com/r/Bitwarden/comments/1rjfuty/chase_passkey_success/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "usernameless": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The passkey saved on the YubiKey cannot identify the account because Chase rejected it.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10"
+      ],
+      "checked": "2026-12-12"
+    },
+    "username-first": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Chase requests a platform authenticator. Its separate two-step options use codes or app approval, leaving no route for a non-discoverable FIDO key after username entry.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+        "https://github.com/2factorauth/twofactorauth/blob/master/entries/c/chase.com.json"
+      ],
+      "checked": "2026-12-12"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Chase’s agreement mentions security keys for some services. Personal accounts use codes or app approval for two-step verification. The listed RSA SecurID token cannot enforce a FIDO key requirement.",
+      "sources": [
+        "https://www.chase.com/content/dam/legal-agreements/library/en/dsa_la/versions/dsa_la.pdf#page=17",
+        "https://www.chase.com/digital/resources/privacy-security",
+        "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+        "https://github.com/2factorauth/twofactorauth/blob/master/entries/c/chase.com.json"
+      ],
+      "checked": "2026-12-12"
+    },
+    "user-verification": {
+      "value": "na",
+      "evidence": "inferred",
+      "note": "Chase rejected the YubiKey at enrollment, so there is no passwordless physical-key sign-in to check for a PIN or biometric.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10"
+      ],
+      "checked": "2026-12-12"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Password sign-in remains available after passkey enrollment. Personal accounts had no option to require passkeys exclusively.",
+      "sources": [
+        "https://www.reddit.com/r/Chase/comments/1rju1tb/passkey_rollout_update/",
+        "https://www.reddit.com/r/Chase/comments/1xg6u7r/chase_it_please_consider_authenticator_only_option/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Chase uses its own app for approvals and sends one-time codes. Personal sign-in has no authenticator-app code requirement.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security",
+        "https://github.com/2factorauth/twofactorauth/blob/master/entries/c/chase.com.json",
+        "https://www.reddit.com/r/Chase/comments/1xg6u7r/chase_it_please_consider_authenticator_only_option/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The listed alternatives are Chase app approval and codes delivered by phone or email. None uses an authenticator-app code.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+        "https://github.com/2factorauth/twofactorauth/blob/master/entries/c/chase.com.json",
+        "https://www.reddit.com/r/Chase/comments/1xg6u7r/chase_it_please_consider_authenticator_only_option/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Personal accounts have no authenticator-app code option to disable.",
+      "sources": [
+        "https://github.com/2factorauth/twofactorauth/blob/master/entries/c/chase.com.json",
+        "https://www.reddit.com/r/Chase/comments/1xg6u7r/chase_it_please_consider_authenticator_only_option/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-never-required": {
+      "value": "unknown",
+      "note": "A browser offered a call or email instead of a text after a synced passkey. Whether every challenge offers a choice is unverified.",
+      "sources": [
+        "https://www.reddit.com/r/Bitwarden/comments/1rjfuty/chase_passkey_success/",
+        "https://www.chase.com/digital/resources/privacy-security"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "With a passkey enrolled, Chase still offers password sign-in with a text code.",
+      "sources": [
+        "https://www.reddit.com/r/Chase/comments/1rju1tb/passkey_rollout_update/",
+        "https://www.reddit.com/r/Bitwarden/comments/1rjfuty/chase_passkey_success/",
+        "https://www.bogleheads.org/forum/viewtopic.php?p=8803296"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-can-turn-off": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Chase has a switch for verification on every browser sign-in. Turning it off still leaves text codes available on unrecognized devices.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+        "https://www.reddit.com/r/Bitwarden/comments/1rjfuty/chase_passkey_success/",
+        "https://www.reddit.com/r/yubikey/comments/1ncr85m/comment/o6ronca/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "email-not-shortcut": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Email delivery of one-time codes is optional in the browser two-step verification settings.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect"
+      ],
+      "checked": "2026-12-12"
+    },
+    "federated-can-disconnect": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The personal sign-in form offers Chase credentials and passkeys. It has no Google, Apple or Facebook login to disconnect.",
+      "sources": [
+        "https://www.chase.com/",
+        "https://www.chase.com/digital/resources/privacy-security"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "An unregistered YubiKey cannot authorize changes to the account’s security settings.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/10",
+        "https://www.reddit.com/r/yubikey/comments/1wbjphc/anyone_get_yubikey_passkey_working_for_chase_bank/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Password sign-in remains available, and Chase offers username and password recovery on the web and in the app.",
+      "sources": [
+        "https://www.chase.com/personal/convenience-tools/account-security",
+        "https://www.reddit.com/r/Chase/comments/1rju1tb/passkey_rollout_update/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "trusted-contacts": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Chase can alert a Trusted Contact Person about suspected fraud. That role has no authority to restore account access.",
+      "sources": [
+        "https://www.chase.com/digital/resources/privacy-security/security/how-you-can-protect",
+        "https://www.chase.com/personal/convenience-tools/account-security"
+      ],
+      "checked": "2026-12-12"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Chase phone support issued a one-time code that restored web access when normal verification was unavailable.",
+      "sources": [
+        "https://www.reddit.com/r/waterfox/comments/1t7viqs/chase_account_no_longer_working/",
+        "https://www.reddit.com/r/Chase/comments/1fnxs7f/two_factor_login/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "recovery-no-instant-bypass": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "A code issued by phone support restored browser access during the call, without a waiting period or a recovery code saved in advance.",
+      "sources": [
+        "https://www.reddit.com/r/waterfox/comments/1t7viqs/chase_account_no_longer_working/",
+        "https://www.reddit.com/r/Chase/comments/1fnxs7f/two_factor_login/"
+      ],
+      "checked": "2026-12-12"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "synced": {
+        "outcome": "works",
+        "evidence": "reported",
+        "note": "In Firefox on Windows, a Bitwarden passkey completed sign-in after the option to verify every browser sign-in was turned off. With it on, Chase requested a code and password.",
+        "sources": [
+          "https://www.reddit.com/r/Bitwarden/comments/1rjfuty/chase_passkey_success/"
+        ],
+        "checked": "2026-12-12"
+      }
+    }
+  },
+  "notes": "U.S. personal accounts. Chase.com accepts device and synced passkeys. A credential visible on a YubiKey can remain unregistered with Chase.",
   "imported": [
     {
       "from": "2fa-directory",
