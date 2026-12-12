@@ -2,7 +2,7 @@
   "$schema": "../schema.json",
   "name": "Capital One",
   "slug": "capital-one",
-  "url": "https://capitalone.com",
+  "url": "https://www.capitalone.com/",
   "domains": [
     "capitalone.com"
   ],
@@ -12,13 +12,366 @@
   "regions": [
     "us"
   ],
+  "summary": "A YubiKey 5C NFC signed in without a username or password in Chrome on Windows 11. The same key worked over NFC on Android. Capital One asked for the account password during setup.",
   "passkeyMode": "passwordless",
-  "reviewed": false,
+  "reviewed": true,
+  "lastChecked": "2026-12-12",
   "docs": {
-    "passkeys": "https://www.capitalone.com/help-center/credit-cards/passkey-support/"
+    "passkeys": "https://www.capitalone.com/help-center/credit-cards/passkey-support/",
+    "recovery": "https://www.capitalone.com/help-center/credit-cards/sign-in-support/"
   },
-  "criteria": {},
-  "signIn": {},
+  "criteria": {
+    "no-password-familiar": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Chrome on Windows 11 enrolled a YubiKey 5C NFC and accepted it at sign-in without the account password.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-password-new-device": {
+      "value": "unknown",
+      "note": "The YubiKey enrolled on Windows also worked on Android. Whether that Android device had signed in before is unknown.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-extra-step": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Chrome on Windows 11 required no further verification after the YubiKey 5C NFC. A software passkey used over a VPN triggered an SMS check.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.reddit.com/r/CapitalOne/comments/1n1259m/comment/nn00i5a/",
+        "https://www.reddit.com/r/CapitalOne/comments/1n1259m/has_anyone_actually_had_passkeys_rolled_out_to/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "web": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Chrome on Windows 11 accepted a YubiKey 5C NFC for enrollment and sign-in. Intermittent YubiKey errors were also reported, with no browser or step specified.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://github.com/steadicat/passkey.works/issues/9"
+      ],
+      "checked": "2026-12-12"
+    },
+    "mobile-web": {
+      "value": "yes",
+      "evidence": "inferred",
+      "detail": "NFC",
+      "note": "The YubiKey 5C NFC worked over NFC from the username field on Android. This matches the browser flow. Capital One lists password and biometric sign-in for its app.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.capitalone.com/help-center/credit-cards/manage-account-settings/",
+        "https://www.capitalone.com/digital/tools/mobile/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "ios-app": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Capital One lists passkeys for browsers. The iPhone app offers password and biometric sign-in, with no physical-key option reported.",
+      "sources": [
+        "https://www.capitalone.com/help-center/credit-cards/manage-account-settings/",
+        "https://www.capitalone.com/digital/tools/mobile/",
+        "https://www.reddit.com/r/CapitalOne/comments/1w8awnc/ran_out_of_verification_codes/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "android-app": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Capital One lists password and biometric sign-in for the app and passkeys for browsers. The Android NFC report does not identify a native app.",
+      "sources": [
+        "https://www.capitalone.com/help-center/credit-cards/manage-account-settings/",
+        "https://www.capitalone.com/digital/tools/mobile/",
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.reddit.com/r/CapitalOne/comments/1unhd11/capitalone_banking_app_question/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "labels-sign-in-vs-2fa": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The setup guide describes passkeys as a password replacement. The enrolled YubiKey signed in without a password.",
+      "sources": [
+        "https://www.capitalone.com/help-center/credit-cards/passkey-support/",
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929"
+      ],
+      "checked": "2026-12-12"
+    },
+    "three-plus-keys": {
+      "value": "unknown",
+      "note": "One account held a YubiKey and a synced Google Password Manager passkey. A second or third physical key is unconfirmed.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.capitalone.com/help-center/credit-cards/passkey-support/",
+        "https://github.com/steadicat/passkey.works/issues/9"
+      ],
+      "checked": "2026-12-12"
+    },
+    "name-each-key": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "The website lets you rename the YubiKey passkey in security settings.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.capitalone.com/help-center/credit-cards/passkey-support/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "automatic-key-name": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Capital One named the YubiKey 5C NFC passkey “Yubikey” automatically.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.capitalone.com/help-center/credit-cards/passkey-support/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "remove-one-key": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "Security settings let you delete one passkey at a time. Deleting the credential from its device is a separate step.",
+      "sources": [
+        "https://www.capitalone.com/help-center/credit-cards/passkey-support/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "key-option-easy": {
+      "value": "partial",
+      "evidence": "reported",
+      "note": "Chrome on Windows 11 opened the passkey prompt automatically and showed “Sign in using a passkey” after cancellation. On Android the NFC key was under sign-in options in username autofill.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.capitalone.com/help-center/credit-cards/passkey-support/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "key-option-always-shown": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Capital One describes a passkey option beside the password field. Chrome on Windows 11 showed it after cancellation, but clearing site data in iPhone Safari removed the button.",
+      "sources": [
+        "https://www.capitalone.com/help-center/credit-cards/passkey-support/",
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.reddit.com/r/Passkeys/comments/1rnlj8k/i_dont_understand_the_implementation_thought/",
+        "https://verified.capitalone.com/auth/signin"
+      ],
+      "checked": "2026-12-12"
+    },
+    "usernameless": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "The automatic prompt in Chrome on Windows 11 accepted the YubiKey 5C NFC without a username.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929"
+      ],
+      "checked": "2026-12-12"
+    },
+    "username-first": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "The web sign-in options start before username entry or through autofill. Both require discoverable credentials, with no separate username-first key option reported.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://verified.capitalone.com/auth/signin",
+        "https://github.com/w3c/webauthn/blob/main/explainers/conditional-ui.md",
+        "https://www.reddit.com/r/CapitalOne_/comments/1oaw83k/how_is_signin_security_working_with_capitalone/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "require-physical-key": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "A new browser can still use the account password and SMS or app verification after passkey enrollment, so the physical key is optional.",
+      "sources": [
+        "https://www.reddit.com/r/yubikey/comments/1q7shsn/capital_one_treats_the_name_of_your_passkey_like/",
+        "https://www.reddit.com/r/CapitalOne_/comments/1oaw83k/how_is_signin_security_working_with_capitalone/",
+        "https://www.reddit.com/r/HighYieldSavings/comments/1yirybs/any_banks_that_have_great_security_not_sms_2fa/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "user-verification": {
+      "value": "yes",
+      "evidence": "reported",
+      "detail": "YubiKey PIN on Android",
+      "note": "Android prompted for a touch and the YubiKey 5C NFC’s PIN during NFC sign-in.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929"
+      ],
+      "checked": "2026-12-12"
+    },
+    "password-off": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "The password still works in another browser after passkey enrollment. No option to switch off password sign-in was available.",
+      "sources": [
+        "https://www.reddit.com/r/HighYieldSavings/comments/1yirybs/any_banks_that_have_great_security_not_sms_2fa/",
+        "https://www.reddit.com/r/yubikey/comments/1q7shsn/capital_one_treats_the_name_of_your_passkey_like/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-never-required": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The YubiKey completed sign-in alone. The listed verification methods include app approvals without an authenticator code.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.capitalone.com/digital/mobile-app-verification/",
+        "https://raw.githubusercontent.com/2factorauth/twofactorauth/master/entries/c/capitalone.com.json",
+        "https://www.reddit.com/r/CapitalOne/comments/1w8awnc/ran_out_of_verification_codes/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-no-fallback": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The listed alternatives are text, email and Capital One app approvals. None uses an authenticator-generated code.",
+      "sources": [
+        "https://raw.githubusercontent.com/2factorauth/twofactorauth/master/entries/c/capitalone.com.json",
+        "https://www.reddit.com/r/CapitalOne/comments/1w8awnc/ran_out_of_verification_codes/",
+        "https://www.capitalone.com/digital/mobile-app-verification/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "totp-can-turn-off": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Capital One uses push approvals in its app. The listed sign-in methods include no authenticator codes to disable.",
+      "sources": [
+        "https://raw.githubusercontent.com/2factorauth/twofactorauth/master/entries/c/capitalone.com.json",
+        "https://www.reddit.com/r/CapitalOne/comments/1w8awnc/ran_out_of_verification_codes/",
+        "https://www.capitalone.com/digital/mobile-app-verification/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-never-required": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "The YubiKey 5C NFC completed sign-in without a text. A VPN sign-in that required SMS used a software passkey.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+        "https://www.reddit.com/r/CapitalOne/comments/1n1259m/comment/nn00i5a/",
+        "https://www.reddit.com/r/CapitalOne/comments/1n1259m/has_anyone_actually_had_passkeys_rolled_out_to/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-no-fallback": {
+      "value": "no",
+      "evidence": "inferred",
+      "note": "Password sign-in remains available with a passkey enrolled, and SMS is still a verification option on that route.",
+      "sources": [
+        "https://www.reddit.com/r/yubikey/comments/1q7shsn/capital_one_treats_the_name_of_your_passkey_like/",
+        "https://www.reddit.com/r/HighYieldSavings/comments/1yirybs/any_banks_that_have_great_security_not_sms_2fa/",
+        "https://www.reddit.com/r/CapitalOne_/comments/1oaw83k/how_is_signin_security_working_with_capitalone/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "sms-can-turn-off": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "Text verification remained available after passkey enrollment with no option to disable it.",
+      "sources": [
+        "https://www.reddit.com/r/HighYieldSavings/comments/1yirybs/any_banks_that_have_great_security_not_sms_2fa/",
+        "https://www.reddit.com/r/CapitalOne_/comments/1oaw83k/how_is_signin_security_working_with_capitalone/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "push-can-turn-off": {
+      "value": "yes",
+      "evidence": "documented",
+      "note": "“Forget This Device” removes an enrolled phone from Mobile App Verification on iOS and Android.",
+      "sources": [
+        "https://www.capitalone.com/digital/mobile-app-verification/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "federated-can-disconnect": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "The U.S. sign-in form and app list only Capital One sign-in methods, leaving no social login to disconnect.",
+      "sources": [
+        "https://verified.capitalone.com/auth/signin",
+        "https://www.capitalone.com/help-center/credit-cards/manage-account-settings/",
+        "https://www.capitalone.com/digital/tools/mobile/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "no-password-security-changes": {
+      "value": "no",
+      "evidence": "reported",
+      "note": "The website asked for the Capital One password before creating a passkey.",
+      "sources": [
+        "https://github.com/steadicat/passkey.works/issues/9"
+      ],
+      "checked": "2026-12-12"
+    },
+    "recovery-all-keys-lost": {
+      "value": "yes",
+      "evidence": "inferred",
+      "note": "Password sign-in remains available after passkey enrollment. Capital One also lets you recover the username and reset the password online.",
+      "sources": [
+        "https://www.reddit.com/r/yubikey/comments/1q7shsn/capital_one_treats_the_name_of_your_passkey_like/",
+        "https://www.capitalone.com/help-center/credit-cards/sign-in-support/"
+      ],
+      "checked": "2026-12-12"
+    },
+    "human-recovery": {
+      "value": "yes",
+      "evidence": "reported",
+      "note": "Phone support verified identity and enabled a password reset in the app to restore locked online access.",
+      "sources": [
+        "https://www.reddit.com/r/CapitalOne_/comments/1io43pl/"
+      ],
+      "checked": "2026-12-12"
+    }
+  },
+  "signIn": {
+    "desktop-known": {
+      "hardware": {
+        "outcome": "works",
+        "evidence": "reported",
+        "note": "Chrome on Windows 11 signed in with a YubiKey 5C NFC without a username, password or additional factor.",
+        "sources": [
+          "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929"
+        ],
+        "checked": "2026-12-06"
+      }
+    },
+    "ios-app": {
+      "hardware": {
+        "outcome": "not-offered",
+        "evidence": "inferred",
+        "note": "The iPhone app offers password and biometric sign-in. Capital One lists passkeys for the website.",
+        "sources": [
+          "https://www.capitalone.com/help-center/credit-cards/manage-account-settings/",
+          "https://www.capitalone.com/digital/tools/mobile/",
+          "https://www.reddit.com/r/CapitalOne/comments/1w8awnc/ran_out_of_verification_codes/"
+        ],
+        "checked": "2026-12-12"
+      }
+    },
+    "android-app": {
+      "hardware": {
+        "outcome": "not-offered",
+        "evidence": "inferred",
+        "note": "Capital One lists browser passkeys and app sign-in by password or device biometrics. Neither app option uses a physical key.",
+        "sources": [
+          "https://www.capitalone.com/help-center/credit-cards/manage-account-settings/",
+          "https://www.capitalone.com/digital/tools/mobile/",
+          "https://github.com/steadicat/passkey.works/issues/9#issuecomment-7467122929",
+          "https://www.reddit.com/r/CapitalOne/comments/1unhd11/capitalone_banking_app_question/"
+        ],
+        "checked": "2026-12-12"
+      }
+    }
+  },
   "imported": [
     {
       "from": "2fa-directory",
